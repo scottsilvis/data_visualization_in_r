@@ -1,0 +1,28 @@
+# ===============================
+# General R / system ignores
+# ===============================
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+.DS_Store
+
+# ===============================
+# Do NOT commit any raw data
+# ===============================
+data/raw/*
+
+!data/raw/
+
+# ===============================
+# Ignore everything in test/
+# ===============================
+test/*
+!test/
+!test/generate_test_data.R
+
+# ===============================
+# Ignore everything in final/
+# ===============================
+figs/final/*
+!figs/final/example_*
