@@ -11,12 +11,16 @@ suppressPackageStartupMessages({
   library(paletteer)
 })
 
-# --- Global plotting theme (edit to match your journal/lab style) ---
+# --------------------------------------------------
+# Global plotting defaults
+# --------------------------------------------------
 num_conditions = 3
 my_colors_discrete <- "lisa::FridaKahlo"
 my_colors_continuous <- "pals::coolwarm"
 
-# --- Default export helper ---
+# --------------------------------------------------
+# Default export helper
+# --------------------------------------------------
 save_fig <- function(plot, filename, width = 6.5, height = 4.5, dpi = 600,
                      folder = here("figs", "final"), device = NULL) {
   if (!dir.exists(folder)) dir.create(folder, recursive = TRUE)
