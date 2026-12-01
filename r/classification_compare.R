@@ -649,13 +649,17 @@ run_classification_compare <- function(path, spec) {
                                    input$y[development], input$x[test, , drop = FALSE], settings)
     probability <- compare_used_probability(probability, grid, used, "holdout refit")
     holdout_tables <- list(
-      holdout_candidates = cbind(model = chosen, ranked[compare_summary_columns]),
+      holdout_tuning_folds = data.frame(subject_id = subject(development), inner_fold = inner),
+      holdout_candidate_scores = cbind(model = chosen, scores),
+      holdout_candidates = cbind(model = chosen, ranked[c("candidate", "alpha", "lambda",
+        "components", "mean_score", "sd_score", "fold_wins", "rank", "recommended")]),
       holdout_predictions = data.frame(subject_id = subject(test), model = chosen,
                                        observed = input$y[test], probability = probability,
                                        used_setting = grid$candidate[used]),
       holdout_metrics = data.frame(
         model = chosen, recommended_setting = grid$candidate[recommended],
         used_setting = grid$candidate[used], override = !is.null(overrides[[chosen]]),
+        override_reason = reason_for(chosen),
         n_holdout = length(test), n_positive = sum(input$y[test]),
         roc_auc = ridge_score(input$y[test], probability, "roc_auc"),
         log_loss = ridge_score(input$y[test], probability, "log_loss")
@@ -694,7 +698,7 @@ run_classification_compare <- function(path, spec) {
     plot = compare_plot(outer_scores, models, spec$metric, caption),
     annotation = caption,
     summary_only = c("outer_folds", "inner_folds", "candidate_scores", "outer_predictions",
-                     "holdout_predictions"),
+                     "holdout_predictions", "holdout_tuning_folds", "holdout_candidate_scores"),
     methods = compare_methods(spec, input, grids, overrides, outer, holdout, stratified_by,
                               comparison, tables$holdout_metrics)
   )

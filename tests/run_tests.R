@@ -880,6 +880,13 @@ stopifnot(
   # Inner folds are shared: one assignment per subject and split, not per model.
   !anyDuplicated(tables$inner_folds[c("outer_fold", "subject_id")])
 )
+# Final tuning uses all development subjects and none of the holdout.
+stopifnot(
+  !anyDuplicated(tables$holdout_tuning_folds$subject_id),
+  setequal(tables$holdout_tuning_folds$subject_id, tables$outer_folds$subject_id[development]),
+  setequal(tables$holdout_candidate_scores$inner_fold, seq_len(compare_spec$inner_folds)),
+  all(tables$holdout_candidate_scores$model == tables$holdout_metrics$model)
+)
 inner_one <- tables$inner_folds[tables$inner_folds$outer_fold == 1L, ]
 stopifnot(
   !any(inner_one$subject_id %in% tables$outer_predictions$subject_id[tables$outer_predictions$outer_fold == 1L]),
@@ -1290,7 +1297,8 @@ check_run <- function(contrast, fail_endpoint = FALSE) {
   compare_files <- file.path(folder, "classification_compare",
     c("model_comparison.csv", "outer_folds.csv", "inner_folds.csv", "candidate_scores.csv",
       "candidate_summary.csv", "selected_settings.csv", "outer_predictions.csv",
-      "holdout_metrics.csv", "figure.png"))
+      "holdout_metrics.csv", "holdout_tuning_folds.csv", "holdout_candidate_scores.csv",
+      "figure.png"))
   stopifnot(all(file.exists(compare_files)))
   ridge_output <- read.csv(file.path(folder, "ridge", "selection.csv"))
   stopifnot(ridge_output$recommended_lambda == ridge_output$used_lambda)
