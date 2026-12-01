@@ -21,6 +21,11 @@ subject_id,treatment,value
 The `kruskal_dunn` method uses this same layout and the same
 [endpoint CSV](examples/endpoint.csv).
 
+The `wilcoxon_rank_sum` method also uses this layout. The file may contain more
+groups than the two named in `groups`; rows from the others are excluded and
+listed in the `excluded_groups` table with their input and observed row counts.
+The other groups' outcomes are not checked or analyzed.
+
 ## Repeated measures
 
 One row per subject and visit. The combination of subject ID and visit must

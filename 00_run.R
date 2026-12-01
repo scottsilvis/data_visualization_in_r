@@ -30,7 +30,7 @@ study <- list(
     # Use notes for optional methods text.
     endpoint = list(
       data = "endpoint", # Options: "endpoint", "visits", "classification".
-      method = "one_way_anova", # Options: "one_way_anova", "kruskal_dunn", "repeated_measures", "ridge_logistic".
+      method = "one_way_anova", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment",
       group_levels = c("Control", "Low", "High"),
       confidence = 0.95,
@@ -44,11 +44,27 @@ study <- list(
     # annotate: any reported contrast, or NULL for no label. No confidence setting.
     endpoint_kruskal = list(
       data = "endpoint", # Options: "endpoint", "visits", "classification".
-      method = "kruskal_dunn", # Options: "one_way_anova", "kruskal_dunn", "repeated_measures", "ridge_logistic".
+      method = "kruskal_dunn", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment",
       group_levels = c("Control", "Low", "High"),
       p_adjust = "holm",
       annotate = "High - Control",
+      notes = ""
+    ),
+
+    # ---- Two independent groups, rank-sum ----
+    # groups: two labels from the CSV; the first minus the second sets the
+    # direction. Other groups in the file are excluded and reported.
+    # alternative: "two.sided" (default), "greater" (first > second), or "less".
+    # annotate: TRUE (default) adds the test caption to the figure; FALSE omits it.
+    # Uses the tie-corrected normal approximation with continuity correction.
+    endpoint_wilcoxon = list(
+      data = "endpoint", # Options: "endpoint", "visits", "classification".
+      method = "wilcoxon_rank_sum", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "repeated_measures", "ridge_logistic".
+      id = "subject_id", outcome = "value", group = "treatment",
+      groups = c("High", "Control"),
+      alternative = "two.sided",
+      annotate = TRUE,
       notes = ""
     ),
 
@@ -58,7 +74,7 @@ study <- list(
     # proportion. Use notes for optional methods text.
     visits = list(
       data = "visits", # Options: "endpoint", "visits", "classification".
-      method = "repeated_measures", # Options: "one_way_anova", "kruskal_dunn", "repeated_measures", "ridge_logistic".
+      method = "repeated_measures", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment", time = "visit",
       group_levels = c("Control", "Low", "High"),
       time_levels = c("Baseline", "Week 4", "Week 8"),
@@ -74,7 +90,7 @@ study <- list(
     # value and explain the override in override_reason.
     ridge = list(
       data = "classification", # Options: "endpoint", "visits", "classification".
-      method = "ridge_logistic", # Options: "one_way_anova", "kruskal_dunn", "repeated_measures", "ridge_logistic".
+      method = "ridge_logistic", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "response", positive = "Yes",
       predictors = c("measurement_a", "measurement_b", "measurement_c"),
       seed = 6000L, folds = 5L, holdout = 0.2,

@@ -52,6 +52,52 @@ stopifnot(
   is.null(no_annotation$annotation)
 )
 
+# ---- Check Wilcoxon rank-sum against wilcox.test() ----
+
+# Fixture with ties, a missing outcome, and a third group that must be excluded.
+rank_fixture <- tempfile(fileext = ".csv")
+rank_rows <- data.frame(
+  subject_id = sprintf("s%02d", 1:21),
+  treatment = rep(c("Control", "High", "Low"), each = 7),
+  value = c(1, 2, 2, 3, 5, 5, NA,  2, 4, 5, 5, 6, 8, 9,  7, 7, 7, 8, 8, 9, 9)
+)
+write.csv(rank_rows, rank_fixture, row.names = FALSE, na = "")
+wilcoxon <- study$analyses$endpoint_wilcoxon
+high <- c(2, 4, 5, 5, 6, 8, 9)
+control <- c(1, 2, 2, 3, 5, 5)
+direct <- suppressWarnings(wilcox.test(high, control, alternative = "greater", exact = FALSE, correct = TRUE))
+wilcoxon$alternative <- "greater"
+rank_result <- run_analysis(rank_fixture, wilcoxon)
+rank_row <- rank_result$tables$comparisons
+stopifnot(
+  rank_row$comparison == "High - Control",
+  rank_row$n_group_1 == 7L, rank_row$n_group_2 == 6L,
+  isTRUE(all.equal(rank_row$w_statistic, unname(direct$statistic))),
+  isTRUE(all.equal(rank_row$p_value, direct$p.value)),
+  rank_row$alternative == "greater",
+  grepl("continuity correction was applied", rank_result$methods, fixed = TRUE),
+  grepl("Low (7 input rows, 7 observed)", rank_result$methods, fixed = TRUE),
+  grepl("1 input rows had missing outcomes", rank_result$methods, fixed = TRUE),
+  identical(rank_result$tables$excluded_groups$group, "Low"),
+  identical(sum(rank_result$tables$observations$n), rank_row$n_group_1 + rank_row$n_group_2)
+)
+# Reversing the group order reverses the one-sided direction.
+wilcoxon$groups <- rev(wilcoxon$groups)
+reversed_rank <- run_analysis(rank_fixture, wilcoxon)$tables$comparisons
+reversed_direct <- suppressWarnings(wilcox.test(control, high, alternative = "greater", exact = FALSE, correct = TRUE))
+stopifnot(
+  reversed_rank$comparison == "Control - High",
+  isTRUE(all.equal(reversed_rank$p_value, reversed_direct$p.value)),
+  isTRUE(all.equal(reversed_rank$w_statistic + rank_row$w_statistic, 7 * 6)),
+  !isTRUE(all.equal(reversed_rank$p_value, rank_row$p_value))
+)
+# The annotation setting changes only the figure caption.
+wilcoxon$groups <- rev(wilcoxon$groups)
+wilcoxon$annotate <- FALSE
+quiet_rank <- run_analysis(rank_fixture, wilcoxon)
+stopifnot(identical(quiet_rank$tables, rank_result$tables), is.null(quiet_rank$annotation))
+unlink(rank_fixture)
+
 visits <- study$analyses$visits
 visit_data <- study$datasets$visits
 result <- run_analysis(visit_data, visits)

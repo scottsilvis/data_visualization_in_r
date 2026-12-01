@@ -24,6 +24,11 @@ flowchart LR
 Use `kruskal_dunn` for a rank-based comparison of independent groups. See the
 [method guide](kruskal_dunn.md).
 
+## Wilcoxon rank-sum
+
+Use `wilcoxon_rank_sum` for two chosen independent groups. See the
+[method guide](wilcoxon_rank_sum.md).
+
 ## Repeated measures
 
 Use `repeated_measures` for a numeric outcome across categorical visits

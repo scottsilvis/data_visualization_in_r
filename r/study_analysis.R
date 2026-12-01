@@ -35,10 +35,19 @@ prepare_study_data <- function(path, spec) {
   if (anyDuplicated(unique(data[c("id", "group")])$id)) {
     stop("Each subject must belong to a single group.")
   }
+  # The two-group workflow analyzes only the chosen groups and reports the rest.
+  excluded <- NULL
+  group_levels <- spec$group_levels
+  if (identical(spec$method, "wilcoxon_rank_sum")) {
+    selected <- select_two_groups(spec$groups, data$group)
+    excluded <- excluded_group_table(data, selected)
+    data <- data[data$group %in% selected, , drop = FALSE]
+    group_levels <- selected
+  }
   value <- suppressWarnings(as.numeric(data$value))
   if (any(!is.na(data$value) & !is.finite(value))) stop("Outcomes must be finite numbers or missing.")
   data$value <- value
-  data$group <- declared_factor(data$group, spec$group_levels, "group")
+  data$group <- declared_factor(data$group, group_levels, "group")
   if ("time" %in% keys) data$time <- declared_factor(data$time, spec$time_levels, "visit")
   observed <- data[!is.na(data$value), , drop = FALSE]
   counts <- as.data.frame(table(
@@ -49,7 +58,7 @@ prepare_study_data <- function(path, spec) {
   list(
     data = observed, counts = counts, input_rows = nrow(data),
     missing = sum(is.na(data$value)), subjects = length(unique(observed$id)),
-    input_subjects = length(unique(data$id)),
+    input_subjects = length(unique(data$id)), excluded = excluded,
     absent_visits = if ("time" %in% keys) length(unique(data$id)) * length(spec$time_levels) -
       nrow(data) else 0L
   )
@@ -63,6 +72,34 @@ declared_factor <- function(values, levels, role) {
     stop("Declare at least two unique ", role, " levels covering all observed values.")
   }
   factor(values, levels = levels)
+}
+
+# groups: character vector of two distinct group labels in comparison order
+# (first minus second). observed_groups: character vector of group labels in the CSV.
+# Returns groups after checking that both occur in the data.
+select_two_groups <- function(groups, observed_groups) {
+  if (!is.character(groups) || length(groups) != 2L || anyDuplicated(groups) || anyNA(groups)) {
+    stop("Set groups to two distinct group labels; the first minus the second sets the direction.")
+  }
+  if (!all(groups %in% observed_groups)) {
+    stop("Selected groups not found in the data: ", paste(setdiff(groups, observed_groups), collapse = ", "))
+  }
+  groups
+}
+
+# data: data frame of all input rows (character id, value, group).
+# selected: the two chosen group labels.
+# Returns one row per excluded group with its input and observed row counts
+# (zero rows when nothing is excluded).
+excluded_group_table <- function(data, selected) {
+  other <- data[!data$group %in% selected, , drop = FALSE]
+  groups <- unique(other$group)
+  data.frame(
+    group = groups,
+    input_rows = vapply(groups, function(g) sum(other$group == g), integer(1)),
+    observed_rows = vapply(groups, function(g) sum(other$group == g & !is.na(other$value)), integer(1)),
+    row.names = NULL
+  )
 }
 
 # row: one comparison-table row. Returns a printable figure caption.
@@ -79,7 +116,7 @@ comparison_label <- function(row) {
 run_analysis <- function(path, spec) {
   if (identical(spec$method, "ridge_logistic")) return(run_ridge(path, spec))
   # Kruskal-Wallis with Dunn comparisons is rank-based and has no confidence level.
-  if (spec$method != "kruskal_dunn" &&
+  if (!spec$method %in% c("kruskal_dunn", "wilcoxon_rank_sum") &&
       (length(spec$confidence) != 1L || !is.numeric(spec$confidence) ||
        !is.finite(spec$confidence) || spec$confidence <= 0 || spec$confidence >= 1)) {
     stop("Set confidence to a number between zero and one.")
@@ -87,6 +124,7 @@ run_analysis <- function(path, spec) {
   workflow <- switch(spec$method,
     one_way_anova = fit_anova,
     kruskal_dunn = fit_kruskal_dunn,
+    wilcoxon_rank_sum = fit_wilcoxon,
     repeated_measures = fit_repeated,
     stop("Unknown method: ", spec$method)
   )
@@ -97,10 +135,12 @@ run_analysis <- function(path, spec) {
     ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0))
   result$plot <- plot
   result$tables <- c(list(observations = input$counts), result$tables)
+  if (!is.null(input$excluded)) result$tables$excluded_groups <- input$excluded
   result$methods <- paste(
     result$methods,
     sprintf("The analysis included %d observed measurements from %d of %d subjects. %d input rows had missing outcomes.",
             nrow(input$data), input$subjects, input$input_subjects, input$missing),
+    if (!is.null(input$excluded)) excluded_sentence(input$excluded),
     if (spec$method == "repeated_measures") sprintf(
       "There were %d subject–visit combinations without an input row.", input$absent_visits
     ) else "",
@@ -243,6 +283,72 @@ dunn_label <- function(row) {
           row$contrast, row$z_statistic,
           format.pval(row$p_value, digits = 3, eps = 0.001), row$adjustment,
           format.pval(row$p_adjusted, digits = 3, eps = 0.001))
+}
+
+# ---- Two-group rank-sum analysis ----
+
+# excluded: data frame from excluded_group_table(). Returns one methods sentence.
+excluded_sentence <- function(excluded) {
+  if (nrow(excluded) == 0L) return("No other groups were present in the input.")
+  details <- sprintf("%s (%d input rows, %d observed)", excluded$group,
+                     excluded$input_rows, excluded$observed_rows)
+  paste0("Rows from other groups were excluded and not analyzed: ", paste(details, collapse = "; "), ".")
+}
+
+# data: prepared data frame with columns id, value, and a two-level factor group
+# whose level order is the comparison order. spec supplies alternative
+# (default "two.sided") and annotate (TRUE or FALSE, default TRUE).
+# Returns tables (comparisons), plot, annotation, and methods text.
+fit_wilcoxon <- function(data, spec) {
+  alternative <- spec$alternative
+  if (is.null(alternative)) alternative <- "two.sided"
+  if (length(alternative) != 1L || !alternative %in% c("two.sided", "less", "greater")) {
+    stop("Set alternative to \"two.sided\", \"less\", or \"greater\".")
+  }
+  annotate <- spec$annotate
+  if (is.null(annotate)) annotate <- TRUE
+  if (!isTRUE(annotate) && !isFALSE(annotate)) stop("Set annotate to TRUE or FALSE.")
+  if (length(unique(data$value)) < 2L) stop("No variation in outcomes for the rank-sum test.")
+
+  first <- levels(data$group)[1]
+  second <- levels(data$group)[2]
+  first_values <- data$value[data$group == first]
+  second_values <- data$value[data$group == second]
+  # Normal approximation with tie correction (exact = FALSE) and continuity correction.
+  test <- stats::wilcox.test(first_values, second_values, alternative = alternative,
+                             exact = FALSE, correct = TRUE)
+  comparisons <- data.frame(
+    comparison = paste(first, "-", second), group_1 = first, group_2 = second,
+    n_group_1 = length(first_values), n_group_2 = length(second_values),
+    w_statistic = unname(test$statistic), p_value = test$p.value,
+    alternative = alternative, continuity_correction = TRUE, exact = FALSE
+  )
+  annotation <- NULL
+  if (annotate) {
+    annotation <- sprintf("%s: W %.3g, p %s (%s)", comparisons$comparison,
+                          comparisons$w_statistic,
+                          format.pval(comparisons$p_value, digits = 3, eps = 0.001), alternative)
+  }
+  plot <- ggplot2::ggplot(data, ggplot2::aes(group, value, color = group)) +
+    ggplot2::geom_boxplot(outlier.shape = NA, show.legend = FALSE) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = 0.13, seed = 42),
+                        show.legend = FALSE)
+  hypothesis <- switch(alternative,
+    two.sided = "the distributions of the two groups differ by a location shift",
+    greater = sprintf("values in %s tend to be greater than values in %s", first, second),
+    less = sprintf("values in %s tend to be less than values in %s", first, second))
+  list(
+    tables = list(comparisons = comparisons),
+    plot = plot, annotation = annotation, diagnostic = NULL,
+    methods = sprintf(paste(
+      "%s was compared between %s (n = %d) and %s (n = %d) using the Wilcoxon rank-sum",
+      "(Mann-Whitney) test from stats::wilcox.test(). The comparison direction is %s;",
+      "W is the rank sum of %s minus its minimum possible value.",
+      "P-values use the normal approximation with a tie correction, and a continuity",
+      "correction was applied. The alternative hypothesis was that %s (%s)."
+    ), spec$outcome, first, length(first_values), second, length(second_values),
+    comparisons$comparison, first, hypothesis, alternative)
+  )
 }
 
 # ---- Repeated-measures analysis ----
