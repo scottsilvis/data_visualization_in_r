@@ -22,7 +22,8 @@ write_study_report <- function(title, path, timestamp, records) {
           value <- column[i]
           tags$td(if (is.na(value)) "" else format(value, digits = 6))
         })
-        do.call(tags$tr, values)
+        # Unnamed so each cell becomes a child, not a row attribute.
+        do.call(tags$tr, unname(values))
       })
       tags$div(
         tags$h3(gsub("_", " ", label)),
@@ -58,8 +59,8 @@ write_study_report <- function(title, path, timestamp, records) {
                   img{width:100%;max-width:650px;height:auto}figure{margin:1rem 0}")),
     tags$body(
       tags$h1(title), tags$p(timestamp),
-      tags$p(tags$a(href = "methods.md", "Methods draft"), " · ",
-             tags$a(href = "00_run.R", "Executed run file"), " · ",
+      tags$p(tags$a(href = "methods.md", "Methods draft"), " \u00b7 ",
+             tags$a(href = "00_run.R", "Executed run file"), " \u00b7 ",
              tags$a(href = "run-record.txt", "Run record")),
       sections
     )

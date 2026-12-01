@@ -18,6 +18,9 @@ subject_id,treatment,value
 003,High,9.1
 ```
 
+The `kruskal_dunn` method uses this same layout and the same
+[endpoint CSV](examples/endpoint.csv).
+
 ## Repeated measures
 
 One row per subject and visit. The combination of subject ID and visit must

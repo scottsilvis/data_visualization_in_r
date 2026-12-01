@@ -19,6 +19,11 @@ flowchart LR
     E --> G[Full report and CSV]
 ```
 
+## Kruskal–Wallis and Dunn
+
+Use `kruskal_dunn` for a rank-based comparison of independent groups. See the
+[method guide](kruskal_dunn.md).
+
 ## Repeated measures
 
 Use `repeated_measures` for a numeric outcome across categorical visits

@@ -78,12 +78,15 @@ comparison_label <- function(row) {
 # Returns a named list containing tables, plots, and report text.
 run_analysis <- function(path, spec) {
   if (identical(spec$method, "ridge_logistic")) return(run_ridge(path, spec))
-  if (length(spec$confidence) != 1L || !is.numeric(spec$confidence) ||
-      !is.finite(spec$confidence) || spec$confidence <= 0 || spec$confidence >= 1) {
+  # Kruskal-Wallis with Dunn comparisons is rank-based and has no confidence level.
+  if (spec$method != "kruskal_dunn" &&
+      (length(spec$confidence) != 1L || !is.numeric(spec$confidence) ||
+       !is.finite(spec$confidence) || spec$confidence <= 0 || spec$confidence >= 1)) {
     stop("Set confidence to a number between zero and one.")
   }
   workflow <- switch(spec$method,
     one_way_anova = fit_anova,
+    kruskal_dunn = fit_kruskal_dunn,
     repeated_measures = fit_repeated,
     stop("Unknown method: ", spec$method)
   )
@@ -145,6 +148,101 @@ fit_anova <- function(data, spec) {
       "with simultaneous %g%% confidence intervals and Tukey-adjusted p-values."
     ), spec$outcome, nlevels(data$group), spec$confidence * 100)
   )
+}
+
+# ---- Independent-group rank analysis ----
+
+# data: prepared data frame with one row per subject and columns id, value,
+# and group. spec supplies p_adjust (one stats::p.adjust method name) and the
+# optional figure annotation (one contrast label or NULL).
+# Returns tables (omnibus, comparisons), plot, annotation, and methods text.
+fit_kruskal_dunn <- function(data, spec) {
+  p_adjust <- spec$p_adjust
+  if (is.null(p_adjust)) p_adjust <- "holm"
+  if (length(p_adjust) != 1L || !p_adjust %in% stats::p.adjust.methods) {
+    stop("Set p_adjust to one of: ", paste(stats::p.adjust.methods, collapse = ", "))
+  }
+  if (length(unique(data$value)) < 2L) stop("No variation in outcomes for Kruskal-Wallis.")
+
+  test <- stats::kruskal.test(value ~ group, data = data)
+  omnibus <- data.frame(
+    test = "Kruskal-Wallis", n = nrow(data), groups = nlevels(data$group),
+    statistic = unname(test$statistic), df = unname(test$parameter),
+    p_value = test$p.value
+  )
+  comparisons <- dunn_table(data, p_adjust)
+
+  annotation <- NULL
+  if (!is.null(spec$annotate)) {
+    selected <- match(spec$annotate, comparisons$contrast)
+    if (length(spec$annotate) != 1L || anyNA(selected)) {
+      stop("Unknown annotation contrast: ", paste(spec$annotate, collapse = ", "))
+    }
+    annotation <- dunn_label(comparisons[selected, , drop = FALSE])
+  }
+
+  plot <- ggplot2::ggplot(data, ggplot2::aes(group, value, color = group)) +
+    ggplot2::geom_boxplot(outlier.shape = NA, show.legend = FALSE) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = 0.13, seed = 42),
+                        show.legend = FALSE)
+  list(
+    tables = list(omnibus = omnibus, comparisons = comparisons),
+    plot = plot, annotation = annotation, diagnostic = NULL,
+    methods = sprintf(paste(
+      "%s was compared across %d independent groups using the Kruskal-Wallis rank-sum test",
+      "(tie-corrected).",
+      "Dunn's z tests, based on the pooled ranks and a tie-corrected variance, were",
+      "calculated for all %d pairwise comparisons.",
+      "Two-sided p-values were adjusted with the %s method across this family of all",
+      "pairwise comparisons in the analysis."
+    ), spec$outcome, nlevels(data$group), choose(nlevels(data$group), 2L), p_adjust)
+  )
+}
+
+# data: data frame with numeric value and factor group (levels in display order).
+# p_adjust: one stats::p.adjust method name.
+# Returns one row per pair, labelled "later level - earlier level", with the
+# mean-rank difference, Dunn z statistic, raw two-sided p-value, and adjusted p-value.
+dunn_table <- function(data, p_adjust) {
+  ranks <- rank(data$value)
+  total <- length(ranks)
+  group_sizes <- table(data$group)
+  mean_ranks <- tapply(ranks, data$group, mean)
+  tie_sizes <- table(data$value)
+  tie_correction <- sum(tie_sizes^3 - tie_sizes) / (12 * (total - 1))
+  rank_variance <- total * (total + 1) / 12 - tie_correction
+
+  group_names <- levels(data$group)
+  rows <- list()
+  # Pair order matches emmeans "revpairwise": Low - Control, High - Control, High - Low.
+  for (first in seq_along(group_names)[-1L]) {
+    for (second in seq_len(first - 1L)) {
+      first_name <- group_names[first]
+      second_name <- group_names[second]
+      standard_error <- sqrt(rank_variance *
+        (1 / group_sizes[[first_name]] + 1 / group_sizes[[second_name]]))
+      rank_difference <- mean_ranks[[first_name]] - mean_ranks[[second_name]]
+      rows[[length(rows) + 1L]] <- data.frame(
+        contrast = paste(first_name, "-", second_name),
+        mean_rank_difference = rank_difference,
+        z_statistic = rank_difference / standard_error
+      )
+    }
+  }
+  comparisons <- do.call(rbind, rows)
+  comparisons$p_value <- 2 * stats::pnorm(-abs(comparisons$z_statistic))
+  comparisons$p_adjusted <- stats::p.adjust(comparisons$p_value, method = p_adjust)
+  comparisons$adjustment <- p_adjust
+  comparisons$family <- "all pairwise comparisons"
+  comparisons
+}
+
+# row: one comparison-table row from dunn_table(). Returns a figure caption.
+dunn_label <- function(row) {
+  sprintf("%s: Dunn z %.3g, raw p %s, %s-adjusted p %s",
+          row$contrast, row$z_statistic,
+          format.pval(row$p_value, digits = 3, eps = 0.001), row$adjustment,
+          format.pval(row$p_adjusted, digits = 3, eps = 0.001))
 }
 
 # ---- Repeated-measures analysis ----

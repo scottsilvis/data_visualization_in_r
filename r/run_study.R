@@ -47,7 +47,7 @@ git_metadata <- function() {
 # study: named list from 00_run.R. analyses: vector of configured analysis names.
 # On success, returns the output folder path invisibly.
 run_study <- function(study, analyses = names(study$analyses)) {
-  required <- c("readr", "emmeans", "nlme", "ggplot2", "htmltools", "base64enc", "ragg")
+  required <- c("readr", "ggplot2", "htmltools", "base64enc", "ragg")
   if (!length(analyses) || anyDuplicated(analyses) ||
       !all(analyses %in% names(study$analyses)) ||
       !all(grepl("^[A-Za-z][A-Za-z0-9_-]*$", analyses))) {
@@ -56,6 +56,9 @@ run_study <- function(study, analyses = names(study$analyses)) {
   if (!study$timezone %in% c("UTC", OlsonNames())) stop("Use a valid IANA timezone.")
 
   methods <- vapply(study$analyses[analyses], function(spec) spec$method, character(1))
+  # Each workflow requires its modelling packages only when selected.
+  if (any(methods %in% c("one_way_anova", "repeated_measures"))) required <- c(required, "emmeans")
+  if ("repeated_measures" %in% methods) required <- c(required, "nlme")
   if ("ridge_logistic" %in% methods) required <- c(required, "glmnet")
   installed <- vapply(required, requireNamespace, logical(1), quietly = TRUE)
   if (!all(installed)) stop("Missing R packages: ", paste(required[!installed], collapse = ", "))

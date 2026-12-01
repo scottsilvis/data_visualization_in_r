@@ -23,6 +23,35 @@ stopifnot(
   grepl(endpoint$annotate, new_endpoint$annotation, fixed = TRUE)
 )
 
+kruskal <- study$analyses$endpoint_kruskal
+kruskal_result <- run_analysis(study$datasets$endpoint, kruskal)
+endpoint_values <- read.csv(study$datasets$endpoint)
+endpoint_values$treatment <- factor(endpoint_values$treatment, levels = kruskal$group_levels)
+reference_test <- kruskal.test(value ~ treatment, data = endpoint_values)
+pairs <- kruskal_result$tables$comparisons
+stopifnot(
+  nrow(pairs) == choose(length(kruskal$group_levels), 2),
+  all(pairs$adjustment == "holm"),
+  isTRUE(all.equal(pairs$p_adjusted, p.adjust(pairs$p_value, "holm"))),
+  isTRUE(all.equal(kruskal_result$tables$omnibus$statistic, unname(reference_test$statistic))),
+  kruskal_result$tables$omnibus$df == length(kruskal$group_levels) - 1L,
+  isTRUE(all.equal(kruskal_result$tables$omnibus$p_value, reference_test$p.value)),
+  grepl("holm", kruskal_result$methods, fixed = TRUE),
+  grepl("all pairwise", kruskal_result$methods, fixed = TRUE),
+  grepl(kruskal$annotate, kruskal_result$annotation, fixed = TRUE)
+)
+# Changing the annotation must not change any table.
+kruskal$annotate <- "Low - Control"
+new_kruskal <- run_analysis(study$datasets$endpoint, kruskal)
+kruskal$annotate <- NULL
+no_annotation <- run_analysis(study$datasets$endpoint, kruskal)
+stopifnot(
+  identical(kruskal_result$tables, new_kruskal$tables),
+  identical(kruskal_result$tables, no_annotation$tables),
+  grepl("Low - Control", new_kruskal$annotation, fixed = TRUE),
+  is.null(no_annotation$annotation)
+)
+
 visits <- study$analyses$visits
 visit_data <- study$datasets$visits
 result <- run_analysis(visit_data, visits)

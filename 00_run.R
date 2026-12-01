@@ -30,11 +30,25 @@ study <- list(
     # Use notes for optional methods text.
     endpoint = list(
       data = "endpoint", # Options: "endpoint", "visits", "classification".
-      method = "one_way_anova", # Options: "one_way_anova", "repeated_measures", "ridge_logistic".
+      method = "one_way_anova", # Options: "one_way_anova", "kruskal_dunn", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment",
       group_levels = c("Control", "Low", "High"),
       confidence = 0.95,
       annotate = "High - Control", # Options: any reported contrast, or NULL.
+      notes = ""
+    ),
+
+    # ---- Independent groups, rank-based ----
+    # Same layout as the ANOVA example. Dunn comparisons cover all pairs.
+    # p_adjust: any stats::p.adjust method; default "holm".
+    # annotate: any reported contrast, or NULL for no label. No confidence setting.
+    endpoint_kruskal = list(
+      data = "endpoint", # Options: "endpoint", "visits", "classification".
+      method = "kruskal_dunn", # Options: "one_way_anova", "kruskal_dunn", "repeated_measures", "ridge_logistic".
+      id = "subject_id", outcome = "value", group = "treatment",
+      group_levels = c("Control", "Low", "High"),
+      p_adjust = "holm",
+      annotate = "High - Control",
       notes = ""
     ),
 
@@ -44,7 +58,7 @@ study <- list(
     # proportion. Use notes for optional methods text.
     visits = list(
       data = "visits", # Options: "endpoint", "visits", "classification".
-      method = "repeated_measures", # Options: "one_way_anova", "repeated_measures", "ridge_logistic".
+      method = "repeated_measures", # Options: "one_way_anova", "kruskal_dunn", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment", time = "visit",
       group_levels = c("Control", "Low", "High"),
       time_levels = c("Baseline", "Week 4", "Week 8"),
@@ -60,7 +74,7 @@ study <- list(
     # value and explain the override in override_reason.
     ridge = list(
       data = "classification", # Options: "endpoint", "visits", "classification".
-      method = "ridge_logistic", # Options: "one_way_anova", "repeated_measures", "ridge_logistic".
+      method = "ridge_logistic", # Options: "one_way_anova", "kruskal_dunn", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "response", positive = "Yes",
       predictors = c("measurement_a", "measurement_b", "measurement_c"),
       seed = 6000L, folds = 5L, holdout = 0.2,
