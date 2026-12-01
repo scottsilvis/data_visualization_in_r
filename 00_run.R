@@ -272,7 +272,9 @@ study <- list(
     # ---- Classification model comparison (nested cross-validation) ----
     # Compares models on the same outer assessment subjects; tunes each inside
     # every outer training set. The outcome needs two labels; predictors are numeric.
-    # models: at least two of "ridge", "elastic_net", "pca_lda"; default all three.
+    # models: at least two of "ridge", "elastic_net", "pca_lda", "decision_tree",
+    #   "random_forest", "boosted_tree", "neural_network"; default the first three.
+    #   Tuning settings for the last four are in classification_compare_extended.
     # outer_folds, inner_folds: whole numbers of at least 2; defaults 5 and 4.
     # site: NULL (default) or a column; stratifies by site and outcome.
     # holdout: 0 (default, none) or a proportion kept out of tuning and model choice.
@@ -297,6 +299,41 @@ study <- list(
       elastic_net_alpha = c(0.25, 0.5, 0.75),
       elastic_net_lambda = c(0.001, 0.01, 0.1, 1),
       pca_components = c(1, 2, 3),
+      metric = "roc_auc",
+      selection = "best_mean",
+      overrides = NULL,
+      notes = ""
+    ),
+
+    # ---- Classification comparison with tree, forest, boosting, and network models ----
+    # Same design as classification_compare; this example adds the four newer models to
+    # ridge with small grids. Omitted grids use the defaults in docs/classification_compare.md.
+    # tree_cp: values in (0, 1]; tree_maxdepth: whole numbers 1 to 30. Ties: larger cp, then
+    #   smaller depth.
+    # forest_mtry: whole numbers up to the number of predictors; forest_trees: fixed tree count;
+    #   threads: 1 by default for reproducible runs. Ties: smaller mtry.
+    # boost_max_depth, boost_nrounds: whole numbers; boost_learning_rate: values in (0, 1].
+    #   Each candidate runs exactly its rounds (no early stopping). Ties: smaller depth, fewer
+    #   rounds, smaller learning rate.
+    # nn_hidden_units: whole numbers; nn_decay: positive weight decay; nn_maxit: fixed maximum
+    #   iterations. A fit that has not converged is recorded and cannot be chosen; raise nn_maxit
+    #   or change the grid if no setting converges. Ties: fewer units, then larger decay.
+    # overrides use each model's parameter names, e.g.
+    #   list(decision_tree = list(cp = 0.05, maxdepth = 2, reason = "..."))
+    #   list(neural_network = list(hidden_units = 2, decay = 0.1, reason = "...")).
+    classification_compare_extended = list(
+      data = "classification", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
+      method = "classification_compare", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
+      id = "subject_id", outcome = "response", positive = "Yes",
+      predictors = c("measurement_a", "measurement_b", "measurement_c"),
+      site = NULL,
+      models = c("ridge", "decision_tree", "random_forest", "boosted_tree", "neural_network"),
+      seed = 6200L, outer_folds = 3L, inner_folds = 3L, holdout = 0.2,
+      ridge_lambda = c(0.1, 1, 10),
+      tree_cp = c(0.05, 0.01), tree_maxdepth = c(2, 4),
+      forest_mtry = c(1, 2), forest_trees = 100L, threads = 1L,
+      boost_max_depth = c(2, 3), boost_learning_rate = c(0.1, 0.3), boost_nrounds = c(20, 40),
+      nn_hidden_units = c(2, 4), nn_decay = c(0.1, 0.01), nn_maxit = 500L,
       metric = "roc_auc",
       selection = "best_mean",
       overrides = NULL,

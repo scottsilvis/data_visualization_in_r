@@ -60,10 +60,15 @@ run_study <- function(study, analyses = names(study$analyses)) {
   if (any(methods %in% c("one_way_anova", "repeated_measures"))) required <- c(required, "emmeans")
   if ("repeated_measures" %in% methods) required <- c(required, "nlme")
   if ("ridge_logistic" %in% methods) required <- c(required, "glmnet")
-  # classification_compare needs glmnet or MASS only for the models selected.
+  # classification_compare needs a modelling package only for the models selected.
   for (spec in study$analyses[analyses][methods == "classification_compare"]) {
-    if (any(c("ridge", "elastic_net") %in% spec$models)) required <- c(required, "glmnet")
-    if ("pca_lda" %in% spec$models) required <- c(required, "MASS")
+    models <- if (is.null(spec$models)) compare_default_models else spec$models
+    if (any(c("ridge", "elastic_net") %in% models)) required <- c(required, "glmnet")
+    required <- c(required, c(
+      pca_lda = "MASS", decision_tree = "rpart", random_forest = "ranger",
+      boosted_tree = "xgboost", neural_network = "nnet"
+    )[intersect(models, c("pca_lda", "decision_tree", "random_forest", "boosted_tree",
+                          "neural_network"))])
   }
   required <- unique(required)
   # The separation check in logistic_regression uses a linear program.

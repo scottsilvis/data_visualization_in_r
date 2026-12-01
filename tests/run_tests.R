@@ -1046,6 +1046,170 @@ too_many$pca_components <- c(1, 4)
 stopifnot(grepl("number of predictors", compare_error(compare_path, too_many), fixed = TRUE))
 unlink(collinear_path)
 
+# ---- Check the tree, forest, boosting, and neural-network comparison models ----
+
+extended_spec <- study$analyses$classification_compare_extended
+extended_run <- run_analysis(compare_path, extended_spec)$tables
+extended_models <- extended_spec$models
+ridge_only <- compare_spec
+ridge_only$models <- c("ridge", "pca_lda")
+ridge_only$seed <- extended_spec$seed
+ridge_only$outer_folds <- extended_spec$outer_folds
+ridge_only$inner_folds <- extended_spec$inner_folds
+ridge_run <- run_analysis(compare_path, ridge_only)$tables
+
+# Every model scores the same outer assessment subjects as ridge, once each, with valid probabilities.
+extended_predictions <- extended_run$outer_predictions
+stopifnot(
+  identical(unique(extended_predictions$model), extended_models),
+  all(is.finite(extended_predictions$probability)),
+  all(extended_predictions$probability >= 0 & extended_predictions$probability <= 1),
+  all(table(extended_predictions$model, extended_predictions$subject_id) == 1L),
+  identical(extended_run$outer_folds, ridge_run$outer_folds),
+  identical(extended_run$inner_folds, ridge_run$inner_folds)
+)
+assessed_by <- function(model) {
+  part <- extended_predictions[extended_predictions$model == model, c("subject_id", "outer_fold")]
+  part[order(part$outer_fold, part$subject_id), ] |> `rownames<-`(NULL)
+}
+for (model in setdiff(extended_models, "ridge")) {
+  stopifnot(identical(assessed_by(model), assessed_by("ridge")))
+}
+stopifnot(identical(sort(unique(extended_run$selected_settings$model)), sort(extended_models)),
+          all(c("used_cp", "used_nrounds", "used_decay") %in% names(extended_run$selected_settings)),
+          all(extended_run$candidate_summary$inner_failures == 0L))
+
+# Positive-class mapping: probabilities rank held-out positives high, and flipping the
+# training labels flips that ranking.
+extended_grids <- compare_grids(extended_spec, 3L)
+extended_settings <- compare_settings(extended_spec)
+test_x <- as.matrix(original[61:120, c("measurement_a", "measurement_b", "measurement_c")])
+test_y <- as.integer(original$response[61:120] == "Yes")
+for (model in c("decision_tree", "random_forest", "boosted_tree", "neural_network")) {
+  grid <- extended_grids[[model]]
+  forward <- compare_predict(model, grid, fit_x, fit_y, test_x, extended_settings)
+  backward <- compare_predict(model, grid, fit_x, 1L - fit_y, test_x, extended_settings)
+  forward_auc <- apply(forward, 2, function(p) ridge_score(test_y, p, "roc_auc"))
+  backward_auc <- apply(backward, 2, function(p) ridge_score(test_y, p, "roc_auc"))
+  stopifnot(mean(forward_auc) > 0.6, mean(backward_auc) < 0.4)
+}
+
+# Forest and network fits are deterministic and leave the caller's random numbers alone.
+rng_check <- function(model) {
+  set.seed(7301)
+  first <- compare_predict(model, extended_grids[[model]], fit_x, fit_y, new_x, extended_settings)
+  state <- .Random.seed
+  second <- compare_predict(model, extended_grids[[model]], fit_x, fit_y, new_x, extended_settings)
+  identical(first, second) && identical(state, .Random.seed)
+}
+stopifnot(rng_check("random_forest"), rng_check("neural_network"), rng_check("boosted_tree"))
+rm(".Random.seed", envir = globalenv())
+invisible(compare_predict("neural_network", extended_grids$neural_network, fit_x, fit_y, new_x,
+                          extended_settings))
+stopifnot(!exists(".Random.seed", envir = globalenv(), inherits = FALSE))
+set.seed(1)
+different_seed <- extended_settings
+different_seed$seed <- extended_settings$seed + 1L
+stopifnot(!identical(
+  compare_predict("random_forest", extended_grids$random_forest, fit_x, fit_y, new_x, extended_settings),
+  compare_predict("random_forest", extended_grids$random_forest, fit_x, fit_y, new_x, different_seed)
+))
+
+# An override on a new model keeps the recommendation and changes the setting used.
+tree_override <- extended_spec
+tree_override$overrides <- list(decision_tree = list(cp = 0.01, maxdepth = 4,
+                                                     reason = "Depth fixed before analysis."))
+tree_override_run <- run_analysis(compare_path, tree_override)$tables
+auto_tree <- extended_run$selected_settings[extended_run$selected_settings$model == "decision_tree", ]
+over_tree <- tree_override_run$selected_settings[tree_override_run$selected_settings$model == "decision_tree", ]
+stopifnot(
+  all(over_tree$used_setting == "cp=0.01, maxdepth=4"), all(over_tree$override),
+  identical(over_tree$recommended_setting, auto_tree$recommended_setting),
+  all(over_tree$override_reason == "Depth fixed before analysis."),
+  all(over_tree$used_cp == 0.01), all(over_tree$used_maxdepth == 4),
+  identical(tree_override_run$candidate_summary, extended_run$candidate_summary),
+  !any(tree_override_run$selected_settings$override[tree_override_run$selected_settings$model != "decision_tree"])
+)
+for (bad_override in list(
+  list(decision_tree = list(cp = 0.5, maxdepth = 4, reason = "Not in the grid.")),
+  list(decision_tree = list(cp = 0.01, reason = "Missing a parameter.")),
+  list(neural_network = list(hidden_units = 3, decay = 0.1, reason = "Not in the grid."))
+)) {
+  bad_spec <- extended_spec
+  bad_spec$overrides <- bad_override
+  stopifnot(is.character(compare_error(compare_path, bad_spec)))
+}
+
+# Grid validation, defaults, and tie-break order.
+bad_mtry <- extended_spec
+bad_mtry$forest_mtry <- 4
+stopifnot(grepl("forest_mtry", compare_error(compare_path, bad_mtry), fixed = TRUE))
+default_grids <- compare_grids(list(models = c("decision_tree", "boosted_tree", "neural_network")), 3L)
+stopifnot(
+  identical(default_grids$decision_tree$candidate[1:2], c("cp=0.05, maxdepth=2", "cp=0.05, maxdepth=4")),
+  identical(default_grids$boosted_tree$candidate[1], "max_depth=2, nrounds=25, learning_rate=0.1"),
+  identical(default_grids$neural_network$candidate[1:2],
+            c("hidden_units=2, decay=0.1", "hidden_units=2, decay=0.01")),
+  identical(compare_settings(list(seed = 5L))$threads, 1L)
+)
+
+# A tree pruned to its root is a valid fit that predicts the fitting prevalence.
+root_grid <- compare_grids(list(models = c("ridge", "decision_tree"), ridge_lambda = 1,
+                                tree_cp = 1, tree_maxdepth = 3), 3L)$decision_tree
+root_probability <- compare_predict("decision_tree", root_grid, fit_x, fit_y, new_x)
+stopifnot(all(abs(root_probability - mean(fit_y)) < 1e-12))
+root_spec <- extended_spec
+root_spec$models <- c("ridge", "decision_tree")
+root_spec$tree_cp <- 1
+root_run <- run_analysis(compare_path, root_spec)$tables
+root_tree <- root_run$outer_predictions[root_run$outer_predictions$model == "decision_tree", ]
+stopifnot(all(tapply(root_tree$probability, root_tree$outer_fold, function(p) length(unique(p))) == 1L))
+
+# Probabilities must be finite and in [0, 1].
+for (invalid in c(1.2, -0.1, NA_real_, Inf)) {
+  stopifnot(grepl("finite and in", tryCatch(
+    compare_check_probability(matrix(c(0.5, invalid), 2, 1), "test", 2L, 1L),
+    error = conditionMessage), fixed = TRUE))
+}
+
+# A neural network that does not converge is recorded and cannot win; stopping is clear.
+unconverged <- extended_spec
+unconverged$models <- c("ridge", "neural_network")
+unconverged$nn_maxit <- 1L
+unconverged_message <- compare_error(compare_path, unconverged)
+stopifnot(grepl("No neural_network setting could be scored in every inner fold",
+                unconverged_message, fixed = TRUE),
+          grepl("did not converge within 1 iterations", unconverged_message, fixed = TRUE))
+nn_grid <- extended_grids$neural_network
+nn_scores <- compare_inner_scores("neural_network", nn_grid, fit_x, fit_y,
+                                  rep(1:3, length.out = length(fit_y)), extended_settings)
+failing_scores <- nn_scores
+failing_scores$failure[failing_scores$candidate == nn_grid$candidate[1]] <- "did not converge"
+failing_scores$roc_auc[failing_scores$candidate == nn_grid$candidate[1]] <- NA_real_
+failing_scores$log_loss[failing_scores$candidate == nn_grid$candidate[1]] <- NA_real_
+failing_rank <- compare_rank(failing_scores, nn_grid, "roc_auc", "best_mean")
+stopifnot(
+  is.na(failing_rank$rank[1]), !failing_rank$recommended[1], failing_rank$inner_failures[1] == 3L,
+  sum(failing_rank$recommended) == 1L, failing_rank$fold_wins[1] == 0L, sum(failing_rank$fold_wins) == 3L
+)
+failing_scores$failure[] <- "did not converge"
+failing_scores[c("roc_auc", "log_loss")] <- NA_real_
+stopifnot(grepl("No neural_network setting", tryCatch(
+  compare_rank(failing_scores, nn_grid, "roc_auc", "best_mean"), error = conditionMessage)))
+
+# A recommended or overridden setting that fails on its final refit stops the run.
+failed_refit <- matrix(0.5, 2, 2)
+attr(failed_refit, "failure") <- c("", "did not converge within 500 iterations")
+stopifnot(
+  identical(compare_used_probability(failed_refit, nn_grid[1:2, ], 1L, "test"), c(0.5, 0.5)),
+  grepl("cannot be used", tryCatch(compare_used_probability(failed_refit, nn_grid[1:2, ], 2L, "outer fold 1 refit"),
+                                  error = conditionMessage), fixed = TRUE)
+)
+bad_override_run <- unconverged
+bad_override_run$nn_maxit <- 2L
+bad_override_run$overrides <- list(neural_network = list(hidden_units = 4, decay = 0.01, reason = "Fixed."))
+stopifnot(is.character(compare_error(compare_path, bad_override_run)))
+
 # ---- Check validation of observation keys ----
 
 fixture <- tempfile(fileext = ".csv")

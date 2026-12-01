@@ -146,7 +146,10 @@ Used by `classification_compare`. The layout is the binary classification layout
 above: one row per subject, unique IDs, a complete two-label outcome, and finite
 numeric predictors. Duplicate IDs are rejected. Add an optional site column
 and set `site` in `00_run.R` to stratify folds by site and outcome. Every
-site-by-outcome group needs enough subjects for the requested folds. See
+site-by-outcome group needs enough subjects for the requested folds. Tree,
+forest, boosting, and neural-network models need at least two predictors that
+vary within the rows used to fit them, and a number of subjects that supports the
+requested folds. Missing values are not imputed; every predictor must be finite. See
 the [classification CSV](examples/classification.csv) and the
 [comparison guide](../docs/classification_compare.md).
 
