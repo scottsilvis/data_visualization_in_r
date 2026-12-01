@@ -50,16 +50,20 @@ prepare_paired_data <- function(path, spec, numeric_outcome = TRUE) {
   # Eligible subjects belong to the selected group, whether or not they have visit rows.
   eligible_ids <- unique(data$id[data$group == spec$group_level])
   selected <- data[data$group == spec$group_level & data$time %in% visits, , drop = FALSE]
-  if (numeric_outcome) {
-    selected$value <- parse_numeric(selected$value, "Outcome")
-  }
+  value <- suppressWarnings(as.numeric(selected$value))
+  if (any(!is.na(selected$value) & !is.finite(value))) stop("Outcomes must be finite numbers or missing.")
+  selected$value <- value
 
-  # Match by subject ID, not row position. NA means no row or a missing outcome.
-  first <- selected$value[match(paste(eligible_ids, visits[1]), paste(selected$id, selected$time))]
-  second <- selected$value[match(paste(eligible_ids, visits[2]), paste(selected$id, selected$time))]
-  has_row <- function(visit) paste(eligible_ids, visit) %in% paste(selected$id, selected$time)
-  row_first <- has_row(visits[1])
-  row_second <- has_row(visits[2])
+  # Match IDs within each visit. The match index also distinguishes absent rows
+  # from present rows with missing measurements.
+  first_visit <- selected[selected$time == visits[1], , drop = FALSE]
+  second_visit <- selected[selected$time == visits[2], , drop = FALSE]
+  first_index <- match(eligible_ids, first_visit$id)
+  second_index <- match(eligible_ids, second_visit$id)
+  first <- first_visit$value[first_index]
+  second <- second_visit$value[second_index]
+  row_first <- !is.na(first_index)
+  row_second <- !is.na(second_index)
   complete <- !is.na(first) & !is.na(second)
 
   excluded_ids <- eligible_ids[!complete]
@@ -170,8 +174,12 @@ run_paired <- function(path, spec) {
 # spec supplies confidence (proportion); alternative is a valid alternative string.
 # Returns the comparison table, caption text, and methods sentence.
 fit_paired_t <- function(pairs, spec, alternative) {
-  confidence <- check_confidence(spec)
-  if (stats::sd(pairs$difference) <= .Machine$double.eps * max(1, abs(mean(pairs$difference)))) {
+  confidence <- spec$confidence
+  if (length(confidence) != 1L || !is.numeric(confidence) || !is.finite(confidence) ||
+      confidence <= 0 || confidence >= 1) {
+    stop("Set confidence to a number between zero and one.")
+  }
+  if (length(unique(pairs$difference)) == 1L) {
     stop("Paired differences are constant, so the t-test cannot be computed.")
   }
   test <- stats::t.test(pairs$first, pairs$second, paired = TRUE,
