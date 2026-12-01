@@ -151,8 +151,8 @@ study <- list(
 
     # ---- Exact McNemar test ----
     # group_level: one group label. visits: two visit labels; the discordant
-    # pairs are counted by which visit has the event. event: the outcome label
-    # counted as the event. Subjects without both outcomes are excluded.
+    # pairs are counted by which visit has the event. Set event and non_event
+    # to the two outcome labels, even if only one occurs.
     # annotate: TRUE (default) or FALSE. The test is always two-sided.
     paired_binary_mcnemar = list(
       data = "paired_binary", # Options: "endpoint", "visits", "classification", "responders", "paired_binary".
@@ -160,7 +160,7 @@ study <- list(
       id = "subject_id", outcome = "response", group = "treatment", time = "visit",
       group_level = "High", # Options: "Control", "High".
       visits = c("Week 8", "Baseline"), # Options: two of "Baseline", "Week 4", "Week 8".
-      event = "Yes",
+      event = "Yes", non_event = "No",
       annotate = TRUE,
       notes = ""
     ),

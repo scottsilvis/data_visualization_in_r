@@ -398,6 +398,22 @@ stopifnot(
   grepl("not computed", concordant_result$annotation, fixed = TRUE),
   concordant_result$tables$pairing$analyzed_pairs == 10L
 )
+
+# A declared non-event label permits a valid study with no observed events.
+no_events_fixture <- write_fixture(mcnemar_rows(rep(FALSE, 10), rep(FALSE, 10)))
+no_events_result <- run_analysis(no_events_fixture, mcnemar)
+no_events_row <- no_events_result$tables$comparisons
+stopifnot(
+  no_events_row$n_discordant == 0L, is.na(no_events_row$p_value),
+  grepl("not computed", no_events_row$status, fixed = TRUE),
+  identical(unname(unlist(no_events_result$tables$paired_table[2, 3:4])), c(0L, 10L))
+)
+wrong_label <- mcnemar
+wrong_label$non_event <- "Unknown"
+label_error <- tryCatch(run_analysis(no_events_fixture, wrong_label), error = conditionMessage)
+stopifnot(is.character(label_error), grepl("Unexpected outcome labels", label_error, fixed = TRUE))
+unlink(no_events_fixture)
+
 unlink(c(mcnemar_fixture, concordant_fixture))
 
 # ---- Check Spearman correlation ----

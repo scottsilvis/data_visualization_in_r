@@ -6,9 +6,10 @@ the paired binary CSV). Pairing, duplicate-key rejection, and incomplete-pair
 accounting are shared with the paired numeric workflows (see
 [paired visits](paired_visits.md)).
 
-- `group_level`, `visits`, `event`: the group, two visits, and event label. The
-  event label must occur among the complete pairs, and the outcome must have one
-  other label.
+- Set `group_level` and `visits`, then declare `event` and `non_event` as
+  distinct outcome labels. Either label may be absent from the complete pairs.
+  Complete pairs with an unexpected label raise an error. Older configurations
+  that omit `non_event` can still run when the event occurs.
 - Output: the paired 2x2 table (rows are the first visit, columns the second),
   both discordant directions (event at the first visit only, event at the second
   only), the comparison, and the `pairing` and `excluded_subjects` tables.

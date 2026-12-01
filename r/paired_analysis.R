@@ -245,23 +245,43 @@ fit_signed_rank <- function(pairs, spec, alternative) {
 # ---- Exact McNemar test ----
 
 # path: one CSV path string, visits layout with a binary outcome label.
-# spec: analysis list like the paired numeric workflows, plus event (the outcome
-# label counted as the event; it must occur among the complete pairs) and annotate.
+# spec: paired analysis settings with event, optional non_event, and annotate.
+# Both outcome labels are single strings. Supply both for single-label data.
 # Returns tables, plot, annotation, diagnostic (NULL), and methods.
 run_mcnemar <- function(path, spec) {
   annotate <- check_annotate(spec)
-  if (length(spec$event) != 1L || !is.character(spec$event)) stop("Set event to one outcome label.")
+  if (!is.character(spec$event) || length(spec$event) != 1L ||
+      is.na(spec$event) || !nzchar(spec$event)) {
+    stop("Set event to one non-empty outcome label.")
+  }
   input <- prepare_paired_data(path, spec, numeric_outcome = FALSE)
   pairs <- input$pairs
   visits <- spec$visits
   labels <- unique(c(pairs$first, pairs$second))
-  if (!spec$event %in% labels) stop("Event label not found among the complete pairs: ", spec$event)
-  other_labels <- setdiff(labels, spec$event)
-  if (length(other_labels) > 1L) {
-    stop("The outcome must have two labels: the event and one other. Found: ",
-         paste(labels, collapse = ", "))
+  non_event <- spec$non_event
+  if (is.null(non_event)) {
+    # Existing configurations can still infer the second label when the event occurs.
+    if (!spec$event %in% labels) {
+      stop("Event label not found among the complete pairs. Set non_event explicitly ",
+           "if the event did not occur: ", spec$event)
+    }
+    other_labels <- setdiff(labels, spec$event)
+    if (length(other_labels) > 1L) {
+      stop("The outcome must have two labels: the event and one other. Found: ",
+           paste(labels, collapse = ", "))
+    }
+    non_event <- if (length(other_labels)) other_labels else paste("not", spec$event)
+  } else {
+    if (!is.character(non_event) || length(non_event) != 1L ||
+        is.na(non_event) || !nzchar(non_event) || non_event == spec$event) {
+      stop("Set non_event to one non-empty outcome label distinct from event.")
+    }
+    unknown_labels <- setdiff(labels, c(spec$event, non_event))
+    if (length(unknown_labels)) {
+      stop("Unexpected outcome labels among the complete pairs: ",
+           paste(unknown_labels, collapse = ", "))
+    }
   }
-  non_event <- if (length(other_labels)) other_labels else paste("not", spec$event)
 
   event_first <- pairs$first == spec$event
   event_second <- pairs$second == spec$event
@@ -329,8 +349,8 @@ run_mcnemar <- function(path, spec) {
                   comparisons = comparisons),
     plot = plot, annotation = annotation, diagnostic = NULL,
     methods = paste(
-      sprintf("The binary outcome %s (event = %s) was compared between %s and %s in group %s.",
-              spec$outcome, spec$event, visits[1], visits[2], spec$group_level),
+      sprintf("The binary outcome %s (event = %s, non-event = %s) was compared between %s and %s in group %s.",
+              spec$outcome, spec$event, non_event, visits[1], visits[2], spec$group_level),
       pairing_sentence(input$pairing, difference = FALSE),
       excluded_pairs_sentence(input$excluded), test_sentence, spec$notes
     )
