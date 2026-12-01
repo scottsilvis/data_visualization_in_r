@@ -29,6 +29,11 @@ Use `kruskal_dunn` for a rank-based comparison of independent groups. See the
 Use `wilcoxon_rank_sum` for two chosen independent groups. See the
 [method guide](wilcoxon_rank_sum.md).
 
+## Paired visits
+
+Use `paired_t_test` or `wilcoxon_signed_rank` for two visits in one group. See the
+[method guide](paired_visits.md).
+
 ## Repeated measures
 
 Use `repeated_measures` for a numeric outcome across categorical visits

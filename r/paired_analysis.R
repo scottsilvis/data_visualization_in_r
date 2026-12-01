@@ -1,0 +1,243 @@
+# paired_analysis.R
+# Purpose: Paired t-test and Wilcoxon signed-rank test for two visits in one group.
+# Input: The visits-style CSV path and one named analysis list from 00_run.R.
+# Output: Tables, plot, caption text, and methods prose in the run_analysis() format.
+
+# ---- Prepare paired data (shared) ----
+
+# path: one CSV path string, long layout with one row per subject and visit.
+# spec: analysis list with id, outcome, group, time (exact CSV headers),
+#   group_level (one group label), and visits (two visit labels; the
+#   difference is the first visit minus the second).
+# Returns a list with:
+#   pairs: data frame, one row per complete pair (id, first, second, difference)
+#   pairing: one-row data frame of eligible, analyzed, excluded, and missing counts
+#   excluded: data frame of excluded subjects (id, reason); zero rows if none
+prepare_paired_data <- function(path, spec) {
+  columns <- c(spec$id, spec$outcome, spec$group, spec$time)
+  if (length(columns) != 4L || anyDuplicated(columns)) {
+    stop("Set distinct ID, outcome, group, and time columns for paired analyses.")
+  }
+  visits <- spec$visits
+  if (!is.character(visits) || length(visits) != 2L || anyDuplicated(visits) || anyNA(visits)) {
+    stop("Set visits to two distinct visit labels; the first minus the second is the difference.")
+  }
+  if (length(spec$group_level) != 1L || !is.character(spec$group_level)) {
+    stop("Set group_level to one group label.")
+  }
+  raw <- readr::read_csv(
+    path, col_types = readr::cols(.default = readr::col_character()), progress = FALSE
+  )
+  if (nrow(readr::problems(raw))) stop("CSV has parsing problems.")
+  if (!all(columns %in% names(raw))) {
+    stop("Missing columns: ", paste(setdiff(columns, names(raw)), collapse = ", "))
+  }
+  data <- as.data.frame(raw[columns])
+  names(data) <- c("id", "value", "group", "time")
+  if (anyNA(data[c("id", "group", "time")])) stop("ID, group, and visit values must be present.")
+  if (anyDuplicated(data[c("id", "time")])) stop("Repeated observation keys: id + time")
+  if (anyDuplicated(unique(data[c("id", "group")])$id)) {
+    stop("Each subject must belong to a single group.")
+  }
+  if (!spec$group_level %in% data$group) stop("Group not found in the data: ", spec$group_level)
+  if (!all(visits %in% data$time)) {
+    stop("Visits not found in the data: ", paste(setdiff(visits, data$time), collapse = ", "))
+  }
+
+  # Eligible subjects belong to the selected group, whether or not they have visit rows.
+  eligible_ids <- unique(data$id[data$group == spec$group_level])
+  selected <- data[data$group == spec$group_level & data$time %in% visits, , drop = FALSE]
+  value <- suppressWarnings(as.numeric(selected$value))
+  if (any(!is.na(selected$value) & !is.finite(value))) stop("Outcomes must be finite numbers or missing.")
+  selected$value <- value
+
+  # Match by subject ID, not row position. NA means no row or a missing outcome.
+  first <- selected$value[match(paste(eligible_ids, visits[1]), paste(selected$id, selected$time))]
+  second <- selected$value[match(paste(eligible_ids, visits[2]), paste(selected$id, selected$time))]
+  has_row <- function(visit) paste(eligible_ids, visit) %in% paste(selected$id, selected$time)
+  row_first <- has_row(visits[1])
+  row_second <- has_row(visits[2])
+  complete <- !is.na(first) & !is.na(second)
+
+  excluded_ids <- eligible_ids[!complete]
+  reason <- ifelse(!row_first[!complete] | !row_second[!complete],
+                   "missing visit row", "missing outcome")
+  excluded <- data.frame(id = excluded_ids, reason = reason)
+  pairs <- data.frame(id = eligible_ids[complete], first = first[complete],
+                      second = second[complete])
+  pairs$difference <- pairs$first - pairs$second
+  if (nrow(pairs) < 2L) stop("At least two complete pairs are required.")
+
+  pairing <- data.frame(
+    group = spec$group_level, visit_1 = visits[1], visit_2 = visits[2],
+    eligible_subjects = length(eligible_ids), analyzed_pairs = nrow(pairs),
+    excluded_subjects = length(excluded_ids),
+    missing_rows_visit_1 = sum(!row_first), missing_rows_visit_2 = sum(!row_second),
+    missing_outcomes_visit_1 = sum(row_first & is.na(first)),
+    missing_outcomes_visit_2 = sum(row_second & is.na(second))
+  )
+  list(pairs = pairs, pairing = pairing, excluded = excluded)
+}
+
+# pairing: one-row data frame from prepare_paired_data(). Returns methods sentences.
+pairing_sentence <- function(pairing) {
+  sprintf(paste(
+    "Pairs were matched by subject ID within group %s, and the difference was %s minus %s.",
+    "Of %d eligible subjects, %d complete pairs were analyzed and %d were excluded.",
+    "Missing visit rows: %d for %s, %d for %s.",
+    "Missing outcomes in present rows: %d for %s, %d for %s."
+  ), pairing$group, pairing$visit_1, pairing$visit_2,
+  pairing$eligible_subjects, pairing$analyzed_pairs, pairing$excluded_subjects,
+  pairing$missing_rows_visit_1, pairing$visit_1, pairing$missing_rows_visit_2, pairing$visit_2,
+  pairing$missing_outcomes_visit_1, pairing$visit_1, pairing$missing_outcomes_visit_2, pairing$visit_2)
+}
+
+# spec: analysis list. Returns the alternative string after checking it.
+paired_alternative <- function(spec) {
+  alternative <- spec$alternative
+  if (is.null(alternative)) alternative <- "two.sided"
+  if (length(alternative) != 1L || !alternative %in% c("two.sided", "less", "greater")) {
+    stop("Set alternative to \"two.sided\", \"less\", or \"greater\".")
+  }
+  alternative
+}
+
+# alternative: one valid alternative string; first, second: visit labels.
+# Returns the alternative hypothesis in words for the methods text.
+alternative_sentence <- function(alternative, first, second) {
+  switch(alternative,
+    two.sided = sprintf("the paired differences (%s minus %s) are not centered at zero", first, second),
+    greater = sprintf("%s values tend to be greater than %s values", first, second),
+    less = sprintf("%s values tend to be less than %s values", first, second))
+}
+
+# ---- Run a paired analysis ----
+
+# path: one CSV path string. spec: one named analysis list.
+# Returns tables, plot, annotation, diagnostic (NULL), and methods in the
+# same shape as run_analysis() for the other methods.
+run_paired <- function(path, spec) {
+  alternative <- paired_alternative(spec)
+  annotate <- spec$annotate
+  if (is.null(annotate)) annotate <- TRUE
+  if (!isTRUE(annotate) && !isFALSE(annotate)) stop("Set annotate to TRUE or FALSE.")
+  fit <- switch(spec$method,
+    paired_t_test = fit_paired_t,
+    wilcoxon_signed_rank = fit_signed_rank,
+    stop("Unknown method: ", spec$method)
+  )
+  input <- prepare_paired_data(path, spec)
+  test <- fit(input$pairs, spec, alternative)
+  visits <- spec$visits
+
+  long <- data.frame(
+    id = rep(input$pairs$id, 2L),
+    visit = factor(rep(visits, each = nrow(input$pairs)), levels = visits),
+    value = c(input$pairs$first, input$pairs$second)
+  )
+  plot <- ggplot2::ggplot(long, ggplot2::aes(visit, value, group = id)) +
+    ggplot2::geom_line(alpha = 0.4) + ggplot2::geom_point() +
+    ggplot2::theme_bw(base_size = 11) +
+    ggplot2::labs(
+      y = spec$outcome, x = NULL,
+      caption = if (annotate) test$annotation
+    ) +
+    ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0))
+
+  excluded_text <- NULL
+  if (nrow(input$excluded)) {
+    excluded_text <- paste0("Excluded subjects: ", paste(
+      sprintf("%s (%s)", input$excluded$id, input$excluded$reason), collapse = "; "), ".")
+  }
+  list(
+    tables = list(pairing = input$pairing, excluded_subjects = input$excluded,
+                  differences = input$pairs, comparisons = test$comparisons),
+    plot = plot, annotation = if (annotate) test$annotation, diagnostic = NULL,
+    methods = paste(
+      sprintf("%s was compared between %s and %s in group %s.", spec$outcome, visits[1],
+              visits[2], spec$group_level),
+      pairing_sentence(input$pairing), excluded_text, test$methods,
+      sprintf("The alternative hypothesis was that %s (%s).",
+              alternative_sentence(alternative, visits[1], visits[2]), alternative),
+      spec$notes
+    )
+  )
+}
+
+# ---- Paired t-test ----
+
+# pairs: data frame of complete pairs with numeric first, second, difference.
+# spec supplies confidence (proportion); alternative is a valid alternative string.
+# Returns the comparison table, caption text, and methods sentence.
+fit_paired_t <- function(pairs, spec, alternative) {
+  confidence <- spec$confidence
+  if (length(confidence) != 1L || !is.numeric(confidence) || !is.finite(confidence) ||
+      confidence <= 0 || confidence >= 1) {
+    stop("Set confidence to a number between zero and one.")
+  }
+  if (stats::sd(pairs$difference) <= .Machine$double.eps * max(1, abs(mean(pairs$difference)))) {
+    stop("Paired differences are constant, so the t-test cannot be computed.")
+  }
+  test <- stats::t.test(pairs$first, pairs$second, paired = TRUE,
+                        alternative = alternative, conf.level = confidence)
+  comparisons <- data.frame(
+    comparison = paste(spec$visits, collapse = " - "), group = spec$group_level,
+    n_pairs = nrow(pairs), mean_difference = unname(test$estimate),
+    lower = test$conf.int[1], upper = test$conf.int[2], confidence = confidence,
+    t_statistic = unname(test$statistic), df = unname(test$parameter),
+    p_value = test$p.value, alternative = alternative
+  )
+  list(
+    comparisons = comparisons,
+    annotation = sprintf("%s (n = %d): mean difference %.3g (CI %.3g to %.3g), t(%g) = %.3g, p %s (%s)",
+                         comparisons$comparison, comparisons$n_pairs, comparisons$mean_difference,
+                         comparisons$lower, comparisons$upper, comparisons$df,
+                         comparisons$t_statistic,
+                         format.pval(comparisons$p_value, digits = 3, eps = 0.001), alternative),
+    methods = sprintf(paste(
+      "A paired t-test (stats::t.test with paired = TRUE) was used, with a %g%% confidence",
+      "interval for the mean paired difference. It assumes the paired differences are",
+      "approximately normal."
+    ), confidence * 100)
+  )
+}
+
+# ---- Wilcoxon signed-rank test ----
+
+# pairs: data frame of complete pairs with numeric first, second, difference.
+# alternative is a valid alternative string. spec supplies visits and group_level.
+# Returns the comparison table, caption text, and methods sentence.
+fit_signed_rank <- function(pairs, spec, alternative) {
+  zero_count <- sum(pairs$difference == 0)
+  if (zero_count == nrow(pairs)) {
+    stop("Every paired difference is zero, so the signed-rank test cannot be computed.")
+  }
+  # exact = FALSE gives the normal approximation. R drops zero differences before
+  # ranking and applies a tie correction to the variance; correct = TRUE adds the
+  # continuity correction.
+  test <- stats::wilcox.test(pairs$first, pairs$second, paired = TRUE,
+                             alternative = alternative, exact = FALSE, correct = TRUE)
+  comparisons <- data.frame(
+    comparison = paste(spec$visits, collapse = " - "), group = spec$group_level,
+    n_pairs = nrow(pairs), n_zero_differences = zero_count,
+    n_nonzero_differences = nrow(pairs) - zero_count,
+    v_statistic = unname(test$statistic), p_value = test$p.value,
+    alternative = alternative, continuity_correction = TRUE, exact = FALSE
+  )
+  list(
+    comparisons = comparisons,
+    annotation = sprintf("%s (n = %d, %d zero): V = %.3g, p %s (%s)",
+                         comparisons$comparison, comparisons$n_pairs, zero_count,
+                         comparisons$v_statistic,
+                         format.pval(comparisons$p_value, digits = 3, eps = 0.001), alternative),
+    methods = paste(
+      "The Wilcoxon signed-rank test (stats::wilcox.test with paired = TRUE, exact = FALSE,",
+      "correct = TRUE) used the normal approximation with a continuity correction.",
+      sprintf("Of %d complete pairs, %d had a zero difference.", nrow(pairs), zero_count),
+      "Zero differences were dropped before ranking, so the approximation used only the",
+      sprintf("%d nonzero differences; tied absolute differences received average ranks and a",
+              nrow(pairs) - zero_count),
+      "tie correction in the variance. V is the sum of ranks of positive differences."
+    )
+  )
+}

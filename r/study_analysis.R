@@ -115,6 +115,7 @@ comparison_label <- function(row) {
 # Returns a named list containing tables, plots, and report text.
 run_analysis <- function(path, spec) {
   if (identical(spec$method, "ridge_logistic")) return(run_ridge(path, spec))
+  if (spec$method %in% c("paired_t_test", "wilcoxon_signed_rank")) return(run_paired(path, spec))
   # Kruskal-Wallis with Dunn comparisons is rank-based and has no confidence level.
   if (!spec$method %in% c("kruskal_dunn", "wilcoxon_rank_sum") &&
       (length(spec$confidence) != 1L || !is.numeric(spec$confidence) ||

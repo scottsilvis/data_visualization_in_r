@@ -30,7 +30,7 @@ study <- list(
     # Use notes for optional methods text.
     endpoint = list(
       data = "endpoint", # Options: "endpoint", "visits", "classification".
-      method = "one_way_anova", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "repeated_measures", "ridge_logistic".
+      method = "one_way_anova", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment",
       group_levels = c("Control", "Low", "High"),
       confidence = 0.95,
@@ -44,7 +44,7 @@ study <- list(
     # annotate: any reported contrast, or NULL for no label. No confidence setting.
     endpoint_kruskal = list(
       data = "endpoint", # Options: "endpoint", "visits", "classification".
-      method = "kruskal_dunn", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "repeated_measures", "ridge_logistic".
+      method = "kruskal_dunn", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment",
       group_levels = c("Control", "Low", "High"),
       p_adjust = "holm",
@@ -60,9 +60,42 @@ study <- list(
     # Uses the tie-corrected normal approximation with continuity correction.
     endpoint_wilcoxon = list(
       data = "endpoint", # Options: "endpoint", "visits", "classification".
-      method = "wilcoxon_rank_sum", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "repeated_measures", "ridge_logistic".
+      method = "wilcoxon_rank_sum", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment",
       groups = c("High", "Control"),
+      alternative = "two.sided",
+      annotate = TRUE,
+      notes = ""
+    ),
+
+    # ---- Paired visits, one group ----
+    # Uses the visits CSV. group_level: one group label. visits: two visit
+    # labels; the difference is the first minus the second. Subjects without
+    # both outcomes are excluded and counted.
+    # alternative: "two.sided" (default), "greater" (first > second), or "less".
+    # confidence (paired t-test only): proportion, default 0.95.
+    # annotate: TRUE (default) adds the test caption to the figure; FALSE omits it.
+    visits_paired_t = list(
+      data = "visits", # Options: "endpoint", "visits", "classification".
+      method = "paired_t_test", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "repeated_measures", "ridge_logistic".
+      id = "subject_id", outcome = "value", group = "treatment", time = "visit",
+      group_level = "High", # Options: "Control", "Low", "High".
+      visits = c("Week 8", "Baseline"), # Options: two of "Baseline", "Week 4", "Week 8".
+      alternative = "two.sided",
+      confidence = 0.95,
+      annotate = TRUE,
+      notes = ""
+    ),
+
+    # ---- Paired visits, signed-rank ----
+    # Same settings without confidence. Uses the tie-corrected normal
+    # approximation with continuity correction; zero differences are dropped.
+    visits_signed_rank = list(
+      data = "visits", # Options: "endpoint", "visits", "classification".
+      method = "wilcoxon_signed_rank", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "repeated_measures", "ridge_logistic".
+      id = "subject_id", outcome = "value", group = "treatment", time = "visit",
+      group_level = "Control", # Options: "Control", "Low", "High".
+      visits = c("Week 8", "Baseline"), # Options: two of "Baseline", "Week 4", "Week 8".
       alternative = "two.sided",
       annotate = TRUE,
       notes = ""
@@ -74,7 +107,7 @@ study <- list(
     # proportion. Use notes for optional methods text.
     visits = list(
       data = "visits", # Options: "endpoint", "visits", "classification".
-      method = "repeated_measures", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "repeated_measures", "ridge_logistic".
+      method = "repeated_measures", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment", time = "visit",
       group_levels = c("Control", "Low", "High"),
       time_levels = c("Baseline", "Week 4", "Week 8"),
@@ -90,7 +123,7 @@ study <- list(
     # value and explain the override in override_reason.
     ridge = list(
       data = "classification", # Options: "endpoint", "visits", "classification".
-      method = "ridge_logistic", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "repeated_measures", "ridge_logistic".
+      method = "ridge_logistic", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "response", positive = "Yes",
       predictors = c("measurement_a", "measurement_b", "measurement_c"),
       seed = 6000L, folds = 5L, holdout = 0.2,
@@ -110,6 +143,7 @@ study <- list(
 if (sys.nframe() == 0L) {
   source("r/study_analysis.R")
   source("r/ridge_analysis.R")
+  source("r/paired_analysis.R")
   source("r/study_report.R")
   source("r/run_study.R")
   args <- commandArgs(trailingOnly = TRUE) # Optional analysis names, e.g. visits.

@@ -43,6 +43,15 @@ subject_id,treatment,visit,value
 002,Low,Week 8,9.2
 ```
 
+## Paired visits
+
+The `paired_t_test` and `wilcoxon_signed_rank` methods use the repeated-measures
+layout above (the [visits CSV](examples/visits.csv)). Pairs are matched by
+subject ID within the chosen `group_level`. Subject ID plus visit must be
+unique. A subject is excluded when either selected visit has no row or a blank
+outcome. Pairing counts and excluded subjects appear in the `pairing` and
+`excluded_subjects` tables.
+
 ## Paired measurements
 
 Store a pair as two rows with the same subject ID and different condition

@@ -7,6 +7,7 @@
 source("00_run.R")
 source("r/study_analysis.R")
 source("r/ridge_analysis.R")
+source("r/paired_analysis.R")
 source("r/run_study.R")
 
 endpoint <- study$analyses$endpoint
@@ -97,6 +98,103 @@ wilcoxon$annotate <- FALSE
 quiet_rank <- run_analysis(rank_fixture, wilcoxon)
 stopifnot(identical(quiet_rank$tables, rank_result$tables), is.null(quiet_rank$annotation))
 unlink(rank_fixture)
+
+# ---- Check paired t-test and signed-rank against base R ----
+
+# Fixture: High subjects h01-h10 are complete (with ties and zero differences),
+# h11 lacks a Week 8 row, h12 has a blank Baseline. Low rows must be ignored.
+# Rows are shuffled to confirm matching uses subject ID, not position.
+baseline <- c(10, 12, 11, 13, 15, 14, 10, 16, 12, 11)
+change <- c(2, 2, 0, 0, -1, 1, 3, -3, 2, 4)
+week8 <- baseline + change
+paired_rows <- rbind(
+  data.frame(subject_id = sprintf("h%02d", 1:10), treatment = "High", visit = "Baseline", value = baseline),
+  data.frame(subject_id = sprintf("h%02d", 1:10), treatment = "High", visit = "Week 8", value = week8),
+  data.frame(subject_id = c("h11", "h12"), treatment = "High", visit = "Baseline", value = c(9, NA)),
+  data.frame(subject_id = "h12", treatment = "High", visit = "Week 8", value = 20),
+  data.frame(subject_id = c("l01", "l02"), treatment = "Low", visit = "Baseline", value = c(1, 50))
+)
+set.seed(4817)
+paired_rows <- paired_rows[sample(nrow(paired_rows)), ]
+paired_fixture <- tempfile(fileext = ".csv")
+write.csv(paired_rows, paired_fixture, row.names = FALSE, na = "")
+
+paired_t <- study$analyses$visits_paired_t
+paired_t$alternative <- "greater"
+t_result <- run_analysis(paired_fixture, paired_t)
+t_row <- t_result$tables$comparisons
+direct_t <- t.test(week8, baseline, paired = TRUE, alternative = "greater", conf.level = 0.95)
+pairing <- t_result$tables$pairing
+stopifnot(
+  t_row$comparison == "Week 8 - Baseline", t_row$n_pairs == 10L,
+  isTRUE(all.equal(t_row$mean_difference, unname(direct_t$estimate))),
+  isTRUE(all.equal(c(t_row$lower, t_row$upper), as.numeric(direct_t$conf.int))),
+  isTRUE(all.equal(t_row$t_statistic, unname(direct_t$statistic))),
+  t_row$df == 9, isTRUE(all.equal(t_row$p_value, direct_t$p.value)),
+  pairing$eligible_subjects == 12L, pairing$analyzed_pairs == 10L, pairing$excluded_subjects == 2L,
+  # visit_1 is Week 8 (h11 has no row); visit_2 is Baseline (h12 is blank).
+  pairing$missing_rows_visit_1 == 1L, pairing$missing_rows_visit_2 == 0L,
+  pairing$missing_outcomes_visit_1 == 0L, pairing$missing_outcomes_visit_2 == 1L,
+  identical(sort(t_result$tables$excluded_subjects$id), c("h11", "h12")),
+  identical(sort(t_result$tables$excluded_subjects$reason), c("missing outcome", "missing visit row")),
+  grepl("10 complete pairs were analyzed and 2 were excluded", t_result$methods, fixed = TRUE)
+)
+# Reversing the visits flips the sign and the one-sided direction.
+paired_t$visits <- rev(paired_t$visits)
+reversed_t <- run_analysis(paired_fixture, paired_t)$tables$comparisons
+stopifnot(
+  isTRUE(all.equal(reversed_t$mean_difference, -t_row$mean_difference)),
+  isTRUE(all.equal(reversed_t$p_value, t.test(baseline, week8, paired = TRUE, alternative = "greater")$p.value)),
+  isTRUE(all.equal(reversed_t$p_value, t.test(week8, baseline, paired = TRUE, alternative = "less")$p.value)),
+  !isTRUE(all.equal(reversed_t$p_value, t_row$p_value))
+)
+paired_t$visits <- rev(paired_t$visits)
+paired_t$annotate <- FALSE
+quiet_t <- run_analysis(paired_fixture, paired_t)
+stopifnot(identical(quiet_t$tables, t_result$tables), is.null(quiet_t$annotation))
+
+signed_rank <- study$analyses$visits_signed_rank
+signed_rank$group_level <- "High"
+signed_rank$alternative <- "greater"
+sr_result <- run_analysis(paired_fixture, signed_rank)
+sr_row <- sr_result$tables$comparisons
+direct_sr <- suppressWarnings(wilcox.test(week8, baseline, paired = TRUE, alternative = "greater",
+                                          exact = FALSE, correct = TRUE))
+stopifnot(
+  sr_row$n_pairs == 10L, sr_row$n_zero_differences == 2L, sr_row$n_nonzero_differences == 8L,
+  isTRUE(all.equal(sr_row$v_statistic, unname(direct_sr$statistic))),
+  isTRUE(all.equal(sr_row$p_value, direct_sr$p.value)),
+  grepl("Zero differences were dropped", sr_result$methods, fixed = TRUE)
+)
+signed_rank$visits <- rev(signed_rank$visits)
+reversed_sr <- run_analysis(paired_fixture, signed_rank)$tables$comparisons
+direct_reversed_sr <- suppressWarnings(wilcox.test(baseline, week8, paired = TRUE, alternative = "greater",
+                                                   exact = FALSE, correct = TRUE))
+stopifnot(
+  isTRUE(all.equal(reversed_sr$p_value, direct_reversed_sr$p.value)),
+  isTRUE(all.equal(reversed_sr$v_statistic + sr_row$v_statistic, 8 * 9 / 2)),
+  !isTRUE(all.equal(reversed_sr$p_value, sr_row$p_value))
+)
+
+# Duplicate keys, all-zero differences, and constant differences are errors.
+duplicate_rows <- rbind(paired_rows, paired_rows[1, ])
+duplicate_fixture <- tempfile(fileext = ".csv")
+write.csv(duplicate_rows, duplicate_fixture, row.names = FALSE, na = "")
+for (spec in list(paired_t, signed_rank)) {
+  message_text <- tryCatch(run_analysis(duplicate_fixture, spec), error = conditionMessage)
+  stopifnot(is.character(message_text), grepl("Repeated observation keys", message_text, fixed = TRUE))
+}
+zero_rows <- paired_rows
+zero_rows$value[zero_rows$treatment == "High" & zero_rows$visit == "Week 8"] <-
+  zero_rows$value[match(paste(zero_rows$subject_id[zero_rows$visit == "Week 8" & zero_rows$treatment == "High"], "Baseline"),
+                        paste(zero_rows$subject_id, zero_rows$visit))]
+zero_fixture <- tempfile(fileext = ".csv")
+write.csv(zero_rows, zero_fixture, row.names = FALSE, na = "")
+zero_message <- tryCatch(run_analysis(zero_fixture, signed_rank), error = conditionMessage)
+stopifnot(is.character(zero_message), grepl("Every paired difference is zero", zero_message, fixed = TRUE))
+constant_message <- tryCatch(run_analysis(zero_fixture, paired_t), error = conditionMessage)
+stopifnot(is.character(constant_message), grepl("constant", constant_message, fixed = TRUE))
+unlink(c(paired_fixture, duplicate_fixture, zero_fixture))
 
 visits <- study$analyses$visits
 visit_data <- study$datasets$visits
