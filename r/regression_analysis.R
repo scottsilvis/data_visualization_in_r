@@ -88,7 +88,10 @@ prepare_model_data <- function(path, spec, outcome_type) {
     if (length(unlisted)) {
       stop(variables[i], " has values not listed in categorical_levels: ", paste(unlisted, collapse = ", "))
     }
-    data[[internal[i]]] <- factor(values, levels = levels_i)
+    categorical <- factor(values, levels = levels_i)
+    # Use the declared reference even if the R session uses other contrasts.
+    contrasts(categorical) <- stats::contr.treatment(levels_i)
+    data[[internal[i]]] <- categorical
     variable_table$type[i] <- "categorical"
     variable_table$reference_level[i] <- levels_i[1]
     variable_table$levels[i] <- paste(levels_i, collapse = ", ")
@@ -270,7 +273,16 @@ run_linear <- function(path, spec) {
 # Returns TRUE if some linear combination of the predictors separates the outcomes.
 detect_separation <- function(design, event) {
   signs <- ifelse(event == 1, 1, -1)
-  scaled <- sweep(design, 2, pmax(apply(abs(design), 2, max), .Machine$double.eps), "/")
+  scaled <- design
+  # Moving and rescaling a predictor leaves separability unchanged when the
+  # model has an intercept. Center before the final scale so an offset does
+  # not make the variation too small for the solver to detect.
+  for (column in seq_len(ncol(design))[-1L]) {
+    values <- design[, column]
+    values <- values / max(abs(values))
+    centered <- values - mean(values)
+    scaled[, column] <- centered / max(abs(centered))
+  }
   signed <- scaled * signs
   p <- ncol(signed)
   # beta = positive part - negative part, each limited to [0, 1].

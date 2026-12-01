@@ -522,6 +522,13 @@ stopifnot(
   identical(linear_result$tables$model_variables$reference_level, c("A", "", "F")),
   grepl("16 of 18 subjects", linear_result$methods, fixed = TRUE)
 )
+# A session-wide contrast option must not override the declared reference.
+previous_contrasts <- options(contrasts = c("contr.sum", "contr.poly"))
+sum_session_linear <- tryCatch(run_analysis(lin_fixture, linear),
+                              finally = options(previous_contrasts))
+stopifnot(identical(sum_session_linear$tables$coefficients,
+                    linear_result$tables$coefficients))
+
 # Reversing the reference order changes the contrasts and leaves the fit unchanged.
 linear$categorical_levels$treatment <- c("C", "B", "A")
 reversed_linear <- run_analysis(lin_fixture, linear)
@@ -616,6 +623,9 @@ separation_spec$categorical_levels <- list(band = c("B", "A"))
 quasi_message <- tryCatch(run_analysis(quasi, separation_spec), error = conditionMessage)
 stopifnot(is.character(quasi_message), grepl("separation", quasi_message, fixed = TRUE))
 stopifnot(!detect_separation(model.matrix(~ x + z, log_complete), log_complete$event))
+# A large baseline relative to the spread must not hide quasi-separation.
+offset_predictor <- 1 + c(0, 0, 1e-8, 2e-8)
+stopifnot(detect_separation(cbind(1, offset_predictor), c(0, 1, 1, 1)))
 # Rank deficiency and unknown outcome labels.
 logistic$covariates <- c("z", "x_twice")
 logistic_rank <- tryCatch(run_analysis(log_fixture, logistic), error = conditionMessage)
