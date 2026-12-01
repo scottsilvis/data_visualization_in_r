@@ -5,6 +5,7 @@
 .RData
 .Rproj.user/
 *.Rproj
+!/Study.Rproj
 .DS_Store
 
 # ===============================

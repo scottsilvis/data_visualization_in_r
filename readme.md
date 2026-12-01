@@ -22,6 +22,10 @@ The runner creates the tag locally. It does not sync or push to GitHub.
 
 ## Quick start
 
+Open [Study.Rproj](Study.Rproj) in RStudio to start at the repository root.
+The project uses UTF-8 and starts with a fresh R workspace. Run the commands
+below in RStudio's **Terminal** tab or a terminal at the repository root.
+
 From the repository root, install the R dependencies once and run the synthetic study.
 
 ```r
