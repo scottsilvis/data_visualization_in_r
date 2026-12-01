@@ -17,7 +17,9 @@ study <- list(
   datasets = list(
     endpoint = "data/examples/endpoint.csv",
     visits = "data/examples/visits.csv",
-    classification = "data/examples/classification.csv"
+    classification = "data/examples/classification.csv",
+    responders = "data/examples/responders.csv",
+    paired_binary = "data/examples/paired_binary.csv"
   ),
 
   # ---- Analyses ----
@@ -29,8 +31,8 @@ study <- list(
     # proportion. Set annotate to a contrast label or NULL for no label.
     # Use notes for optional methods text.
     endpoint = list(
-      data = "endpoint", # Options: "endpoint", "visits", "classification".
-      method = "one_way_anova", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "repeated_measures", "ridge_logistic".
+      data = "endpoint", # Options: "endpoint", "visits", "classification", "responders", "paired_binary".
+      method = "one_way_anova", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment",
       group_levels = c("Control", "Low", "High"),
       confidence = 0.95,
@@ -43,8 +45,8 @@ study <- list(
     # p_adjust: any stats::p.adjust method; default "holm".
     # annotate: any reported contrast, or NULL for no label. No confidence setting.
     endpoint_kruskal = list(
-      data = "endpoint", # Options: "endpoint", "visits", "classification".
-      method = "kruskal_dunn", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "repeated_measures", "ridge_logistic".
+      data = "endpoint", # Options: "endpoint", "visits", "classification", "responders", "paired_binary".
+      method = "kruskal_dunn", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment",
       group_levels = c("Control", "Low", "High"),
       p_adjust = "holm",
@@ -59,8 +61,8 @@ study <- list(
     # annotate: TRUE (default) adds the test caption to the figure; FALSE omits it.
     # Uses the tie-corrected normal approximation with continuity correction.
     endpoint_wilcoxon = list(
-      data = "endpoint", # Options: "endpoint", "visits", "classification".
-      method = "wilcoxon_rank_sum", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "repeated_measures", "ridge_logistic".
+      data = "endpoint", # Options: "endpoint", "visits", "classification", "responders", "paired_binary".
+      method = "wilcoxon_rank_sum", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment",
       groups = c("High", "Control"),
       alternative = "two.sided",
@@ -76,8 +78,8 @@ study <- list(
     # confidence (paired t-test only): proportion, default 0.95.
     # annotate: TRUE (default) adds the test caption to the figure; FALSE omits it.
     visits_paired_t = list(
-      data = "visits", # Options: "endpoint", "visits", "classification".
-      method = "paired_t_test", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "repeated_measures", "ridge_logistic".
+      data = "visits", # Options: "endpoint", "visits", "classification", "responders", "paired_binary".
+      method = "paired_t_test", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment", time = "visit",
       group_level = "High", # Options: "Control", "Low", "High".
       visits = c("Week 8", "Baseline"), # Options: two of "Baseline", "Week 4", "Week 8".
@@ -91,12 +93,90 @@ study <- list(
     # Same settings without confidence. Uses the tie-corrected normal
     # approximation with continuity correction; zero differences are dropped.
     visits_signed_rank = list(
-      data = "visits", # Options: "endpoint", "visits", "classification".
-      method = "wilcoxon_signed_rank", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "repeated_measures", "ridge_logistic".
+      data = "visits", # Options: "endpoint", "visits", "classification", "responders", "paired_binary".
+      method = "wilcoxon_signed_rank", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment", time = "visit",
       group_level = "Control", # Options: "Control", "Low", "High".
       visits = c("Week 8", "Baseline"), # Options: two of "Baseline", "Week 4", "Week 8".
       alternative = "two.sided",
+      annotate = TRUE,
+      notes = ""
+    ),
+
+    # ---- Welch t-test ----
+    # groups: two labels from the CSV; first minus second sets the direction.
+    # Other groups are excluded and reported.
+    # alternative: "two.sided" (default), "greater" (first > second), or "less".
+    # confidence: proportion, default 0.95. annotate: TRUE (default) or FALSE.
+    endpoint_welch = list(
+      data = "endpoint", # Options: "endpoint", "visits", "classification", "responders", "paired_binary".
+      method = "welch_t_test", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "repeated_measures", "ridge_logistic".
+      id = "subject_id", outcome = "value", group = "treatment",
+      groups = c("High", "Control"),
+      alternative = "two.sided",
+      confidence = 0.95,
+      annotate = TRUE,
+      notes = ""
+    ),
+
+    # ---- Welch ANOVA (omnibus only) ----
+    # group_levels: three or more labels in display order. No pairwise tests.
+    # annotate: TRUE (default) or FALSE.
+    endpoint_welch_anova = list(
+      data = "endpoint", # Options: "endpoint", "visits", "classification", "responders", "paired_binary".
+      method = "welch_anova", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "repeated_measures", "ridge_logistic".
+      id = "subject_id", outcome = "value", group = "treatment",
+      group_levels = c("Control", "Low", "High"),
+      annotate = TRUE,
+      notes = ""
+    ),
+
+    # ---- Fisher exact test ----
+    # groups: two labels; the odds ratio is event odds in the first group
+    # divided by event odds in the second. event: the outcome label counted
+    # as the event (the outcome must have exactly one other label).
+    # alternative: "two.sided" (default), "greater", or "less".
+    # confidence: proportion, default 0.95. annotate: TRUE (default) or FALSE.
+    responders_fisher = list(
+      data = "responders", # Options: "endpoint", "visits", "classification", "responders", "paired_binary".
+      method = "fisher_exact", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "repeated_measures", "ridge_logistic".
+      id = "subject_id", outcome = "response", group = "treatment",
+      groups = c("High", "Control"),
+      event = "Yes",
+      alternative = "two.sided",
+      confidence = 0.95,
+      annotate = TRUE,
+      notes = ""
+    ),
+
+    # ---- Exact McNemar test ----
+    # group_level: one group label. visits: two visit labels; the discordant
+    # pairs are counted by which visit has the event. event: the outcome label
+    # counted as the event. Subjects without both outcomes are excluded.
+    # annotate: TRUE (default) or FALSE. The test is always two-sided.
+    paired_binary_mcnemar = list(
+      data = "paired_binary", # Options: "endpoint", "visits", "classification", "responders", "paired_binary".
+      method = "mcnemar_exact", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "repeated_measures", "ridge_logistic".
+      id = "subject_id", outcome = "response", group = "treatment", time = "visit",
+      group_level = "High", # Options: "Control", "High".
+      visits = c("Week 8", "Baseline"), # Options: two of "Baseline", "Week 4", "Week 8".
+      event = "Yes",
+      annotate = TRUE,
+      notes = ""
+    ),
+
+    # ---- Spearman correlation ----
+    # x and y: exact headers of two numeric columns on the same subject.
+    # confidence: proportion for the percentile bootstrap interval, default 0.95.
+    # bootstrap_replicates: whole number of at least 100, default 2000.
+    # seed: one integer that fixes the bootstrap. annotate: TRUE (default) or FALSE.
+    measurements_spearman = list(
+      data = "classification", # Options: "endpoint", "visits", "classification", "responders", "paired_binary".
+      method = "spearman_correlation", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "repeated_measures", "ridge_logistic".
+      id = "subject_id", x = "measurement_a", y = "measurement_b",
+      confidence = 0.95,
+      bootstrap_replicates = 2000L,
+      seed = 8123L,
       annotate = TRUE,
       notes = ""
     ),
@@ -106,8 +186,8 @@ study <- list(
     # the first group minus the second at contrast_visit. confidence is a
     # proportion. Use notes for optional methods text.
     visits = list(
-      data = "visits", # Options: "endpoint", "visits", "classification".
-      method = "repeated_measures", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "repeated_measures", "ridge_logistic".
+      data = "visits", # Options: "endpoint", "visits", "classification", "responders", "paired_binary".
+      method = "repeated_measures", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment", time = "visit",
       group_levels = c("Control", "Low", "High"),
       time_levels = c("Baseline", "Week 4", "Week 8"),
@@ -122,8 +202,8 @@ study <- list(
     # the training folds. Use NULL for automatic selection, or choose a grid
     # value and explain the override in override_reason.
     ridge = list(
-      data = "classification", # Options: "endpoint", "visits", "classification".
-      method = "ridge_logistic", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "repeated_measures", "ridge_logistic".
+      data = "classification", # Options: "endpoint", "visits", "classification", "responders", "paired_binary".
+      method = "ridge_logistic", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "response", positive = "Yes",
       predictors = c("measurement_a", "measurement_b", "measurement_c"),
       seed = 6000L, folds = 5L, holdout = 0.2,
@@ -143,7 +223,10 @@ study <- list(
 if (sys.nframe() == 0L) {
   source("r/study_analysis.R")
   source("r/ridge_analysis.R")
+  source("r/common_helpers.R")
+  source("r/independent_analysis.R")
   source("r/paired_analysis.R")
+  source("r/correlation_analysis.R")
   source("r/study_report.R")
   source("r/run_study.R")
   args <- commandArgs(trailingOnly = TRUE) # Optional analysis names, e.g. visits.

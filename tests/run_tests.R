@@ -7,7 +7,10 @@
 source("00_run.R")
 source("r/study_analysis.R")
 source("r/ridge_analysis.R")
+source("r/common_helpers.R")
+source("r/independent_analysis.R")
 source("r/paired_analysis.R")
+source("r/correlation_analysis.R")
 source("r/run_study.R")
 
 endpoint <- study$analyses$endpoint
@@ -195,6 +198,239 @@ stopifnot(is.character(zero_message), grepl("Every paired difference is zero", z
 constant_message <- tryCatch(run_analysis(zero_fixture, paired_t), error = conditionMessage)
 stopifnot(is.character(constant_message), grepl("constant", constant_message, fixed = TRUE))
 unlink(c(paired_fixture, duplicate_fixture, zero_fixture))
+
+# ---- Check Welch t-test and Welch ANOVA ----
+
+# data: data frame to write. Returns the path of a temporary CSV.
+write_fixture <- function(data) {
+  path <- tempfile(fileext = ".csv")
+  write.csv(data, path, row.names = FALSE, na = "")
+  path
+}
+control_values <- c(10, 12, 12, 13, 15, 15, 18)
+high_values <- c(14, 16, 16, 19, 21, 21, 25, 30)
+welch_fixture <- write_fixture(data.frame(
+  subject_id = sprintf("w%02d", 1:18),
+  treatment = rep(c("Control", "High", "Low"), c(7, 8, 3)),
+  value = c(control_values, high_values, 1, 2, 3)
+))
+welch <- study$analyses$endpoint_welch
+welch$alternative <- "greater"
+welch$confidence <- 0.9
+welch_result <- run_analysis(welch_fixture, welch)
+welch_row <- welch_result$tables$comparisons
+direct_welch <- t.test(high_values, control_values, var.equal = FALSE,
+                       alternative = "greater", conf.level = 0.9)
+stopifnot(
+  welch_row$comparison == "High - Control",
+  welch_row$n_group_1 == 8L, welch_row$n_group_2 == 7L,
+  isTRUE(all.equal(welch_row$mean_difference, mean(high_values) - mean(control_values))),
+  isTRUE(all.equal(c(welch_row$lower, welch_row$upper), as.numeric(direct_welch$conf.int))),
+  isTRUE(all.equal(welch_row$t_statistic, unname(direct_welch$statistic))),
+  isTRUE(all.equal(welch_row$df, unname(direct_welch$parameter))),
+  welch_row$df != 13,
+  isTRUE(all.equal(welch_row$p_value, direct_welch$p.value)),
+  isTRUE(all.equal(welch_result$tables$group_summaries$sd, c(sd(high_values), sd(control_values)))),
+  identical(welch_result$tables$excluded_groups$group, "Low"),
+  grepl("Low (3 input rows, 3 observed)", welch_result$methods, fixed = TRUE),
+  grepl("var.equal = FALSE", welch_result$methods, fixed = TRUE)
+)
+welch$groups <- rev(welch$groups)
+reversed_welch <- run_analysis(welch_fixture, welch)$tables$comparisons
+stopifnot(
+  reversed_welch$comparison == "Control - High",
+  isTRUE(all.equal(reversed_welch$mean_difference, -welch_row$mean_difference)),
+  isTRUE(all.equal(reversed_welch$t_statistic, -welch_row$t_statistic)),
+  isTRUE(all.equal(reversed_welch$p_value,
+                   t.test(control_values, high_values, alternative = "greater", conf.level = 0.9)$p.value)),
+  isTRUE(all.equal(reversed_welch$p_value,
+                   t.test(high_values, control_values, alternative = "less")$p.value)),
+  !isTRUE(all.equal(reversed_welch$p_value, welch_row$p_value))
+)
+
+anova_spec <- study$analyses$endpoint_welch_anova
+anova_result <- run_analysis(study$datasets$endpoint, anova_spec)
+direct_anova <- oneway.test(value ~ treatment, data = endpoint_values, var.equal = FALSE)
+omnibus <- anova_result$tables$omnibus
+stopifnot(
+  isTRUE(all.equal(omnibus$f_statistic, unname(direct_anova$statistic))),
+  omnibus$df_numerator == 2,
+  isTRUE(all.equal(omnibus$df_denominator, unname(direct_anova$parameter[2]))),
+  isTRUE(all.equal(omnibus$p_value, direct_anova$p.value)),
+  !"comparisons" %in% names(anova_result$tables),
+  grepl("omnibus test only", anova_result$methods, fixed = TRUE)
+)
+two_group_fixture <- write_fixture(subset(endpoint_values, treatment != "Low"))
+anova_spec$group_levels <- c("Control", "High")
+two_group_message <- tryCatch(run_analysis(two_group_fixture, anova_spec), error = conditionMessage)
+stopifnot(is.character(two_group_message), grepl("three or more groups", two_group_message, fixed = TRUE))
+unlink(c(welch_fixture, two_group_fixture))
+
+# ---- Check Fisher exact test ----
+
+fisher_rows <- data.frame(
+  subject_id = sprintf("f%02d", 1:24),
+  treatment = rep(c("High", "Control", "Low"), c(7, 7, 10)),
+  response = c(rep("No", 6), NA, rep("Yes", 4), rep("No", 3), rep("Yes", 5), rep("No", 5))
+)
+fisher_fixture <- write_fixture(fisher_rows)
+fisher <- study$analyses$responders_fisher
+fisher$alternative <- "less"
+fisher_result <- run_analysis(fisher_fixture, fisher)
+fisher_row <- fisher_result$tables$comparisons
+# Rows are High then Control; columns are Yes then No. High has a zero event cell.
+expected_table <- matrix(c(0, 4, 6, 3), nrow = 2)
+direct_fisher <- fisher.test(expected_table, alternative = "less", conf.int = TRUE)
+counts <- fisher_result$tables$contingency_table
+stopifnot(
+  identical(counts$event_count, c(0L, 4L)), identical(counts$non_event_count, c(6L, 3L)),
+  isTRUE(all.equal(counts$event_proportion, c(0, 4 / 7))),
+  fisher_row$odds_ratio == 0, is.finite(fisher_row$upper),
+  isTRUE(all.equal(fisher_row$upper, direct_fisher$conf.int[2])),
+  isTRUE(all.equal(fisher_row$p_value, direct_fisher$p.value)),
+  grepl("odds of Yes in High / odds of Yes in Control", fisher_row$odds_ratio_direction, fixed = TRUE),
+  identical(fisher_result$tables$group_accounting$missing_outcomes, c(1L, 0L)),
+  identical(fisher_result$tables$excluded_groups$group, "Low"),
+  grepl("1 rows with missing outcomes", fisher_result$methods, fixed = TRUE),
+  grepl("conditional", fisher_result$methods, fixed = TRUE)
+)
+# Reversing the groups inverts the odds ratio, which is infinite with a zero cell.
+fisher$groups <- rev(fisher$groups)
+fisher$alternative <- "two.sided"
+fisher_reversed <- run_analysis(fisher_fixture, fisher)$tables$comparisons
+stopifnot(is.infinite(fisher_reversed$odds_ratio), fisher_reversed$odds_ratio > 0,
+          fisher_reversed$lower > 0, is.infinite(fisher_reversed$upper),
+          isTRUE(all.equal(fisher_reversed$lower, fisher.test(matrix(c(4, 0, 3, 6), 2))$conf.int[1])))
+no_events <- fisher_rows
+no_events$response[!is.na(no_events$response)] <- "No"
+no_event_fixture <- write_fixture(no_events)
+margin_message <- tryCatch(run_analysis(no_event_fixture, fisher), error = conditionMessage)
+stopifnot(is.character(margin_message), grepl("empty margin", margin_message, fixed = TRUE))
+unlink(c(fisher_fixture, no_event_fixture))
+
+# ---- Check exact McNemar test ----
+
+# Complete pairs h01-h10 (first = Week 8, second = Baseline): both Yes h01-h03,
+# Week 8 only h04-h08, Baseline only h09, neither h10. h11 has no Week 8 row and
+# h12 has a blank Baseline. Low rows are ignored. Rows are shuffled.
+mcnemar_rows <- function(week8_yes, baseline_yes) {
+  label <- function(flag) ifelse(flag, "Yes", "No")
+  rows <- rbind(
+    data.frame(subject_id = sprintf("h%02d", 1:10), treatment = "High", visit = "Baseline",
+               response = label(baseline_yes)),
+    data.frame(subject_id = sprintf("h%02d", 1:10), treatment = "High", visit = "Week 8",
+               response = label(week8_yes)),
+    data.frame(subject_id = c("h11", "h12"), treatment = "High", visit = "Baseline",
+               response = c("Yes", NA)),
+    data.frame(subject_id = "h12", treatment = "High", visit = "Week 8", response = "Yes"),
+    data.frame(subject_id = "l01", treatment = "Low", visit = "Baseline", response = "Yes")
+  )
+  set.seed(2954)
+  rows[sample(nrow(rows)), ]
+}
+week8_yes <- c(TRUE, TRUE, TRUE, rep(TRUE, 5), FALSE, FALSE)
+baseline_yes <- c(TRUE, TRUE, TRUE, rep(FALSE, 5), TRUE, FALSE)
+mcnemar_fixture <- write_fixture(mcnemar_rows(week8_yes, baseline_yes))
+mcnemar <- study$analyses$paired_binary_mcnemar
+mcnemar_result <- run_analysis(mcnemar_fixture, mcnemar)
+mcnemar_row <- mcnemar_result$tables$comparisons
+pairing <- mcnemar_result$tables$pairing
+stopifnot(
+  mcnemar_row$n_pairs == 10L, mcnemar_row$n_discordant == 6L,
+  mcnemar_row$n_first_only == 5L, mcnemar_row$n_second_only == 1L,
+  isTRUE(all.equal(mcnemar_row$p_value, binom.test(5, 6, p = 0.5, alternative = "two.sided")$p.value)),
+  identical(mcnemar_result$tables$discordant_pairs$n, c(5L, 1L)),
+  grepl("Yes at Week 8 only", mcnemar_result$tables$discordant_pairs$direction[1], fixed = TRUE),
+  identical(unname(unlist(mcnemar_result$tables$paired_table[1, 3:4])), c(3L, 5L)),
+  identical(unname(unlist(mcnemar_result$tables$paired_table[2, 3:4])), c(1L, 1L)),
+  pairing$eligible_subjects == 12L, pairing$analyzed_pairs == 10L, pairing$excluded_subjects == 2L,
+  pairing$missing_rows_visit_1 == 1L, pairing$missing_outcomes_visit_2 == 1L,
+  identical(sort(mcnemar_result$tables$excluded_subjects$id), c("h11", "h12")),
+  grepl("10 complete pairs were analyzed and 2 were excluded", mcnemar_result$methods, fixed = TRUE)
+)
+# Reversing the visits swaps the discordant directions and keeps the p-value.
+mcnemar$visits <- rev(mcnemar$visits)
+reversed_mcnemar <- run_analysis(mcnemar_fixture, mcnemar)$tables$comparisons
+stopifnot(reversed_mcnemar$n_first_only == 1L, reversed_mcnemar$n_second_only == 5L,
+          isTRUE(all.equal(reversed_mcnemar$p_value, mcnemar_row$p_value)))
+# No discordant pairs: the test is not computed, and the counts remain.
+mcnemar$visits <- rev(mcnemar$visits)
+concordant_fixture <- write_fixture(mcnemar_rows(baseline_yes, baseline_yes))
+concordant_result <- run_analysis(concordant_fixture, mcnemar)
+concordant_row <- concordant_result$tables$comparisons
+stopifnot(
+  concordant_row$n_discordant == 0L, is.na(concordant_row$p_value),
+  grepl("not computed", concordant_row$status, fixed = TRUE),
+  grepl("could not be computed", concordant_result$methods, fixed = TRUE),
+  grepl("not computed", concordant_result$annotation, fixed = TRUE),
+  concordant_result$tables$pairing$analyzed_pairs == 10L
+)
+unlink(c(mcnemar_fixture, concordant_fixture))
+
+# ---- Check Spearman correlation ----
+
+x_values <- c(1, 2, 2, 3, 4, 4, 5, 6, 7, 7, 8, 9)
+y_values <- c(2, 1, 3, 3, 5, 4, 4, 8, 6, 9, 9, 7)
+spearman_fixture <- write_fixture(data.frame(
+  subject_id = sprintf("s%02d", 1:14),
+  measurement_a = c(x_values, 3, NA), measurement_b = c(y_values, NA, 4)
+))
+spearman <- study$analyses$measurements_spearman
+spearman$bootstrap_replicates <- 500L
+spearman_result <- run_analysis(spearman_fixture, spearman)
+spearman_row <- spearman_result$tables$correlation
+direct_spearman <- cor.test(x_values, y_values, method = "spearman", exact = FALSE)
+subject_counts <- spearman_result$tables$subjects
+stopifnot(
+  spearman_row$n_complete == 12L,
+  isTRUE(all.equal(spearman_row$rho, unname(direct_spearman$estimate))),
+  isTRUE(all.equal(spearman_row$p_value, direct_spearman$p.value)),
+  subject_counts$complete_subjects == 12L, subject_counts$excluded_subjects == 2L,
+  identical(sort(spearman_result$tables$excluded_subjects$id), c("s13", "s14")),
+  grepl("association", spearman_result$methods, fixed = TRUE)
+)
+# Reproduce the percentile bootstrap directly with the same seed and resampling.
+manual_bootstrap <- function(x, y, replicates, seed) {
+  set.seed(seed)
+  rho <- rep(NA_real_, replicates)
+  for (i in seq_len(replicates)) {
+    rows <- sample.int(length(x), length(x), replace = TRUE)
+    if (length(unique(x[rows])) > 1L && length(unique(y[rows])) > 1L) {
+      rho[i] <- cor(x[rows], y[rows], method = "spearman")
+    }
+  }
+  rho
+}
+manual_rho <- manual_bootstrap(x_values, y_values, 500L, spearman$seed)
+manual_interval <- unname(quantile(manual_rho, c(0.025, 0.975), na.rm = TRUE))
+stopifnot(
+  isTRUE(all.equal(c(spearman_row$lower, spearman_row$upper), manual_interval)),
+  spearman_row$unusable_replicates == sum(is.na(manual_rho))
+)
+repeat_result <- run_analysis(spearman_fixture, spearman)
+stopifnot(identical(repeat_result$tables$correlation, spearman_row))
+# The fixed seed must not disturb the caller's random numbers.
+set.seed(3318)
+invisible(run_analysis(spearman_fixture, spearman))
+after_run <- runif(1)
+set.seed(3318)
+stopifnot(identical(after_run, runif(1)))
+# Whole-row resampling with a nearly constant x gives unusable replicates, which are counted.
+sparse_fixture <- write_fixture(data.frame(
+  subject_id = sprintf("t%02d", 1:6), measurement_a = c(1, 1, 1, 1, 1, 2), measurement_b = 1:6
+))
+sparse <- spearman
+sparse$bootstrap_replicates <- 200L
+sparse_row <- run_analysis(sparse_fixture, sparse)$tables$correlation
+sparse_manual <- manual_bootstrap(c(1, 1, 1, 1, 1, 2), 1:6, 200L, sparse$seed)
+stopifnot(sparse_row$unusable_replicates > 0L,
+          sparse_row$unusable_replicates == sum(is.na(sparse_manual)))
+constant_fixture <- write_fixture(data.frame(
+  subject_id = sprintf("c%02d", 1:5), measurement_a = 1:5, measurement_b = rep(2, 5)
+))
+constant_spearman <- tryCatch(run_analysis(constant_fixture, spearman), error = conditionMessage)
+stopifnot(is.character(constant_spearman), grepl("constant", constant_spearman, fixed = TRUE))
+unlink(c(spearman_fixture, sparse_fixture, constant_fixture))
 
 visits <- study$analyses$visits
 visit_data <- study$datasets$visits

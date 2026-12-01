@@ -8,12 +8,15 @@
 # path: one CSV path string, long layout with one row per subject and visit.
 # spec: analysis list with id, outcome, group, time (exact CSV headers),
 #   group_level (one group label), and visits (two visit labels; the
-#   difference is the first visit minus the second).
+#   first visit is listed first in comparisons).
+# numeric_outcome: TRUE for numeric outcomes (adds a first minus second
+#   difference); FALSE keeps outcomes as text labels for binary analyses.
 # Returns a list with:
-#   pairs: data frame, one row per complete pair (id, first, second, difference)
+#   pairs: data frame, one row per complete pair (id, first, second, and
+#     difference when the outcome is numeric)
 #   pairing: one-row data frame of eligible, analyzed, excluded, and missing counts
 #   excluded: data frame of excluded subjects (id, reason); zero rows if none
-prepare_paired_data <- function(path, spec) {
+prepare_paired_data <- function(path, spec, numeric_outcome = TRUE) {
   columns <- c(spec$id, spec$outcome, spec$group, spec$time)
   if (length(columns) != 4L || anyDuplicated(columns)) {
     stop("Set distinct ID, outcome, group, and time columns for paired analyses.")
@@ -47,9 +50,9 @@ prepare_paired_data <- function(path, spec) {
   # Eligible subjects belong to the selected group, whether or not they have visit rows.
   eligible_ids <- unique(data$id[data$group == spec$group_level])
   selected <- data[data$group == spec$group_level & data$time %in% visits, , drop = FALSE]
-  value <- suppressWarnings(as.numeric(selected$value))
-  if (any(!is.na(selected$value) & !is.finite(value))) stop("Outcomes must be finite numbers or missing.")
-  selected$value <- value
+  if (numeric_outcome) {
+    selected$value <- parse_numeric(selected$value, "Outcome")
+  }
 
   # Match by subject ID, not row position. NA means no row or a missing outcome.
   first <- selected$value[match(paste(eligible_ids, visits[1]), paste(selected$id, selected$time))]
@@ -65,7 +68,7 @@ prepare_paired_data <- function(path, spec) {
   excluded <- data.frame(id = excluded_ids, reason = reason)
   pairs <- data.frame(id = eligible_ids[complete], first = first[complete],
                       second = second[complete])
-  pairs$difference <- pairs$first - pairs$second
+  if (numeric_outcome) pairs$difference <- pairs$first - pairs$second
   if (nrow(pairs) < 2L) stop("At least two complete pairs are required.")
 
   pairing <- data.frame(
@@ -79,27 +82,31 @@ prepare_paired_data <- function(path, spec) {
   list(pairs = pairs, pairing = pairing, excluded = excluded)
 }
 
-# pairing: one-row data frame from prepare_paired_data(). Returns methods sentences.
-pairing_sentence <- function(pairing) {
-  sprintf(paste(
-    "Pairs were matched by subject ID within group %s, and the difference was %s minus %s.",
+# pairing: one-row data frame from prepare_paired_data(). difference: TRUE to
+# state the first minus second difference. Returns methods sentences.
+pairing_sentence <- function(pairing, difference = TRUE) {
+  matching <- sprintf("Pairs were matched by subject ID within group %s (%s and %s).",
+                      pairing$group, pairing$visit_1, pairing$visit_2)
+  if (difference) {
+    matching <- sprintf("Pairs were matched by subject ID within group %s, and the difference was %s minus %s.",
+                        pairing$group, pairing$visit_1, pairing$visit_2)
+  }
+  paste(matching, sprintf(paste(
     "Of %d eligible subjects, %d complete pairs were analyzed and %d were excluded.",
     "Missing visit rows: %d for %s, %d for %s.",
     "Missing outcomes in present rows: %d for %s, %d for %s."
-  ), pairing$group, pairing$visit_1, pairing$visit_2,
+  ),
   pairing$eligible_subjects, pairing$analyzed_pairs, pairing$excluded_subjects,
   pairing$missing_rows_visit_1, pairing$visit_1, pairing$missing_rows_visit_2, pairing$visit_2,
-  pairing$missing_outcomes_visit_1, pairing$visit_1, pairing$missing_outcomes_visit_2, pairing$visit_2)
+  pairing$missing_outcomes_visit_1, pairing$visit_1, pairing$missing_outcomes_visit_2, pairing$visit_2))
 }
 
-# spec: analysis list. Returns the alternative string after checking it.
-paired_alternative <- function(spec) {
-  alternative <- spec$alternative
-  if (is.null(alternative)) alternative <- "two.sided"
-  if (length(alternative) != 1L || !alternative %in% c("two.sided", "less", "greater")) {
-    stop("Set alternative to \"two.sided\", \"less\", or \"greater\".")
-  }
-  alternative
+# excluded: data frame (id, reason) from prepare_paired_data().
+# Returns one methods sentence, or NULL when no subject was excluded.
+excluded_pairs_sentence <- function(excluded) {
+  if (!nrow(excluded)) return(NULL)
+  paste0("Excluded subjects: ", paste(
+    sprintf("%s (%s)", excluded$id, excluded$reason), collapse = "; "), ".")
 }
 
 # alternative: one valid alternative string; first, second: visit labels.
@@ -117,10 +124,8 @@ alternative_sentence <- function(alternative, first, second) {
 # Returns tables, plot, annotation, diagnostic (NULL), and methods in the
 # same shape as run_analysis() for the other methods.
 run_paired <- function(path, spec) {
-  alternative <- paired_alternative(spec)
-  annotate <- spec$annotate
-  if (is.null(annotate)) annotate <- TRUE
-  if (!isTRUE(annotate) && !isFALSE(annotate)) stop("Set annotate to TRUE or FALSE.")
+  alternative <- check_alternative(spec)
+  annotate <- check_annotate(spec)
   fit <- switch(spec$method,
     paired_t_test = fit_paired_t,
     wilcoxon_signed_rank = fit_signed_rank,
@@ -144,11 +149,6 @@ run_paired <- function(path, spec) {
     ) +
     ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0))
 
-  excluded_text <- NULL
-  if (nrow(input$excluded)) {
-    excluded_text <- paste0("Excluded subjects: ", paste(
-      sprintf("%s (%s)", input$excluded$id, input$excluded$reason), collapse = "; "), ".")
-  }
   list(
     tables = list(pairing = input$pairing, excluded_subjects = input$excluded,
                   differences = input$pairs, comparisons = test$comparisons),
@@ -156,7 +156,7 @@ run_paired <- function(path, spec) {
     methods = paste(
       sprintf("%s was compared between %s and %s in group %s.", spec$outcome, visits[1],
               visits[2], spec$group_level),
-      pairing_sentence(input$pairing), excluded_text, test$methods,
+      pairing_sentence(input$pairing), excluded_pairs_sentence(input$excluded), test$methods,
       sprintf("The alternative hypothesis was that %s (%s).",
               alternative_sentence(alternative, visits[1], visits[2]), alternative),
       spec$notes
@@ -170,11 +170,7 @@ run_paired <- function(path, spec) {
 # spec supplies confidence (proportion); alternative is a valid alternative string.
 # Returns the comparison table, caption text, and methods sentence.
 fit_paired_t <- function(pairs, spec, alternative) {
-  confidence <- spec$confidence
-  if (length(confidence) != 1L || !is.numeric(confidence) || !is.finite(confidence) ||
-      confidence <= 0 || confidence >= 1) {
-    stop("Set confidence to a number between zero and one.")
-  }
+  confidence <- check_confidence(spec)
   if (stats::sd(pairs$difference) <= .Machine$double.eps * max(1, abs(mean(pairs$difference)))) {
     stop("Paired differences are constant, so the t-test cannot be computed.")
   }
@@ -238,6 +234,101 @@ fit_signed_rank <- function(pairs, spec, alternative) {
       sprintf("%d nonzero differences; tied absolute differences received average ranks and a",
               nrow(pairs) - zero_count),
       "tie correction in the variance. V is the sum of ranks of positive differences."
+    )
+  )
+}
+
+# ---- Exact McNemar test ----
+
+# path: one CSV path string, visits layout with a binary outcome label.
+# spec: analysis list like the paired numeric workflows, plus event (the outcome
+# label counted as the event; it must occur among the complete pairs) and annotate.
+# Returns tables, plot, annotation, diagnostic (NULL), and methods.
+run_mcnemar <- function(path, spec) {
+  annotate <- check_annotate(spec)
+  if (length(spec$event) != 1L || !is.character(spec$event)) stop("Set event to one outcome label.")
+  input <- prepare_paired_data(path, spec, numeric_outcome = FALSE)
+  pairs <- input$pairs
+  visits <- spec$visits
+  labels <- unique(c(pairs$first, pairs$second))
+  if (!spec$event %in% labels) stop("Event label not found among the complete pairs: ", spec$event)
+  other_labels <- setdiff(labels, spec$event)
+  if (length(other_labels) > 1L) {
+    stop("The outcome must have two labels: the event and one other. Found: ",
+         paste(labels, collapse = ", "))
+  }
+  non_event <- if (length(other_labels)) other_labels else paste("not", spec$event)
+
+  event_first <- pairs$first == spec$event
+  event_second <- pairs$second == spec$event
+  both <- sum(event_first & event_second)
+  first_only <- sum(event_first & !event_second)
+  second_only <- sum(!event_first & event_second)
+  neither <- sum(!event_first & !event_second)
+  discordant <- first_only + second_only
+
+  # Rows are the first visit; columns are the second visit.
+  paired_table <- data.frame(
+    first_visit = visits[1], first_outcome = c(spec$event, non_event),
+    second_event = c(both, second_only), second_non_event = c(first_only, neither)
+  )
+  names(paired_table)[3:4] <- paste0(visits[2], ": ", c(spec$event, non_event))
+  discordant_pairs <- data.frame(
+    direction = c(sprintf("%s at %s only (%s at %s)", spec$event, visits[1], non_event, visits[2]),
+                  sprintf("%s at %s only (%s at %s)", spec$event, visits[2], non_event, visits[1])),
+    n = c(first_only, second_only)
+  )
+  p_value <- NA_real_
+  status <- "not computed: no discordant pairs"
+  if (discordant > 0L) {
+    p_value <- stats::binom.test(first_only, discordant, p = 0.5, alternative = "two.sided")$p.value
+    status <- "computed"
+  }
+  comparisons <- data.frame(
+    comparison = paste(visits, collapse = " vs "), group = spec$group_level, event = spec$event,
+    n_pairs = nrow(pairs), n_discordant = discordant,
+    n_first_only = first_only, n_second_only = second_only,
+    proportion_first_only = if (discordant > 0L) first_only / discordant else NA_real_,
+    p_value = p_value, alternative = "two.sided", status = status
+  )
+  annotation <- NULL
+  if (annotate) {
+    annotation <- if (discordant > 0L) {
+      sprintf("%s: %d vs %d discordant pairs (%s only at %s vs at %s), exact p %s",
+              comparisons$comparison, first_only, second_only, spec$event, visits[1], visits[2],
+              format_p(p_value))
+    } else {
+      sprintf("%s: no discordant pairs, McNemar test not computed", comparisons$comparison)
+    }
+  }
+  tile_data <- data.frame(
+    first = factor(rep(c(spec$event, non_event), 2L), levels = c(non_event, spec$event)),
+    second = factor(rep(c(spec$event, non_event), each = 2L), levels = c(spec$event, non_event)),
+    n = c(both, second_only, first_only, neither)
+  )
+  plot <- ggplot2::ggplot(tile_data, ggplot2::aes(second, first)) +
+    ggplot2::geom_tile(fill = NA, color = "grey40") +
+    ggplot2::geom_text(ggplot2::aes(label = n), size = 6) +
+    ggplot2::labs(x = paste("Outcome at", visits[2]), y = NULL)
+  plot <- finish_plot(plot, paste("Outcome at", visits[1]), annotation)
+
+  test_sentence <- sprintf(paste(
+    "The exact McNemar test was the two-sided exact binomial test (stats::binom.test, p = 0.5)",
+    "of the %d discordant pairs: %d with %s at %s only and %d with %s at %s only."
+  ), discordant, first_only, spec$event, visits[1], second_only, spec$event, visits[2])
+  if (discordant == 0L) {
+    test_sentence <- "There were no discordant pairs, so the exact McNemar test could not be computed."
+  }
+  list(
+    tables = list(pairing = input$pairing, excluded_subjects = input$excluded,
+                  paired_table = paired_table, discordant_pairs = discordant_pairs,
+                  comparisons = comparisons),
+    plot = plot, annotation = annotation, diagnostic = NULL,
+    methods = paste(
+      sprintf("The binary outcome %s (event = %s) was compared between %s and %s in group %s.",
+              spec$outcome, spec$event, visits[1], visits[2], spec$group_level),
+      pairing_sentence(input$pairing, difference = FALSE),
+      excluded_pairs_sentence(input$excluded), test_sentence, spec$notes
     )
   )
 }

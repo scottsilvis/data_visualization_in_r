@@ -34,6 +34,26 @@ Use `wilcoxon_rank_sum` for two chosen independent groups. See the
 Use `paired_t_test` or `wilcoxon_signed_rank` for two visits in one group. See the
 [method guide](paired_visits.md).
 
+## Welch t-test and Welch ANOVA
+
+Use `welch_t_test` for two groups or `welch_anova` (omnibus only) for three or
+more when variances may differ. See the [method guide](welch_tests.md).
+
+## Fisher exact test
+
+Use `fisher_exact` for a binary outcome in two groups. See the
+[method guide](fisher_exact.md).
+
+## Exact McNemar test
+
+Use `mcnemar_exact` for a binary outcome at two visits. See the
+[method guide](mcnemar_exact.md).
+
+## Spearman correlation
+
+Use `spearman_correlation` for two numeric measurements per subject. See the
+[method guide](spearman_correlation.md).
+
 ## Repeated measures
 
 Use `repeated_measures` for a numeric outcome across categorical visits

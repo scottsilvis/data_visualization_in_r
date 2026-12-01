@@ -35,10 +35,10 @@ prepare_study_data <- function(path, spec) {
   if (anyDuplicated(unique(data[c("id", "group")])$id)) {
     stop("Each subject must belong to a single group.")
   }
-  # The two-group workflow analyzes only the chosen groups and reports the rest.
+  # Two-group workflows analyze only the chosen groups and report the rest.
   excluded <- NULL
   group_levels <- spec$group_levels
-  if (identical(spec$method, "wilcoxon_rank_sum")) {
+  if (spec$method %in% c("wilcoxon_rank_sum", "welch_t_test")) {
     selected <- select_two_groups(spec$groups, data$group)
     excluded <- excluded_group_table(data, selected)
     data <- data[data$group %in% selected, , drop = FALSE]
@@ -116,8 +116,11 @@ comparison_label <- function(row) {
 run_analysis <- function(path, spec) {
   if (identical(spec$method, "ridge_logistic")) return(run_ridge(path, spec))
   if (spec$method %in% c("paired_t_test", "wilcoxon_signed_rank")) return(run_paired(path, spec))
-  # Kruskal-Wallis with Dunn comparisons is rank-based and has no confidence level.
-  if (!spec$method %in% c("kruskal_dunn", "wilcoxon_rank_sum") &&
+  if (identical(spec$method, "mcnemar_exact")) return(run_mcnemar(path, spec))
+  if (identical(spec$method, "fisher_exact")) return(run_fisher(path, spec))
+  if (identical(spec$method, "spearman_correlation")) return(run_spearman(path, spec))
+  # Rank-based and omnibus-only methods have no confidence level.
+  if (!spec$method %in% c("kruskal_dunn", "wilcoxon_rank_sum", "welch_anova") &&
       (length(spec$confidence) != 1L || !is.numeric(spec$confidence) ||
        !is.finite(spec$confidence) || spec$confidence <= 0 || spec$confidence >= 1)) {
     stop("Set confidence to a number between zero and one.")
@@ -126,6 +129,8 @@ run_analysis <- function(path, spec) {
     one_way_anova = fit_anova,
     kruskal_dunn = fit_kruskal_dunn,
     wilcoxon_rank_sum = fit_wilcoxon,
+    welch_t_test = fit_welch_t,
+    welch_anova = fit_welch_anova,
     repeated_measures = fit_repeated,
     stop("Unknown method: ", spec$method)
   )

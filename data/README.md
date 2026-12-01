@@ -52,6 +52,39 @@ unique. A subject is excluded when either selected visit has no row or a blank
 outcome. Pairing counts and excluded subjects appear in the `pairing` and
 `excluded_subjects` tables.
 
+## Binary outcome in independent groups
+
+Used by `fisher_exact`. One row per subject with a group and one outcome column
+holding two labels (for example `Yes` and `No`). Blank outcomes are excluded and
+counted. Groups other than the two in `groups` are excluded and reported. See the
+[responders CSV](examples/responders.csv).
+
+```csv
+subject_id,treatment,response
+Control-01,Control,No
+High-01,High,Yes
+```
+
+## Binary outcome at two visits
+
+Used by `mcnemar_exact`. The layout matches the repeated-measures layout, with a
+label such as `Yes` or `No` instead of a number. Subject ID plus visit must be
+unique. A subject is excluded if either selected visit has no row or a blank
+outcome. See the [paired binary CSV](examples/paired_binary.csv).
+
+```csv
+subject_id,treatment,visit,response
+High-01,High,Baseline,No
+High-01,High,Week 8,Yes
+```
+
+## Two measurements per subject
+
+Used by `spearman_correlation`. One row per subject with unique IDs and two
+numeric columns named by `x` and `y` in `00_run.R`. Blank cells exclude the
+subject. The [classification CSV](examples/classification.csv) works as an example
+(`measurement_a` and `measurement_b`).
+
 ## Paired measurements
 
 Store a pair as two rows with the same subject ID and different condition
