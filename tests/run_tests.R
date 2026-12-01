@@ -1,4 +1,9 @@
+# run_tests.R
+# Purpose: Check both model workflows and verify the outputs from the study runner.
 # Run from the study repository root: Rscript tests/run_tests.R
+# Uses committed synthetic CSVs and writes integration outputs in temporary folders.
+
+# ---- Check analysis outputs ----
 source("00_run.R")
 source("r/study_analysis.R")
 
@@ -27,12 +32,18 @@ stopifnot(
   identical(reversed$plot$labels$caption, reversed$annotation)
 )
 
+# ---- Check validation of observation keys ----
+
 fixture <- tempfile(fileext = ".csv")
 rows <- readLines(visit_data)
 writeLines(c(rows, rows[2]), fixture)
 duplicate <- tryCatch(run_analysis(fixture, visits), error = conditionMessage)
 stopifnot(is.character(duplicate), grepl("Repeated observation keys", duplicate, fixed = TRUE))
 
+# ---- Check the command-line runner and reports ----
+
+# contrast: one treatment-group string. fail_endpoint: logical flag that
+# substitutes a missing endpoint CSV. Returns the visits contrast estimate (numeric).
 check_run <- function(contrast, fail_endpoint = FALSE) {
   root <- getwd()
   workspace <- tempfile("study-test-")

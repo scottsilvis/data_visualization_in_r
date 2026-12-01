@@ -1,5 +1,14 @@
+# study_report.R
+# Purpose: Render the completed study results as an HTML report.
+# Reads the PNG files from the run folder and embeds them in the report.
+# Links to supporting files use paths relative to the report.
+
+# title, path, timestamp: single strings for the report title, run directory,
+# and displayed time. records: named list of analysis results or errors.
+# Writes report.html in path.
 write_study_report <- function(title, path, timestamp, records) {
   tags <- htmltools::tags
+  # ---- Build one section per analysis ----
   sections <- lapply(names(records), function(name) {
     record <- records[[name]]
     if (!is.null(record$error)) {
@@ -39,6 +48,7 @@ write_study_report <- function(title, path, timestamp, records) {
     )
   })
 
+  # ---- Assemble and write the report ----
   document <- tags$html(lang = "en",
     tags$head(tags$meta(charset = "utf-8"), tags$title(title),
       tags$style("body{font:16px/1.5 system-ui;margin:2rem auto;padding:0 1rem;max-width:70rem;color:#202124}

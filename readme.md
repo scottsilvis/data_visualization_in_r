@@ -45,3 +45,15 @@ If an analysis fails, the report identifies it and retains other completed
 analyses. The command exits with an error after writing the report.
 
 Run the software checks with `Rscript tests/run_tests.R`.
+
+## Script conventions
+
+Prefer straightforward R code and descriptive names, even when a shorter
+expression would save a little work. Start each script with its purpose,
+expected inputs, and outputs. Separate longer scripts into named sections.
+At function boundaries, document expected types and shapes, such as one
+column name, an ordered character vector, or a data frame with one row per
+subject. Use comments to explain choices that affect the analysis.
+
+In `00_run.R`, start each settings section with what to edit and what the
+example uses. Keep available dataset and method choices beside the settings.

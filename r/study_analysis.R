@@ -1,6 +1,20 @@
+# study_analysis.R
+# Purpose: Validate one dataset, fit the selected model, and prepare its outputs.
+# Input: One CSV path and one named analysis list from 00_run.R.
+# Output: Tables, plot objects, annotation text, and a methods paragraph.
+
+# ---- Prepare and validate data ----
+
+# path: one string with the input CSV path.
+# spec: analysis list containing exact CSV headers and ordered factor levels.
+# Returns the observed data frame and counts for the results and methods.
 prepare_study_data <- function(path, spec) {
   columns <- c(spec$id, spec$outcome, spec$group, spec$time)
-  if (length(columns) != if (spec$method == "repeated_measures") 4L else 3L) {
+  expected_column_count <- 3L
+  if (spec$method == "repeated_measures") {
+    expected_column_count <- 4L
+  }
+  if (length(columns) != expected_column_count) {
     stop("Set the ID, outcome, and group columns, plus time for repeated measures.")
   }
   if (anyDuplicated(columns)) stop("Column roles must use distinct columns.")
@@ -41,6 +55,8 @@ prepare_study_data <- function(path, spec) {
   )
 }
 
+# values and levels: character vectors. role: one descriptive string.
+# Returns a factor whose level order follows the study settings.
 declared_factor <- function(values, levels, role) {
   if (length(levels) < 2 || anyNA(levels) || anyDuplicated(levels) ||
       !all(values %in% levels)) {
@@ -49,12 +65,17 @@ declared_factor <- function(values, levels, role) {
   factor(values, levels = levels)
 }
 
+# row: one comparison-table row. Returns a printable figure caption.
 comparison_label <- function(row) {
   sprintf("%s: %.3g (CI %.3g to %.3g), p %s",
           row$contrast, row$estimate, row$lower, row$upper,
           format.pval(row$p_value, digits = 3, eps = 0.001))
 }
 
+# ---- Run one analysis ----
+
+# path: one CSV path string. spec: one named analysis list.
+# Returns a named list containing tables, plots, and report text.
 run_analysis <- function(path, spec) {
   if (length(spec$confidence) != 1L || !is.numeric(spec$confidence) ||
       !is.finite(spec$confidence) || spec$confidence <= 0 || spec$confidence >= 1) {
@@ -84,6 +105,10 @@ run_analysis <- function(path, spec) {
   result
 }
 
+# ---- Independent-group analysis ----
+
+# data: prepared data frame with one row per subject and columns id, value,
+# and group. spec supplies confidence and the optional figure annotation.
 fit_anova <- function(data, spec) {
   fit <- stats::aov(value ~ group, data = data)
   if (stats::deviance(fit) <= .Machine$double.eps) stop("No residual variation for ANOVA.")
@@ -121,6 +146,10 @@ fit_anova <- function(data, spec) {
   )
 }
 
+# ---- Repeated-measures analysis ----
+
+# data: prepared data frame with columns id, value, group, and time.
+# spec supplies the two groups, visit, and confidence for the planned contrast.
 fit_repeated <- function(data, spec) {
   if (length(spec$contrast) != 2L || anyDuplicated(spec$contrast) ||
       !all(spec$contrast %in% levels(data$group)) ||
@@ -132,6 +161,7 @@ fit_repeated <- function(data, spec) {
   means <- emmeans::emmeans(fit, ~ group | time)
   means_table <- as.data.frame(confint(means, level = spec$confidence))
   visit_means <- means[as.data.frame(means)$time == spec$contrast_visit]
+  # The contrast uses +1 for the first group and -1 for the second.
   weights <- as.numeric(levels(data$group) == spec$contrast[1]) -
     as.numeric(levels(data$group) == spec$contrast[2])
   contrast_name <- paste(spec$contrast, collapse = " - ")
@@ -161,6 +191,10 @@ fit_repeated <- function(data, spec) {
   )
 }
 
+# ---- Format model outputs ----
+
+# summary: data frame from emmeans. adjustment: one method name string.
+# Returns a data frame with the same column names for either workflow.
 comparison_table <- function(summary, adjustment) {
   data.frame(
     contrast = summary$contrast, estimate = summary$estimate, se = summary$SE,
@@ -169,6 +203,7 @@ comparison_table <- function(summary, adjustment) {
   )
 }
 
+# fit: an aov or lme model object. Returns a ggplot of residuals versus fitted values.
 diagnostic_plot <- function(fit) {
   diagnostics <- data.frame(fitted = stats::fitted(fit), residual = stats::residuals(fit))
   ggplot2::ggplot(diagnostics, ggplot2::aes(fitted, residual)) +
