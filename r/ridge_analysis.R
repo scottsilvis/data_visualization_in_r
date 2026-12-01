@@ -20,7 +20,7 @@ read_ridge_data <- function(path, spec) {
     stop("Missing columns: ", paste(setdiff(headers, names(data)), collapse = ", "))
   }
   id <- data[[spec$id]]
-  if (anyNA(id) || anyDuplicated(id)) stop("Ridge requires one row per unique subject ID.")
+  if (anyNA(id) || anyDuplicated(id)) stop("One row per unique, non-missing subject ID is required.")
   outcome <- data[[spec$outcome]]
   if (anyNA(outcome) || length(unique(outcome)) != 2L || !spec$positive %in% outcome) {
     stop("Use two non-missing outcome levels and declare the positive level.")

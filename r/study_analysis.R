@@ -115,6 +115,7 @@ comparison_label <- function(row) {
 # Returns a named list containing tables, plots, and report text.
 run_analysis <- function(path, spec) {
   if (identical(spec$method, "ridge_logistic")) return(run_ridge(path, spec))
+  if (identical(spec$method, "classification_compare")) return(run_classification_compare(path, spec))
   if (spec$method %in% c("paired_t_test", "wilcoxon_signed_rank")) return(run_paired(path, spec))
   if (identical(spec$method, "mcnemar_exact")) return(run_mcnemar(path, spec))
   if (identical(spec$method, "fisher_exact")) return(run_fisher(path, spec))

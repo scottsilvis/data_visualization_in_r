@@ -7,6 +7,7 @@
 source("00_run.R")
 source("r/study_analysis.R")
 source("r/ridge_analysis.R")
+source("r/classification_compare.R")
 source("r/common_helpers.R")
 source("r/independent_analysis.R")
 source("r/paired_analysis.R")
@@ -850,6 +851,201 @@ unlink(ridge_fixture)
 stopifnot(identical(new_holdout$tables$tuning, manual$tables$tuning))
 stopifnot(!identical(new_holdout$tables$holdout, manual$tables$holdout))
 
+# ---- Check the nested classification comparison ----
+
+compare_spec <- study$analyses$classification_compare
+compare_path <- study$datasets[[compare_spec$data]]
+compare_error <- function(path, spec) tryCatch(run_analysis(path, spec), error = conditionMessage)
+compare_base <- run_analysis(compare_path, compare_spec)
+tables <- compare_base$tables
+compare_models_run <- c("ridge", "elastic_net", "pca_lda")
+
+# Every model is assessed on the same subjects, once each, matching the fold table.
+assessed <- split(tables$outer_predictions$subject_id,
+                  list(tables$outer_predictions$outer_fold, tables$outer_predictions$model))
+for (fold in 1:compare_spec$outer_folds) {
+  members <- lapply(compare_models_run, function(model) {
+    sort(assessed[[paste(fold, model, sep = ".")]])
+  })
+  expected <- sort(tables$outer_folds$subject_id[tables$outer_folds$outer_fold == fold])
+  stopifnot(identical(members[[1]], members[[2]]), identical(members[[1]], members[[3]]),
+            identical(members[[1]], expected))
+}
+development <- tables$outer_folds$role == "outer_assessment"
+prediction_counts <- table(tables$outer_predictions$model, tables$outer_predictions$subject_id)
+stopifnot(
+  all(prediction_counts == 1L), ncol(prediction_counts) == sum(development),
+  setequal(colnames(prediction_counts), tables$outer_folds$subject_id[development]),
+  !anyNA(tables$outer_folds$outer_fold), sum(!development) == tables$holdout_metrics$n_holdout,
+  # Inner folds are shared: one assignment per subject and split, not per model.
+  !anyDuplicated(tables$inner_folds[c("outer_fold", "subject_id")])
+)
+inner_one <- tables$inner_folds[tables$inner_folds$outer_fold == 1L, ]
+stopifnot(
+  !any(inner_one$subject_id %in% tables$outer_predictions$subject_id[tables$outer_predictions$outer_fold == 1L]),
+  tapply(tables$candidate_summary$fold_wins, tables$candidate_summary[c("outer_fold", "model")], sum) |>
+    (\(wins) all(wins == compare_spec$inner_folds))(),
+  all(c("mean_score", "sd_score", "fold_wins") %in% names(tables$candidate_summary)),
+  all(c("mean_outer_score", "sd_outer_score") %in% names(tables$model_comparison))
+)
+
+# Outer assessment predictors must not change that split's inner scores or settings.
+original <- read.csv(compare_path)
+split_one <- tables$outer_folds$subject_id[tables$outer_folds$outer_fold == 1L]
+changed <- original
+changed$measurement_a[changed$subject_id %in% split_one] <-
+  changed$measurement_a[changed$subject_id %in% split_one] + 100
+changed_path <- tempfile(fileext = ".csv")
+write.csv(changed, changed_path, row.names = FALSE)
+changed_run <- run_analysis(changed_path, compare_spec)$tables
+unlink(changed_path)
+first_split <- function(table) table[table$outer_fold == 1L, ]
+stopifnot(
+  identical(first_split(changed_run$candidate_scores), first_split(tables$candidate_scores)),
+  identical(first_split(changed_run$candidate_summary), first_split(tables$candidate_summary)),
+  identical(first_split(changed_run$selected_settings), first_split(tables$selected_settings)),
+  !identical(first_split(changed_run$outer_predictions), first_split(tables$outer_predictions))
+)
+
+# An override keeps the automatic recommendation and changes the setting used.
+override_spec <- compare_spec
+override_spec$overrides <- list(ridge = list(lambda = 10, reason = "Penalty fixed before analysis."))
+override_run <- run_analysis(compare_path, override_spec)$tables
+auto_ridge <- tables$selected_settings[tables$selected_settings$model == "ridge", ]
+over_ridge <- override_run$selected_settings[override_run$selected_settings$model == "ridge", ]
+stopifnot(
+  identical(override_run$candidate_summary, tables$candidate_summary),
+  identical(over_ridge$recommended_setting, auto_ridge$recommended_setting),
+  all(over_ridge$used_setting == "lambda=10"), all(over_ridge$override),
+  any(auto_ridge$used_setting != "lambda=10"),
+  all(over_ridge$override_reason == "Penalty fixed before analysis."),
+  !any(override_run$selected_settings$override[override_run$selected_settings$model != "ridge"]),
+  identical(override_run$outer_predictions[override_run$outer_predictions$model != "ridge", ],
+            tables$outer_predictions[tables$outer_predictions$model != "ridge", ]),
+  !identical(override_run$outer_predictions$probability[override_run$outer_predictions$model == "ridge"],
+             tables$outer_predictions$probability[tables$outer_predictions$model == "ridge"])
+)
+bad_overrides <- list(
+  list(ridge = list(lambda = 7, reason = "Not in the grid.")),
+  list(ridge = list(lambda = 10, reason = "")),
+  list(pca_lda = list(lambda = 10, reason = "Wrong parameter.")),
+  list(elastic_net = list(alpha = 0.5, lambda = 0.1))
+)
+for (bad_override in bad_overrides) {
+  bad_spec <- compare_spec
+  bad_spec$overrides <- bad_override
+  stopifnot(is.character(compare_error(compare_path, bad_spec)))
+}
+unselected <- compare_spec
+unselected$models <- c("ridge", "pca_lda")
+unselected$overrides <- list(elastic_net = list(alpha = 0.5, lambda = 0.1, reason = "x"))
+stopifnot(grepl("selected model", compare_error(compare_path, unselected), fixed = TRUE))
+
+# Reruns are identical and leave the caller's random numbers alone.
+set.seed(2271)
+rerun <- run_analysis(compare_path, compare_spec)$tables
+after_compare <- runif(1)
+set.seed(2271)
+stopifnot(identical(rerun, tables), identical(after_compare, runif(1)))
+
+# The model subset, the log-loss metric, and the most-wins rule are honored.
+subset_spec <- compare_spec
+subset_spec$models <- c("ridge", "elastic_net")
+subset_spec$metric <- "log_loss"
+subset_spec$selection <- "most_fold_wins"
+subset_spec$holdout <- 0
+subset_run <- run_analysis(compare_path, subset_spec)$tables
+stopifnot(identical(unique(subset_run$outer_scores$model), c("ridge", "elastic_net")),
+          is.null(subset_run$holdout_metrics), nrow(subset_run$paired_differences) == 1L,
+          !is.character(compare_error(compare_path, subset_spec)))
+single <- compare_spec
+single$models <- "ridge"
+stopifnot(grepl("at least two", compare_error(compare_path, single), fixed = TRUE))
+
+# Selection rule and tie-breaking on constructed inner scores (candidates simple to complex).
+rank_grid <- data.frame(model = "ridge", alpha = 0, lambda = c(10, 1, 0.1), components = NA_integer_,
+                        candidate = c("A", "B", "C"))
+rank_scores <- data.frame(
+  inner_fold = rep(1:3, times = 3), candidate = rep(c("A", "B", "C"), each = 3),
+  roc_auc = c(0.6, 0.6, 0.9,  0.7, 0.7, 0.6,  0.5, 0.5, 0.95),
+  log_loss = c(0.6, 0.6, 0.9,  0.7, 0.7, 0.6,  0.5, 0.5, 0.95)
+)
+by_mean <- compare_rank(rank_scores, rank_grid, "roc_auc", "best_mean")
+by_wins <- compare_rank(rank_scores, rank_grid, "roc_auc", "most_fold_wins")
+by_loss <- compare_rank(rank_scores, rank_grid, "log_loss", "best_mean")
+tied <- rank_scores
+tied$roc_auc <- 0.8
+tied_rank <- compare_rank(tied, rank_grid, "roc_auc", "most_fold_wins")
+stopifnot(
+  by_mean$candidate[by_mean$recommended] == "A", identical(by_mean$fold_wins, c(0L, 2L, 1L)),
+  isTRUE(all.equal(by_mean$mean_score, c(0.7, 2 / 3, 0.65))),
+  by_wins$candidate[by_wins$recommended] == "B",
+  by_loss$candidate[by_loss$recommended] == "C",
+  tied_rank$candidate[tied_rank$recommended] == "A", identical(tied_rank$fold_wins, c(3L, 0L, 0L))
+)
+
+# Fitting rows alone define scaling and PCA: other new rows cannot change a prediction.
+fit_x <- as.matrix(original[1:60, c("measurement_a", "measurement_b", "measurement_c")])
+fit_y <- as.integer(original$response[1:60] == "Yes")
+new_x <- as.matrix(original[61:64, c("measurement_a", "measurement_b", "measurement_c")])
+shifted_x <- new_x
+shifted_x[2:4, ] <- shifted_x[2:4, ] + 50
+all_grids <- compare_grids(compare_spec, 3L)
+for (model in compare_models_run) {
+  stopifnot(isTRUE(all.equal(
+    compare_predict(model, all_grids[[model]], fit_x, fit_y, new_x)[1, ],
+    compare_predict(model, all_grids[[model]], fit_x, fit_y, shifted_x)[1, ]
+  )))
+}
+
+# Infeasible folds, duplicate IDs, and site stratification.
+many_folds <- compare_spec
+many_folds$outer_folds <- 60L
+stopifnot(grepl("infeasible", compare_error(compare_path, many_folds), fixed = TRUE))
+many_inner <- compare_spec
+many_inner$inner_folds <- 80L
+stopifnot(grepl("infeasible", compare_error(compare_path, many_inner), fixed = TRUE))
+duplicated_ids <- original
+duplicated_ids$subject_id[2] <- duplicated_ids$subject_id[1]
+duplicate_path <- tempfile(fileext = ".csv")
+write.csv(duplicated_ids, duplicate_path, row.names = FALSE)
+stopifnot(grepl("unique", compare_error(duplicate_path, compare_spec), fixed = TRUE))
+sited <- original
+sited$site <- rep(c("North", "South"), length.out = nrow(sited))
+site_path <- tempfile(fileext = ".csv")
+write.csv(sited, site_path, row.names = FALSE)
+site_spec <- compare_spec
+site_spec$site <- "site"
+site_spec$holdout <- 0
+site_run <- run_analysis(site_path, site_spec)$tables
+site_folds <- site_run$outer_folds
+stopifnot(
+  all(table(site_folds$site, site_folds$outcome, site_folds$outer_fold) > 0),
+  max(table(site_folds$outer_fold)) - min(table(site_folds$outer_fold)) <= 1L
+)
+rare_site <- sited
+rare_site$site[rare_site$response == "Yes"][1:3] <- "Rare"
+rare_path <- tempfile(fileext = ".csv")
+write.csv(rare_site, rare_path, row.names = FALSE)
+rare_message <- compare_error(rare_path, site_spec)
+stopifnot(grepl("infeasible", rare_message, fixed = TRUE), grepl("Rare", rare_message, fixed = TRUE))
+unlink(c(duplicate_path, site_path, rare_path))
+
+# PCA components beyond the rank of the fitting rows are rejected clearly.
+collinear <- original
+collinear$measurement_c <- collinear$measurement_a + collinear$measurement_b
+collinear_path <- tempfile(fileext = ".csv")
+write.csv(collinear, collinear_path, row.names = FALSE)
+rank_message <- compare_error(collinear_path, compare_spec)
+stopifnot(grepl("rank 2", rank_message, fixed = TRUE))
+fewer <- compare_spec
+fewer$pca_components <- c(1, 2)
+stopifnot(is.list(run_analysis(collinear_path, fewer)))
+too_many <- compare_spec
+too_many$pca_components <- c(1, 4)
+stopifnot(grepl("number of predictors", compare_error(compare_path, too_many), fixed = TRUE))
+unlink(collinear_path)
+
 # ---- Check validation of observation keys ----
 
 fixture <- tempfile(fileext = ".csv")
@@ -927,6 +1123,11 @@ check_run <- function(contrast, fail_endpoint = FALSE) {
   paths <- file.path(folder, c("report.html", "methods.md", "00_run.R", "settings.R",
                                 "run-record.txt", "visits/figure.png", "visits/comparisons.csv"))
   stopifnot(all(file.exists(paths)), identical(readLines(paths[3]), readLines("00_run.R")))
+  compare_files <- file.path(folder, "classification_compare",
+    c("model_comparison.csv", "outer_folds.csv", "inner_folds.csv", "candidate_scores.csv",
+      "candidate_summary.csv", "selected_settings.csv", "outer_predictions.csv",
+      "holdout_metrics.csv", "figure.png"))
+  stopifnot(all(file.exists(compare_files)))
   ridge_output <- read.csv(file.path(folder, "ridge", "selection.csv"))
   stopifnot(ridge_output$recommended_lambda == ridge_output$used_lambda)
   name <- paste(contrast, "- Control")

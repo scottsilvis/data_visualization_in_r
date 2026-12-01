@@ -120,3 +120,7 @@ flowchart LR
     C --> H[Export tuning evidence]
     G --> H
 ```
+
+
+See also the [classification model comparison](classification_compare.md): nested, stratified
+cross-validation of ridge, elastic-net, and PCA + LDA models.

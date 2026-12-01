@@ -139,3 +139,19 @@ subject_id,response,measurement_a,measurement_b
 001,Yes,1.2,3.4
 002,No,0.8,4.1
 ```
+
+## Binary classification model comparison
+
+Used by `classification_compare`. The layout is the binary classification layout
+above: one row per subject, unique IDs, a complete two-label outcome, and finite
+numeric predictors. Duplicate IDs are rejected. Add an optional site column
+and set `site` in `00_run.R` to stratify folds by site and outcome. Every
+site-by-outcome group needs enough subjects for the requested folds. See
+the [classification CSV](examples/classification.csv) and the
+[comparison guide](../docs/classification_compare.md).
+
+```csv
+subject_id,site,response,measurement_a,measurement_b,measurement_c
+001,North,Yes,1.2,3.4,0.5
+002,South,No,0.8,4.1,0.2
+```

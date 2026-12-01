@@ -16,6 +16,14 @@ write_study_report <- function(title, path, timestamp, records) {
     }
     tables <- lapply(names(record$tables), function(label) {
       data <- record$tables[[label]]
+      # Subject-level and long tables are linked, not rendered inline.
+      if (label %in% record$summary_only) {
+        return(tags$div(
+          tags$h3(gsub("_", " ", label)),
+          tags$p(sprintf("%d rows. ", nrow(data)),
+                 tags$a(href = paste0(name, "/", label, ".csv"), "Download CSV"))
+        ))
+      }
       header <- lapply(names(data), tags$th)
       body <- lapply(seq_len(nrow(data)), function(i) {
         values <- lapply(data, function(column) {
@@ -38,7 +46,7 @@ write_study_report <- function(title, path, timestamp, records) {
     tags$section(
       tags$h2(name),
       tags$p(paste("Input:", record$input, "| MD5:", record$input_md5)),
-      tags$h3("Methods"), tags$p(record$methods),
+      tags$h3("Methods"), lapply(strsplit(record$methods, "\n\n", fixed = TRUE)[[1]], tags$p),
       if (length(record$warnings)) tags$p(paste("Warnings:", paste(record$warnings, collapse = " | "))),
       tables,
       tags$figure(image("figure.png", paste(name, "analysis figure")),

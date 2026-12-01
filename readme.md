@@ -36,6 +36,7 @@ install.packages(c("readr", "emmeans", "nlme", "ggplot2", "htmltools", "base64en
 Rscript 00_run.R
 Rscript 00_run.R visits
 Rscript 00_run.R ridge
+Rscript 00_run.R classification_compare
 ```
 
 Pass analysis names to run only those analyses. When adapting the template,

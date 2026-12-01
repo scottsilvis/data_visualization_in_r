@@ -34,7 +34,7 @@ study <- list(
     # Use notes for optional methods text.
     endpoint = list(
       data = "endpoint", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "one_way_anova", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "one_way_anova", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", outcome = "value", group = "treatment",
       group_levels = c("Control", "Low", "High"),
       confidence = 0.95,
@@ -48,7 +48,7 @@ study <- list(
     # annotate: any reported contrast, or NULL for no label. No confidence setting.
     endpoint_kruskal = list(
       data = "endpoint", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "kruskal_dunn", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "kruskal_dunn", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", outcome = "value", group = "treatment",
       group_levels = c("Control", "Low", "High"),
       p_adjust = "holm",
@@ -64,7 +64,7 @@ study <- list(
     # Uses the tie-corrected normal approximation with continuity correction.
     endpoint_wilcoxon = list(
       data = "endpoint", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "wilcoxon_rank_sum", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "wilcoxon_rank_sum", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", outcome = "value", group = "treatment",
       groups = c("High", "Control"),
       alternative = "two.sided",
@@ -81,7 +81,7 @@ study <- list(
     # annotate: TRUE (default) adds the test caption to the figure; FALSE omits it.
     visits_paired_t = list(
       data = "visits", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "paired_t_test", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "paired_t_test", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", outcome = "value", group = "treatment", time = "visit",
       group_level = "High", # Options: "Control", "Low", "High".
       visits = c("Week 8", "Baseline"), # Options: two of "Baseline", "Week 4", "Week 8".
@@ -96,7 +96,7 @@ study <- list(
     # approximation with continuity correction; zero differences are dropped.
     visits_signed_rank = list(
       data = "visits", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "wilcoxon_signed_rank", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "wilcoxon_signed_rank", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", outcome = "value", group = "treatment", time = "visit",
       group_level = "Control", # Options: "Control", "Low", "High".
       visits = c("Week 8", "Baseline"), # Options: two of "Baseline", "Week 4", "Week 8".
@@ -112,7 +112,7 @@ study <- list(
     # confidence: proportion, default 0.95. annotate: TRUE (default) or FALSE.
     endpoint_welch = list(
       data = "endpoint", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "welch_t_test", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "welch_t_test", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", outcome = "value", group = "treatment",
       groups = c("High", "Control"),
       alternative = "two.sided",
@@ -126,7 +126,7 @@ study <- list(
     # annotate: TRUE (default) or FALSE.
     endpoint_welch_anova = list(
       data = "endpoint", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "welch_anova", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "welch_anova", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", outcome = "value", group = "treatment",
       group_levels = c("Control", "Low", "High"),
       annotate = TRUE,
@@ -141,7 +141,7 @@ study <- list(
     # confidence: proportion, default 0.95. annotate: TRUE (default) or FALSE.
     responders_fisher = list(
       data = "responders", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "fisher_exact", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "fisher_exact", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", outcome = "response", group = "treatment",
       groups = c("High", "Control"),
       event = "Yes",
@@ -158,7 +158,7 @@ study <- list(
     # annotate: TRUE (default) or FALSE. The test is always two-sided.
     paired_binary_mcnemar = list(
       data = "paired_binary", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "mcnemar_exact", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "mcnemar_exact", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", outcome = "response", group = "treatment", time = "visit",
       group_level = "High", # Options: "Control", "High".
       visits = c("Week 8", "Baseline"), # Options: two of "Baseline", "Week 4", "Week 8".
@@ -174,7 +174,7 @@ study <- list(
     # seed: one integer that fixes the bootstrap. annotate: TRUE (default) or FALSE.
     measurements_spearman = list(
       data = "classification", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "spearman_correlation", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "spearman_correlation", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", x = "measurement_a", y = "measurement_b",
       confidence = 0.95,
       bootstrap_replicates = 2000L,
@@ -190,7 +190,7 @@ study <- list(
     # confidence: proportion, default 0.95. annotate: TRUE (default) or FALSE.
     regression_linear = list(
       data = "regression", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "linear_regression", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "linear_regression", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", outcome = "value",
       predictor = "treatment", covariates = c("age", "sex"),
       categorical_levels = list(treatment = c("Control", "Low", "High"), sex = c("F", "M")),
@@ -205,7 +205,7 @@ study <- list(
     # Needs the lpSolve package. Fails with an explanation on separation.
     classification_logistic = list(
       data = "classification", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "logistic_regression", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "logistic_regression", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", outcome = "response",
       event = "Yes", non_event = "No",
       predictor = "measurement_a", covariates = "measurement_b",
@@ -220,7 +220,7 @@ study <- list(
     # confidence: proportion, default 0.95. annotate: TRUE (default) or FALSE.
     measurements_pearson = list(
       data = "classification", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "pearson_correlation", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "pearson_correlation", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", x = "measurement_a", y = "measurement_b",
       confidence = 0.95,
       annotate = TRUE,
@@ -233,7 +233,7 @@ study <- list(
     # annotate: TRUE (default) or FALSE.
     methods_agreement = list(
       data = "method_comparison", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "bland_altman", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "bland_altman", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", first = "device_a", second = "device_b",
       annotate = TRUE,
       notes = ""
@@ -245,7 +245,7 @@ study <- list(
     # correction; use fisher_exact for sparse 2x2 data. annotate: TRUE (default) or FALSE.
     responders_chisq = list(
       data = "responders", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "chi_square_independence", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "chi_square_independence", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", row = "treatment", column = "response",
       row_levels = c("Control", "Low", "High"),
       column_levels = c("No", "Yes"),
@@ -259,7 +259,7 @@ study <- list(
     # proportion. Use notes for optional methods text.
     visits = list(
       data = "visits", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "repeated_measures", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "repeated_measures", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", outcome = "value", group = "treatment", time = "visit",
       group_levels = c("Control", "Low", "High"),
       time_levels = c("Baseline", "Week 4", "Week 8"),
@@ -269,13 +269,47 @@ study <- list(
       notes = ""
     ),
 
+    # ---- Classification model comparison (nested cross-validation) ----
+    # Compares models on the same outer assessment subjects; tunes each inside
+    # every outer training set. The outcome needs two labels; predictors are numeric.
+    # models: at least two of "ridge", "elastic_net", "pca_lda"; default all three.
+    # outer_folds, inner_folds: whole numbers of at least 2; defaults 5 and 4.
+    # site: NULL (default) or a column; stratifies by site and outcome.
+    # holdout: 0 (default, none) or a proportion kept out of tuning and model choice.
+    # ridge_lambda: positive penalties. elastic_net_alpha: values in (0, 1];
+    #   elastic_net_lambda: positive penalties. pca_components: whole numbers up to
+    #   the number of predictors and the rank of each fitting set.
+    # metric: "roc_auc" (default) or "log_loss". selection: "best_mean" (default)
+    #   or "most_fold_wins". Ties go to the simpler setting.
+    # overrides: NULL (default) or a predeclared setting per model with a reason, e.g.
+    #   list(ridge = list(lambda = 10, reason = "Fixed penalty set before analysis")),
+    #   list(elastic_net = list(alpha = 0.5, lambda = 0.1, reason = "...")),
+    #   list(pca_lda = list(components = 2, reason = "...")). Each value must be in its grid.
+    classification_compare = list(
+      data = "classification", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
+      method = "classification_compare", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
+      id = "subject_id", outcome = "response", positive = "Yes",
+      predictors = c("measurement_a", "measurement_b", "measurement_c"),
+      site = NULL,
+      models = c("ridge", "elastic_net", "pca_lda"),
+      seed = 6100L, outer_folds = 5L, inner_folds = 4L, holdout = 0.2,
+      ridge_lambda = c(0.001, 0.01, 0.1, 1, 10, 15),
+      elastic_net_alpha = c(0.25, 0.5, 0.75),
+      elastic_net_lambda = c(0.001, 0.01, 0.1, 1),
+      pca_components = c(1, 2, 3),
+      metric = "roc_auc",
+      selection = "best_mean",
+      overrides = NULL,
+      notes = ""
+    ),
+
     # ---- Ridge logistic regression ----
     # Choose the positive class and numeric predictor columns. Tune lambda on
     # the training folds. Use NULL for automatic selection, or choose a grid
     # value and explain the override in override_reason.
     ridge = list(
       data = "classification", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
-      method = "ridge_logistic", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic".
+      method = "ridge_logistic", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
       id = "subject_id", outcome = "response", positive = "Yes",
       predictors = c("measurement_a", "measurement_b", "measurement_c"),
       seed = 6000L, folds = 5L, holdout = 0.2,
@@ -295,6 +329,7 @@ study <- list(
 if (sys.nframe() == 0L) {
   source("r/study_analysis.R")
   source("r/ridge_analysis.R")
+  source("r/classification_compare.R")
   source("r/common_helpers.R")
   source("r/independent_analysis.R")
   source("r/paired_analysis.R")

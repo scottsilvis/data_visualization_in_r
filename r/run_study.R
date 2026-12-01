@@ -60,6 +60,12 @@ run_study <- function(study, analyses = names(study$analyses)) {
   if (any(methods %in% c("one_way_anova", "repeated_measures"))) required <- c(required, "emmeans")
   if ("repeated_measures" %in% methods) required <- c(required, "nlme")
   if ("ridge_logistic" %in% methods) required <- c(required, "glmnet")
+  # classification_compare needs glmnet or MASS only for the models selected.
+  for (spec in study$analyses[analyses][methods == "classification_compare"]) {
+    if (any(c("ridge", "elastic_net") %in% spec$models)) required <- c(required, "glmnet")
+    if ("pca_lda" %in% spec$models) required <- c(required, "MASS")
+  }
+  required <- unique(required)
   # The separation check in logistic_regression uses a linear program.
   if ("logistic_regression" %in% methods) required <- c(required, "lpSolve")
   installed <- vapply(required, requireNamespace, logical(1), quietly = TRUE)
