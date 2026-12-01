@@ -20,7 +20,7 @@ git_metadata <- function() {
     result
   }
   # Only record a baseline when running from the root of a Git checkout.
-  if (!identical(read_git(c("rev-parse", "--show-toplevel")), normalizePath("."))) {
+  if (!identical(read_git(c("rev-parse", "--show-prefix")), "")) {
     return(metadata)
   }
   metadata$commit <- read_git(c("rev-parse", "--verify", "HEAD"))
