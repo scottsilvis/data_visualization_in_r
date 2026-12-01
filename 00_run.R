@@ -6,32 +6,29 @@
 # The example settings below run against the included synthetic CSVs.
 study <- list(
   # ---- Study identity and timestamps ----
-  # Give the report a title (one string). The time zone controls
-  # folder names and defaults to America/Chicago. Use an IANA zone such as "UTC".
+  # Set the report title and the IANA time zone for output timestamps.
   title = "Synthetic treatment study",
   timezone = "America/Chicago",
 
   # ---- Datasets ----
-  # Each name identifies a dataset. Its value is one CSV path relative to the
-  # study root. Replace the example paths with study inputs and update the
-  # inline data options below. See data/README.md for column and row examples.
+  # Set each dataset name to a CSV path relative to the study root.
+  # Update the inline dataset options below if you rename one.
+  # See data/README.md for input templates.
   datasets = list(
     endpoint = "data/examples/endpoint.csv",
     visits = "data/examples/visits.csv"
   ),
 
   # ---- Analyses ----
-  # Each name becomes an output subfolder and a command-line selection.
-  # Choose a method explicitly. id, outcome, group, and time are exact CSV
-  # headers (one string each). Copy a block to add a named analysis.
+  # Set data and method for each named analysis. Use exact CSV headers
+  # for id, outcome, group, and time.
   analyses = list(
     # ---- Independent groups ----
-    # Use one row per subject. Supply group_levels in display and contrast
-    # order (a character vector). The example uses 95% confidence intervals.
-    # annotate selects one label for the figure. NULL suppresses the label.
-    # The report includes every Tukey comparison. notes is optional prose.
+    # Set group_levels in display and contrast order. confidence is a
+    # proportion. Set annotate to a contrast label or NULL for no label.
+    # Use notes for optional methods text.
     endpoint = list(
-      data = "endpoint", # Options: "endpoint", "visits" (match the data layout).
+      data = "endpoint", # Options: "endpoint", "visits".
       method = "one_way_anova", # Options: "one_way_anova", "repeated_measures".
       id = "subject_id", outcome = "value", group = "treatment",
       group_levels = c("Control", "Low", "High"),
@@ -41,13 +38,11 @@ study <- list(
     ),
 
     # ---- Repeated measures ----
-    # Use one row per subject and visit. Supply group_levels and time_levels
-    # in the intended order (character vectors). contrast is c(first, second)
-    # and estimates first minus second at contrast_visit. The example compares
-    # High with Control at Week 8 using a 95% confidence interval.
-    # Use notes for study-specific methods or the rationale for a choice.
+    # Set group_levels and time_levels in display order. contrast compares
+    # the first group minus the second at contrast_visit. confidence is a
+    # proportion. Use notes for optional methods text.
     visits = list(
-      data = "visits", # Options: "endpoint", "visits" (match the data layout).
+      data = "visits", # Options: "endpoint", "visits".
       method = "repeated_measures", # Options: "one_way_anova", "repeated_measures".
       id = "subject_id", outcome = "value", group = "treatment", time = "visit",
       group_levels = c("Control", "Low", "High"),

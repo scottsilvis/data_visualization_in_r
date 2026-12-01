@@ -70,5 +70,6 @@ At function boundaries, document expected types and shapes, such as one
 column name, an ordered character vector, or a data frame with one row per
 subject. Use comments to explain choices that affect the analysis.
 
-In `00_run.R`, start each settings section with what to edit and what the
-example uses. Keep available dataset and method choices beside the settings.
+In `00_run.R`, keep settings comments focused on what to tune, valid options,
+and defaults. Keep dataset and method choices beside the settings. Document
+row layouts and input examples in [data/README.md](data/README.md).
