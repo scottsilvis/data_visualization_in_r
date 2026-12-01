@@ -1,78 +1,47 @@
-# Scientific Data Visualization in R (ggplot2)
+# R Study Analysis Template
 
-A lightweight, publication-focused R workflow for loading data, creating analysis-ready objects, and generating consistent ggplot2 figures for manuscripts, posters, and reports.
+Fork this repository for each study. Edit [00_run.R](00_run.R) to declare the datasets,
+column roles, methods, contrasts, and outputs. Each study keeps its starting
+implementation. Add study-specific changes in that fork when needed and record
+the starting template commit in `template_start`.
 
-## Goals
-- Reproducible figure generation (same inputs → same outputs)
-- Consistent styling across plots (fonts, sizes, themes, colors)
-- Script-per-figure-type so it’s easy to reuse and extend
+## Quick start
 
----
-
-## Repository Structure
-
-```
-.
-├─ data/
-│ ├─ raw/ # original, immutable exports (csv/xlsx/etc.)
-│ └─ processed/ # derived data (optional; keep small)
-├─ figs/
-│ ├─ draft/ # quick iter plots
-│ └─ final/ # publication-ready exports
-├─ r/
-│ ├─ 00_setup.R # packages, theme, global helpers
-│ ├─ 01_load_data.R # data input + assignment
-│ ├─ plot_scatter.R
-│ ├─ plot_line.R
-│ ├─ plot_bar.R
-│ ├─ plot_box_violin.R
-│ ├─ plot_hist_density.R
-│ ├─ plot_heatmap.R
-│ └─ plot_facets.R
-└─ README.md
-```
----
-
-## Quick Start
-
-1. Put your raw exports in `data/raw/` (e.g., `data/raw/experiment.csv`)
-
-2. Run setup + load:
+From the repository root, install the R dependencies once and run the synthetic study.
 
 ```r
-source("R/00_setup.R")
-source("R/01_load_data.R")
+install.packages(c("readr", "emmeans", "nlme", "ggplot2", "htmltools", "base64enc", "ragg"))
 ```
 
-3. Generate plots (examples):
-
-```r
-source("R/plot_scatter.R")
-source("R/plot_line.R")
+```sh
+Rscript 00_run.R
+Rscript 00_run.R visits
 ```
----
 
-## Conventions
+The second command runs only the named analysis. When adapting the template,
+update the inline dataset options to match your registered dataset names.
+See [data layouts](data/README.md) and the [analysis guide](docs/analyses.md).
 
-- Keep data/raw/ immutable; don’t edit files in place.
-- Do all cleanup/reshaping in R/01_load_data.R.
-- Save “final” figures in figs/final/ with fixed size + DPI.
+```mermaid
+flowchart LR
+    A[Edit and run 00_run.R] --> B[Validate study inputs]
+    B --> C[Fit each selected analysis]
+    C --> D[Export tables and figures]
+    C --> E[Generate report and methods draft]
+    A --> F[Record settings and executed file]
+    B --> F
+    C --> F
+```
 
----
+Each invocation writes to `results_YYYY-MM-DD_HH-MM-SS/` using the configured
+timezone. Open `report.html` for the methods, results, embedded figures, residual
+plots, and any analysis failures. The folder also contains the editable
+`methods.md`, CSVs, figure files, the executed `00_run.R`, resolved
+`settings.R`, and `run-record.txt`. The run record includes input fingerprints,
+Git status, and package versions. Keep study inputs under `data/local/` and
+archive the run folders you use. Both locations are ignored by Git.
 
-## Export Recommendations (Publication)
+If an analysis fails, the report identifies it and retains other completed
+analyses. The command exits with an error after writing the report.
 
--- Raster: PNG at 300–600 DPI
--- Vector: PDF or SVG for Illustrator/Inkscape
--- Use consistent units (inches) and a fixed theme
-
----
-
-## Dependencies
-
-- ggplot2, dplyr, readr (or readxl), janitor, here, scales
-- Optional: patchwork (multi-panel), ggpubr (quick annotations)
-
-## Notes
-
-Edit R/00_setup.R to set your preferred theme, base font, and default export sizes.
+Run the software checks with `Rscript tests/run_tests.R`.

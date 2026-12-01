@@ -1,0 +1,178 @@
+prepare_study_data <- function(path, spec) {
+  columns <- c(spec$id, spec$outcome, spec$group, spec$time)
+  if (length(columns) != if (spec$method == "repeated_measures") 4L else 3L) {
+    stop("Set the ID, outcome, and group columns, plus time for repeated measures.")
+  }
+  if (anyDuplicated(columns)) stop("Column roles must use distinct columns.")
+  raw <- readr::read_csv(
+    path, col_types = readr::cols(.default = readr::col_character()),
+    progress = FALSE
+  )
+  if (nrow(readr::problems(raw))) stop("CSV has parsing problems.")
+  if (!all(columns %in% names(raw))) {
+    stop("Missing columns: ", paste(setdiff(columns, names(raw)), collapse = ", "))
+  }
+  data <- as.data.frame(raw[columns])
+  names(data) <- c("id", "value", "group", if (!is.null(spec$time)) "time")
+  keys <- setdiff(names(data), "value")
+  if (anyNA(data[keys])) stop("ID, group, and visit values must be present.")
+  key <- if ("time" %in% keys) c("id", "time") else "id"
+  if (anyDuplicated(data[key])) stop("Repeated observation keys: ", paste(key, collapse = " + "))
+  if (anyDuplicated(unique(data[c("id", "group")])$id)) {
+    stop("Each subject must belong to a single group.")
+  }
+  value <- suppressWarnings(as.numeric(data$value))
+  if (any(!is.na(data$value) & !is.finite(value))) stop("Outcomes must be finite numbers or missing.")
+  data$value <- value
+  data$group <- declared_factor(data$group, spec$group_levels, "group")
+  if ("time" %in% keys) data$time <- declared_factor(data$time, spec$time_levels, "visit")
+  observed <- data[!is.na(data$value), , drop = FALSE]
+  counts <- as.data.frame(table(
+    if ("time" %in% keys) observed[c("group", "time")] else observed["group"]
+  ))
+  names(counts)[ncol(counts)] <- "n"
+  if (any(counts$n < 2)) stop("At least two observed outcomes are required per group or group–visit cell.")
+  list(
+    data = observed, counts = counts, input_rows = nrow(data),
+    missing = sum(is.na(data$value)), subjects = length(unique(observed$id)),
+    input_subjects = length(unique(data$id)),
+    absent_visits = if ("time" %in% keys) length(unique(data$id)) * length(spec$time_levels) -
+      nrow(data) else 0L
+  )
+}
+
+declared_factor <- function(values, levels, role) {
+  if (length(levels) < 2 || anyNA(levels) || anyDuplicated(levels) ||
+      !all(values %in% levels)) {
+    stop("Declare at least two unique ", role, " levels covering all observed values.")
+  }
+  factor(values, levels = levels)
+}
+
+comparison_label <- function(row) {
+  sprintf("%s: %.3g (CI %.3g to %.3g), p %s",
+          row$contrast, row$estimate, row$lower, row$upper,
+          format.pval(row$p_value, digits = 3, eps = 0.001))
+}
+
+run_analysis <- function(path, spec) {
+  if (length(spec$confidence) != 1L || !is.numeric(spec$confidence) ||
+      !is.finite(spec$confidence) || spec$confidence <= 0 || spec$confidence >= 1) {
+    stop("Set confidence to a number between zero and one.")
+  }
+  workflow <- switch(spec$method,
+    one_way_anova = fit_anova,
+    repeated_measures = fit_repeated,
+    stop("Unknown method: ", spec$method)
+  )
+  input <- prepare_study_data(path, spec)
+  result <- workflow(input$data, spec)
+  plot <- result$plot + ggplot2::theme_bw(base_size = 11) +
+    ggplot2::labs(y = spec$outcome, x = NULL, caption = result$annotation) +
+    ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0))
+  result$plot <- plot
+  result$tables <- c(list(observations = input$counts), result$tables)
+  result$methods <- paste(
+    result$methods,
+    sprintf("The analysis included %d observed measurements from %d of %d subjects. %d input rows had missing outcomes.",
+            nrow(input$data), input$subjects, input$input_subjects, input$missing),
+    if (spec$method == "repeated_measures") sprintf(
+      "There were %d subject–visit combinations without an input row.", input$absent_visits
+    ) else "",
+    if (is.null(spec$notes)) "" else spec$notes
+  )
+  result
+}
+
+fit_anova <- function(data, spec) {
+  fit <- stats::aov(value ~ group, data = data)
+  if (stats::deviance(fit) <= .Machine$double.eps) stop("No residual variation for ANOVA.")
+  anova <- summary(fit)[[1]]
+  omnibus <- data.frame(
+    term = trimws(rownames(anova)), df = anova[["Df"]],
+    sum_squares = anova[["Sum Sq"]], mean_square = anova[["Mean Sq"]],
+    f_statistic = anova[["F value"]], p_value = anova[["Pr(>F)"]]
+  )
+  means <- emmeans::emmeans(fit, "group")
+  pairwise <- as.data.frame(summary(
+    emmeans::contrast(means, "revpairwise", adjust = "tukey"),
+    infer = c(TRUE, TRUE), level = spec$confidence
+  ))
+  comparisons <- comparison_table(pairwise, "tukey")
+  annotation <- NULL
+  if (!is.null(spec$annotate)) {
+    selected <- match(spec$annotate, comparisons$contrast)
+    if (anyNA(selected)) stop("Unknown annotation contrast: ", spec$annotate)
+    annotation <- comparison_label(comparisons[selected, , drop = FALSE])
+  }
+
+  plot <- ggplot2::ggplot(data, ggplot2::aes(group, value, color = group)) +
+    ggplot2::geom_boxplot(outlier.shape = NA, show.legend = FALSE) +
+    ggplot2::geom_point(position = ggplot2::position_jitter(width = 0.13, seed = 42),
+                        show.legend = FALSE)
+  list(
+    tables = list(omnibus = omnibus, comparisons = comparisons),
+    plot = plot, annotation = annotation, diagnostic = diagnostic_plot(fit),
+    methods = sprintf(paste(
+      "%s was compared across %d independent groups using one-way ANOVA.",
+      "All pairwise differences in group means were estimated using Tukey's procedure",
+      "with simultaneous %g%% confidence intervals and Tukey-adjusted p-values."
+    ), spec$outcome, nlevels(data$group), spec$confidence * 100)
+  )
+}
+
+fit_repeated <- function(data, spec) {
+  if (length(spec$contrast) != 2L || anyDuplicated(spec$contrast) ||
+      !all(spec$contrast %in% levels(data$group)) ||
+      length(spec$contrast_visit) != 1L || !spec$contrast_visit %in% levels(data$time)) {
+    stop("Set contrast to two distinct treatment groups and contrast_visit to a declared visit.")
+  }
+  if (!any(table(data$id) > 1L)) stop("Repeated measures require observations at multiple visits per subject.")
+  fit <- nlme::lme(value ~ group * time, random = ~1 | id, data = data, method = "REML")
+  means <- emmeans::emmeans(fit, ~ group | time)
+  means_table <- as.data.frame(confint(means, level = spec$confidence))
+  visit_means <- means[as.data.frame(means)$time == spec$contrast_visit]
+  weights <- as.numeric(levels(data$group) == spec$contrast[1]) -
+    as.numeric(levels(data$group) == spec$contrast[2])
+  contrast_name <- paste(spec$contrast, collapse = " - ")
+  contrast <- emmeans::contrast(visit_means, setNames(list(weights), contrast_name))
+  comparisons <- comparison_table(
+    as.data.frame(summary(contrast, infer = c(TRUE, TRUE), level = spec$confidence)), "none"
+  )
+  comparisons$visit <- spec$contrast_visit
+  means_table$time <- factor(means_table$time, levels = levels(data$time))
+
+  plot <- ggplot2::ggplot(data, ggplot2::aes(time, value, color = group)) +
+    ggplot2::geom_line(ggplot2::aes(group = id), alpha = 0.15) +
+    ggplot2::geom_line(data = means_table, ggplot2::aes(y = emmean, group = group), linewidth = 1) +
+    ggplot2::geom_point(data = means_table, ggplot2::aes(y = emmean), size = 2)
+  list(
+    tables = list(estimated_means = means_table, comparisons = comparisons),
+    plot = plot,
+    annotation = paste0(spec$contrast_visit, " | ", comparison_label(comparisons)),
+    diagnostic = diagnostic_plot(fit),
+    methods = sprintf(paste(
+      "%s was analyzed using a linear mixed-effects model fitted by restricted maximum likelihood.",
+      "Treatment, visit (categorical), and their interaction were fixed effects.",
+      "The model included a subject-specific random intercept.",
+      "The planned contrast was %s at %s, with a %g%% confidence interval",
+      "and no multiplicity adjustment for this single contrast."
+    ), spec$outcome, contrast_name, spec$contrast_visit, spec$confidence * 100)
+  )
+}
+
+comparison_table <- function(summary, adjustment) {
+  data.frame(
+    contrast = summary$contrast, estimate = summary$estimate, se = summary$SE,
+    df = summary$df, lower = summary$lower.CL, upper = summary$upper.CL,
+    t_statistic = summary$t.ratio, p_value = summary$p.value, adjustment = adjustment
+  )
+}
+
+diagnostic_plot <- function(fit) {
+  diagnostics <- data.frame(fitted = stats::fitted(fit), residual = stats::residuals(fit))
+  ggplot2::ggplot(diagnostics, ggplot2::aes(fitted, residual)) +
+    ggplot2::geom_hline(yintercept = 0, color = "grey60") +
+    ggplot2::geom_point(alpha = 0.65) + ggplot2::theme_bw(base_size = 11) +
+    ggplot2::labs(x = "Fitted value", y = "Residual")
+}

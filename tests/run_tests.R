@@ -1,0 +1,87 @@
+# Run from the study repository root: Rscript tests/run_tests.R
+source("00_run.R")
+source("r/study_analysis.R")
+
+endpoint <- study$analyses$endpoint
+endpoint_result <- run_analysis(study$datasets$endpoint, endpoint)
+stopifnot(
+  nrow(endpoint_result$tables$comparisons) == choose(length(endpoint$group_levels), 2),
+  all(endpoint_result$tables$comparisons$adjustment == "tukey"),
+  grepl(endpoint$annotate, endpoint_result$annotation, fixed = TRUE)
+)
+endpoint$annotate <- "Low - Control"
+new_endpoint <- run_analysis(study$datasets$endpoint, endpoint)
+stopifnot(
+  identical(endpoint_result$tables$comparisons, new_endpoint$tables$comparisons),
+  grepl(endpoint$annotate, new_endpoint$annotation, fixed = TRUE)
+)
+
+visits <- study$analyses$visits
+visit_data <- study$datasets$visits
+result <- run_analysis(visit_data, visits)
+visits$contrast <- rev(visits$contrast)
+reversed <- run_analysis(visit_data, visits)
+stopifnot(
+  isTRUE(all.equal(result$tables$comparisons$estimate, -reversed$tables$comparisons$estimate)),
+  isTRUE(all.equal(result$tables$comparisons$p_value, reversed$tables$comparisons$p_value)),
+  identical(reversed$plot$labels$caption, reversed$annotation)
+)
+
+fixture <- tempfile(fileext = ".csv")
+rows <- readLines(visit_data)
+writeLines(c(rows, rows[2]), fixture)
+duplicate <- tryCatch(run_analysis(fixture, visits), error = conditionMessage)
+stopifnot(is.character(duplicate), grepl("Repeated observation keys", duplicate, fixed = TRUE))
+
+check_run <- function(contrast, fail_endpoint = FALSE) {
+  root <- getwd()
+  workspace <- tempfile("study-test-")
+  dir.create(workspace)
+  on.exit(unlink(workspace, recursive = TRUE), add = TRUE)
+  on.exit(setwd(root), add = TRUE, after = FALSE)
+  stopifnot(all(file.copy(c("00_run.R", "r", "data"), workspace, recursive = TRUE)))
+  setwd(workspace)
+  entry <- readLines("00_run.R")
+  if (contrast == "Low") {
+    entry <- sub('contrast = c("High", "Control")', 'contrast = c("Low", "Control")',
+                 entry, fixed = TRUE)
+  }
+  if (fail_endpoint) {
+    entry <- sub("data/examples/endpoint.csv", "data/examples/missing.csv", entry, fixed = TRUE)
+  }
+  writeLines(entry, "00_run.R", useBytes = TRUE)
+  output <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"), "00_run.R",
+                                     stdout = TRUE, stderr = TRUE))
+  if (fail_endpoint) {
+    stopifnot(identical(attr(output, "status"), 1L))
+  } else if (!is.null(attr(output, "status"))) {
+    stop(paste(output, collapse = "\n"))
+  }
+  folder <- list.dirs(".", full.names = FALSE, recursive = FALSE)
+  folder <- grep("^results_[0-9]{4}(-[0-9]{2}){2}_[0-9]{2}(-[0-9]{2}){2}$",
+                 folder, value = TRUE)
+  stopifnot(length(folder) == 1L)
+  paths <- file.path(folder, c("report.html", "methods.md", "00_run.R", "settings.R",
+                                "run-record.txt", "visits/figure.png", "visits/comparisons.csv"))
+  stopifnot(all(file.exists(paths)), identical(readLines(paths[3]), readLines("00_run.R")))
+  name <- paste(contrast, "- Control")
+  comparison <- read.csv(paths[7])
+  record <- dget(paths[5])
+  html <- readLines(paths[1])
+  stopifnot(
+    identical(comparison$contrast, name),
+    any(grepl(name, html, fixed = TRUE)),
+    any(grepl("data:image/png;base64,", html, fixed = TRUE)),
+    any(grepl(name, readLines(paths[2]), fixed = TRUE)),
+    identical(dget(paths[4])$analyses$visits$contrast, c(contrast, "Control")),
+    identical(record$analyses$visits$input_md5, unname(tools::md5sum(visit_data)))
+  )
+  if (fail_endpoint) {
+    stopifnot(any(grepl("Failed: Dataset file is missing: endpoint", html, fixed = TRUE)))
+  }
+  comparison$estimate
+}
+
+stopifnot(!isTRUE(all.equal(check_run("High"), check_run("Low"))))
+invisible(check_run("High", fail_endpoint = TRUE))
+cat("Study analysis and report checks passed.\n")

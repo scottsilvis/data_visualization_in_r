@@ -26,3 +26,6 @@ test/*
 # ===============================
 figs/final/*
 !figs/final/example_*
+# Study runs and local inputs
+/results_*/
+/data/local/
