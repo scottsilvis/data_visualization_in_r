@@ -50,9 +50,9 @@ prepare_paired_data <- function(path, spec, numeric_outcome = TRUE) {
   # Eligible subjects belong to the selected group, whether or not they have visit rows.
   eligible_ids <- unique(data$id[data$group == spec$group_level])
   selected <- data[data$group == spec$group_level & data$time %in% visits, , drop = FALSE]
-  value <- suppressWarnings(as.numeric(selected$value))
-  if (any(!is.na(selected$value) & !is.finite(value))) stop("Outcomes must be finite numbers or missing.")
-  selected$value <- value
+  if (numeric_outcome) {
+    selected$value <- parse_numeric(selected$value, "Outcome")
+  }
 
   # Match IDs within each visit. The match index also distinguishes absent rows
   # from present rows with missing measurements.
@@ -174,11 +174,7 @@ run_paired <- function(path, spec) {
 # spec supplies confidence (proportion); alternative is a valid alternative string.
 # Returns the comparison table, caption text, and methods sentence.
 fit_paired_t <- function(pairs, spec, alternative) {
-  confidence <- spec$confidence
-  if (length(confidence) != 1L || !is.numeric(confidence) || !is.finite(confidence) ||
-      confidence <= 0 || confidence >= 1) {
-    stop("Set confidence to a number between zero and one.")
-  }
+  confidence <- check_confidence(spec)
   if (length(unique(pairs$difference)) == 1L) {
     stop("Paired differences are constant, so the t-test cannot be computed.")
   }

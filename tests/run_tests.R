@@ -289,7 +289,15 @@ two_group_fixture <- write_fixture(subset(endpoint_values, treatment != "Low"))
 anova_spec$group_levels <- c("Control", "High")
 two_group_message <- tryCatch(run_analysis(two_group_fixture, anova_spec), error = conditionMessage)
 stopifnot(is.character(two_group_message), grepl("three or more groups", two_group_message, fixed = TRUE))
-unlink(c(welch_fixture, two_group_fixture))
+constant_group <- endpoint_values
+constant_group$value[constant_group$treatment == "Control"] <- 1
+constant_group_fixture <- write_fixture(constant_group)
+variance_error <- tryCatch(
+  run_analysis(constant_group_fixture, study$analyses$endpoint_welch_anova),
+  error = conditionMessage
+)
+stopifnot(is.character(variance_error), grepl("positive variance", variance_error, fixed = TRUE))
+unlink(c(welch_fixture, two_group_fixture, constant_group_fixture))
 
 # ---- Check Fisher exact test ----
 

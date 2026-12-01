@@ -67,6 +67,10 @@ fit_welch_anova <- function(data, spec) {
     stop("Welch ANOVA requires three or more groups; use welch_t_test for two.")
   }
   if (length(unique(data$value)) < 2L) stop("No variation in outcomes for Welch ANOVA.")
+  group_variance <- tapply(data$value, data$group, stats::var)
+  if (any(group_variance == 0)) {
+    stop("Welch ANOVA requires positive variance in each group.")
+  }
   test <- stats::oneway.test(value ~ group, data = data, var.equal = FALSE)
   omnibus <- data.frame(
     test = "Welch ANOVA", n = nrow(data), groups = nlevels(data$group),
