@@ -194,7 +194,32 @@ zero_message <- tryCatch(run_analysis(zero_fixture, signed_rank), error = condit
 stopifnot(is.character(zero_message), grepl("Every paired difference is zero", zero_message, fixed = TRUE))
 constant_message <- tryCatch(run_analysis(zero_fixture, paired_t), error = conditionMessage)
 stopifnot(is.character(constant_message), grepl("constant", constant_message, fixed = TRUE))
-unlink(c(paired_fixture, duplicate_fixture, zero_fixture))
+# IDs and visits can contain spaces without changing which rows are paired.
+collision_fixture <- tempfile(fileext = ".csv")
+write.csv(data.frame(
+  subject_id = c("A", "A", "A Week", "A Week", "B", "B Week"),
+  treatment = "High",
+  visit = c("Week 8", "8", "Week 8", "8", "Week 8", "Week 8"),
+  value = c(10, 3, 20, 4, 25, 15)
+), collision_fixture, row.names = FALSE)
+colliding_labels <- study$analyses$visits_paired_t
+colliding_labels$visits <- c("Week 8", "8")
+collision_result <- run_analysis(collision_fixture, colliding_labels)$tables
+stopifnot(
+  identical(collision_result$differences$id, c("A", "A Week")),
+  identical(collision_result$differences$difference, c(7, 16)),
+  collision_result$pairing$missing_rows_visit_2 == 2L
+)
+
+# Variable differences remain valid at small measurement scales.
+small_pairs <- data.frame(first = c(1e-18, 2e-18, 4e-18), second = c(0, 0, 0))
+small_pairs$difference <- small_pairs$first - small_pairs$second
+small_result <- fit_paired_t(small_pairs, study$analyses$visits_paired_t, "two.sided")
+small_reference <- t.test(small_pairs$first, small_pairs$second, paired = TRUE)
+stopifnot(isTRUE(all.equal(small_result$comparisons$t_statistic,
+                          unname(small_reference$statistic))))
+
+unlink(c(paired_fixture, duplicate_fixture, zero_fixture, collision_fixture))
 
 visits <- study$analyses$visits
 visit_data <- study$datasets$visits
