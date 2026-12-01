@@ -48,14 +48,17 @@ git_metadata <- function() {
 # On success, returns the output folder path invisibly.
 run_study <- function(study, analyses = names(study$analyses)) {
   required <- c("readr", "emmeans", "nlme", "ggplot2", "htmltools", "base64enc", "ragg")
-  installed <- vapply(required, requireNamespace, logical(1), quietly = TRUE)
-  if (!all(installed)) stop("Missing R packages: ", paste(required[!installed], collapse = ", "))
   if (!length(analyses) || anyDuplicated(analyses) ||
       !all(analyses %in% names(study$analyses)) ||
       !all(grepl("^[A-Za-z][A-Za-z0-9_-]*$", analyses))) {
     stop("Select unique analysis names from 00_run.R using letters, digits, underscores or hyphens.")
   }
   if (!study$timezone %in% c("UTC", OlsonNames())) stop("Use a valid IANA timezone.")
+
+  methods <- vapply(study$analyses[analyses], function(spec) spec$method, character(1))
+  if ("ridge_logistic" %in% methods) required <- c(required, "glmnet")
+  installed <- vapply(required, requireNamespace, logical(1), quietly = TRUE)
+  if (!all(installed)) stop("Missing R packages: ", paste(required[!installed], collapse = ", "))
 
   # Capture the timestamp and source information before analysis starts.
   started <- Sys.time()
@@ -91,8 +94,10 @@ run_study <- function(study, analyses = names(study$analyses)) {
       }
       ggplot2::ggsave(file.path(folder, "figure.png"), result$plot,
                       device = ragg::agg_png, width = 6.5, height = 4.5, dpi = 300)
-      ggplot2::ggsave(file.path(folder, "residuals.png"), result$diagnostic,
-                      device = ragg::agg_png, width = 6.5, height = 4.5, dpi = 150)
+      if (!is.null(result$diagnostic)) {
+        ggplot2::ggsave(file.path(folder, "residuals.png"), result$diagnostic,
+                        device = ragg::agg_png, width = 6.5, height = 4.5, dpi = 150)
+      }
       result$input <- input
       result$input_md5 <- md5
       result$warnings <- warnings

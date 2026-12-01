@@ -42,9 +42,11 @@ write_study_report <- function(title, path, timestamp, records) {
       tables,
       tags$figure(image("figure.png", paste(name, "analysis figure")),
                   if (!is.null(record$annotation)) tags$figcaption(record$annotation)),
-      tags$h3("Model diagnostics"),
-      tags$p("Inspect residuals against fitted values for systematic patterns and unequal spread."),
-      image("residuals.png", "Residuals versus fitted values")
+      if (!is.null(record$diagnostic)) tags$div(
+        tags$h3("Model diagnostics"),
+        tags$p("Inspect residuals against fitted values for systematic patterns and unequal spread."),
+        image("residuals.png", "Residuals versus fitted values")
+      )
     )
   })
 

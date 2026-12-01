@@ -25,15 +25,16 @@ The runner creates the tag locally. It does not sync or push to GitHub.
 From the repository root, install the R dependencies once and run the synthetic study.
 
 ```r
-install.packages(c("readr", "emmeans", "nlme", "ggplot2", "htmltools", "base64enc", "ragg"))
+install.packages(c("readr", "emmeans", "nlme", "ggplot2", "htmltools", "base64enc", "ragg", "glmnet"))
 ```
 
 ```sh
 Rscript 00_run.R
 Rscript 00_run.R visits
+Rscript 00_run.R ridge
 ```
 
-The second command runs only the named analysis. When adapting the template,
+Pass analysis names to run only those analyses. When adapting the template,
 update the inline dataset options to match your registered dataset names.
 See [data layouts](data/README.md) and the [analysis guide](docs/analyses.md).
 

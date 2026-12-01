@@ -37,3 +37,34 @@ flowchart LR
     D --> E[Compare requested groups at selected visit]
     E --> F[Table, figure caption and report]
 ```
+
+## Ridge logistic regression
+
+Use `ridge_logistic` for a binary outcome and numeric predictors. Set the
+positive label and predictor columns. The runner stratifies the holdout and
+training folds by outcome using the configured seed. Each model learns input
+scaling from the rows used to fit it.
+
+Choose ROC AUC (higher is better) or log loss (lower is better). With
+`best_mean`, select by the mean score across training folds. With
+`most_fold_wins`, select by the number of folds won, then by mean score.
+Tied scores favor the stronger penalty. Set `lambda_override` to a value in
+the grid and record the reason if you want to use a different penalty.
+Use training evidence for the override so the holdout can serve as the
+final evaluation.
+
+The report includes fold assignments (0 identifies the holdout), individual
+fold scores, mean and standard deviation for each candidate, win counts,
+the recommended and final penalties, and holdout AUC and log loss.
+
+```mermaid
+flowchart LR
+    A[Validate binary outcome and numeric inputs] --> B[Stratify training and holdout]
+    B --> C[Score lambda candidates on training folds]
+    C --> D[Recommend lambda]
+    D --> E[Apply override if configured]
+    E --> F[Refit on all training rows]
+    F --> G[Score the holdout]
+    C --> H[Export tuning evidence]
+    G --> H
+```

@@ -6,6 +6,7 @@
 # ---- Check analysis outputs ----
 source("00_run.R")
 source("r/study_analysis.R")
+source("r/ridge_analysis.R")
 source("r/run_study.R")
 
 endpoint <- study$analyses$endpoint
@@ -32,6 +33,42 @@ stopifnot(
   isTRUE(all.equal(result$tables$comparisons$p_value, reversed$tables$comparisons$p_value)),
   identical(reversed$plot$labels$caption, reversed$annotation)
 )
+
+# ---- Check ridge tuning and overrides ----
+
+ridge <- study$analyses$ridge
+ridge_path <- study$datasets[[ridge$data]]
+auto <- run_analysis(ridge_path, ridge)
+ridge$lambda_override <- 10
+ridge$override_reason <- "Sensitivity analysis specified before holdout evaluation."
+manual <- run_analysis(ridge_path, ridge)
+stopifnot(
+  identical(auto$tables$tuning, manual$tables$tuning),
+  identical(auto$tables$selection$recommended_lambda, manual$tables$selection$recommended_lambda),
+  manual$tables$selection$used_lambda == 10,
+  sum(auto$tables$tuning$fold_wins) == ridge$folds,
+  grepl("Final lambda: 10", manual$plot$labels$caption, fixed = TRUE),
+  grepl(ridge$override_reason, manual$methods, fixed = TRUE)
+)
+
+alternative <- study$analyses$ridge
+alternative$metric <- "log_loss"
+alternative$selection <- "most_fold_wins"
+alternative_result <- run_analysis(ridge_path, alternative)
+scores <- alternative_result$tables$tuning
+ranked <- order(-scores$fold_wins, scores$mean_score, -scores$lambda)
+stopifnot(alternative_result$tables$selection$used_lambda == scores$lambda[ranked[1L]])
+
+# Changing holdout predictors must leave the training scores and recommendation fixed.
+ridge_csv <- read.csv(ridge_path)
+holdout_rows <- auto$tables$fold_assignments$fold == 0L
+ridge_csv$measurement_a[holdout_rows] <- ridge_csv$measurement_a[holdout_rows] + 100
+ridge_fixture <- tempfile(fileext = ".csv")
+write.csv(ridge_csv, ridge_fixture, row.names = FALSE)
+new_holdout <- run_analysis(ridge_fixture, ridge)
+unlink(ridge_fixture)
+stopifnot(identical(new_holdout$tables$tuning, manual$tables$tuning))
+stopifnot(!identical(new_holdout$tables$holdout, manual$tables$holdout))
 
 # ---- Check validation of observation keys ----
 
@@ -110,6 +147,8 @@ check_run <- function(contrast, fail_endpoint = FALSE) {
   paths <- file.path(folder, c("report.html", "methods.md", "00_run.R", "settings.R",
                                 "run-record.txt", "visits/figure.png", "visits/comparisons.csv"))
   stopifnot(all(file.exists(paths)), identical(readLines(paths[3]), readLines("00_run.R")))
+  ridge_output <- read.csv(file.path(folder, "ridge", "selection.csv"))
+  stopifnot(ridge_output$recommended_lambda == ridge_output$used_lambda)
   name <- paste(contrast, "- Control")
   comparison <- read.csv(paths[7])
   record <- dget(paths[5])

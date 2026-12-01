@@ -77,6 +77,7 @@ comparison_label <- function(row) {
 # path: one CSV path string. spec: one named analysis list.
 # Returns a named list containing tables, plots, and report text.
 run_analysis <- function(path, spec) {
+  if (identical(spec$method, "ridge_logistic")) return(run_ridge(path, spec))
   if (length(spec$confidence) != 1L || !is.numeric(spec$confidence) ||
       !is.finite(spec$confidence) || spec$confidence <= 0 || spec$confidence >= 1) {
     stop("Set confidence to a number between zero and one.")

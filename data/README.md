@@ -42,3 +42,16 @@ labels. One row per subject–condition combination preserves the pairing and
 lets you identify incomplete pairs. Use this layout when adding a paired
 workflow. The current methods are documented in the
 [analysis guide](../docs/analyses.md).
+
+## Binary classification
+
+Use one row per subject, one outcome column with two labels, and at least two
+numeric predictor columns. Declare the positive label in `00_run.R`. The ridge
+workflow requires complete outcomes and finite predictors. See the synthetic
+[classification CSV](examples/classification.csv) for a runnable template.
+
+```csv
+subject_id,response,measurement_a,measurement_b
+001,Yes,1.2,3.4
+002,No,0.8,4.1
+```

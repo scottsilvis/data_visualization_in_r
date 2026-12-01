@@ -16,7 +16,8 @@ study <- list(
   # See data/README.md for input templates.
   datasets = list(
     endpoint = "data/examples/endpoint.csv",
-    visits = "data/examples/visits.csv"
+    visits = "data/examples/visits.csv",
+    classification = "data/examples/classification.csv"
   ),
 
   # ---- Analyses ----
@@ -28,8 +29,8 @@ study <- list(
     # proportion. Set annotate to a contrast label or NULL for no label.
     # Use notes for optional methods text.
     endpoint = list(
-      data = "endpoint", # Options: "endpoint", "visits".
-      method = "one_way_anova", # Options: "one_way_anova", "repeated_measures".
+      data = "endpoint", # Options: "endpoint", "visits", "classification".
+      method = "one_way_anova", # Options: "one_way_anova", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment",
       group_levels = c("Control", "Low", "High"),
       confidence = 0.95,
@@ -42,14 +43,32 @@ study <- list(
     # the first group minus the second at contrast_visit. confidence is a
     # proportion. Use notes for optional methods text.
     visits = list(
-      data = "visits", # Options: "endpoint", "visits".
-      method = "repeated_measures", # Options: "one_way_anova", "repeated_measures".
+      data = "visits", # Options: "endpoint", "visits", "classification".
+      method = "repeated_measures", # Options: "one_way_anova", "repeated_measures", "ridge_logistic".
       id = "subject_id", outcome = "value", group = "treatment", time = "visit",
       group_levels = c("Control", "Low", "High"),
       time_levels = c("Baseline", "Week 4", "Week 8"),
       contrast = c("High", "Control"), # Options: two group levels; first minus second.
       contrast_visit = "Week 8", # Options: "Baseline", "Week 4", "Week 8".
       confidence = 0.95,
+      notes = ""
+    ),
+
+    # ---- Ridge logistic regression ----
+    # Choose the positive class and numeric predictor columns. Tune lambda on
+    # the training folds. Use NULL for automatic selection, or choose a grid
+    # value and explain the override in override_reason.
+    ridge = list(
+      data = "classification", # Options: "endpoint", "visits", "classification".
+      method = "ridge_logistic", # Options: "one_way_anova", "repeated_measures", "ridge_logistic".
+      id = "subject_id", outcome = "response", positive = "Yes",
+      predictors = c("measurement_a", "measurement_b", "measurement_c"),
+      seed = 6000L, folds = 5L, holdout = 0.2,
+      lambda_grid = c(0.001, 0.01, 0.1, 1, 10, 15),
+      metric = "roc_auc", # Options: "roc_auc", "log_loss".
+      selection = "best_mean", # Options: "best_mean", "most_fold_wins".
+      lambda_override = NULL,
+      override_reason = "",
       notes = ""
     )
   )
@@ -60,6 +79,7 @@ study <- list(
 # run every configured analysis. Sourcing this file only loads the settings.
 if (sys.nframe() == 0L) {
   source("r/study_analysis.R")
+  source("r/ridge_analysis.R")
   source("r/study_report.R")
   source("r/run_study.R")
   args <- commandArgs(trailingOnly = TRUE) # Optional analysis names, e.g. visits.
