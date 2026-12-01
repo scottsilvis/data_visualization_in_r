@@ -11,6 +11,8 @@ source("r/common_helpers.R")
 source("r/independent_analysis.R")
 source("r/paired_analysis.R")
 source("r/correlation_analysis.R")
+source("r/regression_analysis.R")
+source("r/categorical_analysis.R")
 source("r/run_study.R")
 
 endpoint <- study$analyses$endpoint
@@ -480,6 +482,316 @@ constant_fixture <- write_fixture(data.frame(
 constant_spearman <- tryCatch(run_analysis(constant_fixture, spearman), error = conditionMessage)
 stopifnot(is.character(constant_spearman), grepl("constant", constant_spearman, fixed = TRUE))
 unlink(c(spearman_fixture, sparse_fixture, constant_fixture))
+
+# ---- Check linear regression against lm() ----
+
+# Fixture: three treatment groups, numeric age, categorical sex. Row 17 lacks age and
+# row 18 lacks the outcome. age2 is an exact multiple of age for the rank check.
+lin_group <- rep(c("A", "B", "C"), each = 6)
+lin_age <- c(30, 35, 40, 45, 50, 55, 31, 36, 41, 46, 51, 56, 29, 34, 39, 44, 49, 54)
+lin_sex <- rep(c("F", "M"), 9)
+lin_value <- round(10 + 2 * (lin_group == "B") + 4 * (lin_group == "C") + 0.1 * lin_age +
+                     1.5 * (lin_sex == "M") + sin(1:18) * 1.2, 3)
+lin_rows <- data.frame(subject_id = sprintf("r%02d", 1:18), treatment = lin_group,
+                       age = lin_age, age2 = 2 * lin_age, sex = lin_sex, value = lin_value)
+lin_rows$age[17] <- NA
+lin_rows$age2[17] <- NA
+lin_rows$value[18] <- NA
+lin_fixture <- write_fixture(lin_rows)
+linear <- study$analyses$regression_linear
+linear$categorical_levels <- list(treatment = c("A", "B", "C"), sex = c("F", "M"))
+linear_result <- run_analysis(lin_fixture, linear)
+lin_complete <- lin_rows[complete.cases(lin_rows), ]
+lin_complete$treatment <- factor(lin_complete$treatment, levels = c("A", "B", "C"))
+lin_complete$sex <- factor(lin_complete$sex, levels = c("F", "M"))
+direct_lm <- lm(value ~ treatment + age + sex, data = lin_complete)
+direct_table <- summary(direct_lm)$coefficients
+lin_coefficients <- linear_result$tables$coefficients
+stopifnot(
+  identical(lin_coefficients$term, c("(Intercept)", "treatment: B vs A", "treatment: C vs A", "age", "sex: M vs F")),
+  isTRUE(all.equal(lin_coefficients$estimate, unname(direct_table[, 1]))),
+  isTRUE(all.equal(lin_coefficients$std_error, unname(direct_table[, 2]))),
+  isTRUE(all.equal(lin_coefficients$t_statistic, unname(direct_table[, 3]))),
+  isTRUE(all.equal(lin_coefficients$p_value, unname(direct_table[, 4]))),
+  isTRUE(all.equal(cbind(lin_coefficients$lower, lin_coefficients$upper), unname(confint(direct_lm)))),
+  all(lin_coefficients$confidence == 0.95),
+  isTRUE(all.equal(linear_result$tables$model_summary$r_squared, summary(direct_lm)$r.squared)),
+  linear_result$tables$model_summary$n_input == 18L, linear_result$tables$model_summary$n_complete == 16L,
+  identical(sort(linear_result$tables$excluded_subjects$id), c("r17", "r18")),
+  identical(linear_result$tables$missing_values$missing, c(1L, 0L, 1L, 0L)),
+  identical(linear_result$tables$model_variables$reference_level, c("A", "", "F")),
+  grepl("16 of 18 subjects", linear_result$methods, fixed = TRUE)
+)
+# Reversing the reference order changes the contrasts and leaves the fit unchanged.
+linear$categorical_levels$treatment <- c("C", "B", "A")
+reversed_linear <- run_analysis(lin_fixture, linear)
+reversed_coefficients <- reversed_linear$tables$coefficients
+reversed_lm <- lm(value ~ treatment + age + sex,
+                  data = transform(lin_complete, treatment = factor(treatment, levels = c("C", "B", "A"))))
+stopifnot(
+  identical(reversed_coefficients$term[2:3], c("treatment: B vs C", "treatment: A vs C")),
+  isTRUE(all.equal(reversed_coefficients$estimate, unname(coef(reversed_lm)))),
+  isTRUE(all.equal(reversed_coefficients$estimate[2], lin_coefficients$estimate[2] - lin_coefficients$estimate[3])),
+  isTRUE(all.equal(reversed_coefficients$estimate[3], -lin_coefficients$estimate[3])),
+  isTRUE(all.equal(reversed_linear$tables$model_summary$r_squared, linear_result$tables$model_summary$r_squared))
+)
+# Rank deficiency, an unused declared level, and an undeclared categorical column.
+linear$categorical_levels$treatment <- c("A", "B", "C")
+linear$covariates <- c("age", "age2", "sex")
+rank_message <- tryCatch(run_analysis(lin_fixture, linear), error = conditionMessage)
+stopifnot(is.character(rank_message), grepl("rank-deficient", rank_message, fixed = TRUE),
+          grepl("age2", rank_message, fixed = TRUE))
+linear$covariates <- c("age", "sex")
+linear$categorical_levels$treatment <- c("A", "B", "C", "D")
+level_message <- tryCatch(run_analysis(lin_fixture, linear), error = conditionMessage)
+stopifnot(is.character(level_message), grepl("no complete observations", level_message, fixed = TRUE))
+linear$categorical_levels <- list(treatment = c("A", "B", "C"))
+undeclared_message <- tryCatch(run_analysis(lin_fixture, linear), error = conditionMessage)
+stopifnot(is.character(undeclared_message), grepl("categorical_levels", undeclared_message, fixed = TRUE))
+unlink(lin_fixture)
+
+# ---- Check logistic regression against glm() ----
+
+log_x <- 1:30
+log_z <- round(cos(1:30), 3)
+log_y <- c(0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1)
+log_rows <- data.frame(subject_id = sprintf("g%02d", 1:30), response = ifelse(log_y == 1, "Yes", "No"),
+                       x = log_x, z = log_z, x_twice = 2 * log_x)
+log_rows$response[5] <- NA
+log_rows$z[10] <- NA
+log_fixture <- write_fixture(log_rows)
+logistic <- study$analyses$classification_logistic
+logistic$predictor <- "x"
+logistic$covariates <- "z"
+logistic_result <- run_analysis(log_fixture, logistic)
+log_complete <- log_rows[complete.cases(log_rows), ]
+log_complete$event <- as.integer(log_complete$response == "Yes")
+direct_glm <- glm(event ~ x + z, family = binomial(), data = log_complete)
+direct_wald <- confint.default(direct_glm, level = 0.95)
+log_coefficients <- logistic_result$tables$coefficients
+log_odds <- logistic_result$tables$odds_ratios
+stopifnot(
+  isTRUE(all.equal(log_coefficients$log_odds, unname(coef(direct_glm)))),
+  isTRUE(all.equal(cbind(log_coefficients$lower, log_coefficients$upper), unname(direct_wald))),
+  isTRUE(all.equal(log_coefficients$p_value, unname(summary(direct_glm)$coefficients[, 4]))),
+  all(log_coefficients$interval == "Wald"), all(log_odds$interval == "Wald"),
+  identical(log_odds$term, c("x", "z")),
+  isTRUE(all.equal(log_odds$odds_ratio, unname(exp(coef(direct_glm))[-1]))),
+  isTRUE(all.equal(cbind(log_odds$lower, log_odds$upper), unname(exp(direct_wald)[-1, ]))),
+  logistic_result$tables$analysis_sample$n_complete == 28L,
+  logistic_result$tables$analysis_sample$n_events == sum(log_complete$event),
+  logistic_result$tables$analysis_sample$n_non_events == sum(1 - log_complete$event),
+  logistic_result$tables$analysis_sample$converged,
+  identical(sort(logistic_result$tables$excluded_subjects$id), c("g05", "g10")),
+  grepl("Wald", logistic_result$methods, fixed = TRUE)
+)
+# Swapping the event and non-event labels negates the log-odds coefficients.
+swapped <- logistic
+swapped$event <- "No"
+swapped$non_event <- "Yes"
+swapped_result <- run_analysis(log_fixture, swapped)$tables$coefficients
+stopifnot(isTRUE(all.equal(swapped_result$log_odds, -log_coefficients$log_odds)))
+# A categorical predictor uses its first level as the reference.
+cat_logistic <- logistic
+cat_rows <- log_rows
+cat_rows$band <- ifelse(cat_rows$x <= 10, "low", ifelse(cat_rows$x <= 20, "mid", "high"))
+cat_fixture <- write_fixture(cat_rows)
+cat_logistic$predictor <- "band"
+cat_logistic$covariates <- "z"
+cat_logistic$categorical_levels <- list(band = c("mid", "low", "high"))
+cat_result <- run_analysis(cat_fixture, cat_logistic)
+stopifnot(identical(cat_result$tables$odds_ratios$term[1:2], c("band: low vs mid", "band: high vs mid")))
+# Separation: complete (a threshold on x) and quasi-complete (one group has only events).
+separated <- write_fixture(data.frame(subject_id = sprintf("s%d", 1:8), x = 1:8,
+                                      response = rep(c("No", "Yes"), each = 4)))
+separation_spec <- logistic
+separation_spec$predictor <- "x"
+separation_spec$covariates <- NULL
+complete_message <- tryCatch(run_analysis(separated, separation_spec), error = conditionMessage)
+stopifnot(is.character(complete_message), grepl("separation", complete_message, fixed = TRUE))
+quasi <- write_fixture(data.frame(subject_id = sprintf("q%d", 1:8), band = rep(c("A", "B"), each = 4),
+                                  response = c("Yes", "Yes", "Yes", "Yes", "No", "Yes", "No", "Yes")))
+separation_spec$predictor <- "band"
+separation_spec$categorical_levels <- list(band = c("B", "A"))
+quasi_message <- tryCatch(run_analysis(quasi, separation_spec), error = conditionMessage)
+stopifnot(is.character(quasi_message), grepl("separation", quasi_message, fixed = TRUE))
+stopifnot(!detect_separation(model.matrix(~ x + z, log_complete), log_complete$event))
+# Rank deficiency and unknown outcome labels.
+logistic$covariates <- c("z", "x_twice")
+logistic_rank <- tryCatch(run_analysis(log_fixture, logistic), error = conditionMessage)
+stopifnot(is.character(logistic_rank), grepl("rank-deficient", logistic_rank, fixed = TRUE),
+          grepl("x_twice", logistic_rank, fixed = TRUE))
+logistic$covariates <- "z"
+logistic$non_event <- "Maybe"
+label_message <- tryCatch(run_analysis(log_fixture, logistic), error = conditionMessage)
+stopifnot(is.character(label_message), grepl("other than the event and non_event", label_message, fixed = TRUE))
+unlink(c(log_fixture, cat_fixture, separated, quasi))
+
+# ---- Check Pearson correlation ----
+
+pearson_x <- c(1, 2, 2, 3, 4, 4, 5, 6, 7, 7, 8, 9)
+pearson_y <- c(2, 1, 3, 3, 5, 4, 4, 8, 6, 9, 9, 7)
+pearson_fixture <- write_fixture(data.frame(
+  subject_id = sprintf("p%02d", 1:14),
+  measurement_a = c(pearson_x, 3, NA), measurement_b = c(pearson_y, NA, 4)
+))
+pearson <- study$analyses$measurements_pearson
+pearson$confidence <- 0.9
+pearson_result <- run_analysis(pearson_fixture, pearson)
+pearson_row <- pearson_result$tables$correlation
+direct_pearson <- cor.test(pearson_x, pearson_y, method = "pearson", conf.level = 0.9)
+stopifnot(
+  isTRUE(all.equal(pearson_row$r, unname(direct_pearson$estimate))),
+  isTRUE(all.equal(c(pearson_row$lower, pearson_row$upper), as.numeric(direct_pearson$conf.int))),
+  isTRUE(all.equal(pearson_row$t_statistic, unname(direct_pearson$statistic))),
+  pearson_row$df == 10, isTRUE(all.equal(pearson_row$p_value, direct_pearson$p.value)),
+  pearson_result$tables$subjects$complete_subjects == 12L,
+  pearson_result$tables$subjects$missing_measurement_a == 1L,
+  pearson_result$tables$subjects$missing_measurement_b == 1L,
+  identical(sort(pearson_result$tables$excluded_subjects$id), c("p13", "p14"))
+)
+constant_pearson <- write_fixture(data.frame(subject_id = sprintf("c%d", 1:6),
+                                             measurement_a = 1:6, measurement_b = rep(5, 6)))
+few_pearson <- write_fixture(data.frame(subject_id = c("a", "b", "c", "d"),
+                                        measurement_a = c(1, 2, 3, NA), measurement_b = c(2, 1, 4, 5)))
+pearson_constant_message <- tryCatch(run_analysis(constant_pearson, pearson), error = conditionMessage)
+pearson_few_message <- tryCatch(run_analysis(few_pearson, pearson), error = conditionMessage)
+stopifnot(grepl("constant", pearson_constant_message, fixed = TRUE),
+          grepl("at least four", pearson_few_message, ignore.case = TRUE))
+unlink(c(pearson_fixture, constant_pearson, few_pearson))
+
+# ---- Check Bland-Altman agreement with hand calculations ----
+
+# Differences (first - second) are 1, 0, -1, 1, -2: bias -0.2, SD sqrt(1.7), and
+# limits -0.2 -/+ 1.96 * sqrt(1.7) = -2.755527 and 2.355527.
+ba_fixture <- write_fixture(data.frame(
+  subject_id = sprintf("b%d", 1:7),
+  device_a = c(10, 12, 14, 16, 18, NA, 20), device_b = c(9, 12, 15, 15, 20, 5, NA)
+))
+agreement <- study$analyses$methods_agreement
+ba_result <- run_analysis(ba_fixture, agreement)
+ba_row <- ba_result$tables$agreement
+stopifnot(
+  ba_row$difference == "device_a - device_b", ba_row$n_complete == 5L,
+  abs(ba_row$bias - (-0.2)) < 1e-12, abs(ba_row$sd_difference - sqrt(1.7)) < 1e-12,
+  abs(ba_row$lower_limit - (-2.755527)) < 1e-6, abs(ba_row$upper_limit - 2.355527) < 1e-6,
+  ba_result$tables$subjects$excluded_subjects == 2L,
+  identical(sort(ba_result$tables$excluded_subjects$id), c("b6", "b7")),
+  isTRUE(all.equal(ba_result$tables$differences$mean, c(9.5, 12, 14.5, 15.5, 19))),
+  grepl("lower limit", ba_result$methods, fixed = TRUE), grepl("upper limit", ba_result$methods, fixed = TRUE),
+  grepl("95% limits of agreement", ba_result$annotation, fixed = TRUE),
+  identical(ba_result$plot$labels$caption, ba_result$annotation)
+)
+# Reversing the subtraction negates the bias and swaps and negates the limits.
+agreement$first <- "device_b"
+agreement$second <- "device_a"
+ba_reversed <- run_analysis(ba_fixture, agreement)$tables$agreement
+stopifnot(
+  ba_reversed$difference == "device_b - device_a",
+  isTRUE(all.equal(ba_reversed$bias, -ba_row$bias)),
+  isTRUE(all.equal(ba_reversed$sd_difference, ba_row$sd_difference)),
+  isTRUE(all.equal(ba_reversed$lower_limit, -ba_row$upper_limit)),
+  isTRUE(all.equal(ba_reversed$upper_limit, -ba_row$lower_limit))
+)
+unlink(ba_fixture)
+
+# ---- Check chi-square test of independence ----
+
+chisq_counts <- rbind(A = c(Yes = 8, No = 4), B = c(Yes = 5, No = 7), C = c(Yes = 3, No = 9))
+chisq_rows <- function(counts, missing_response = 0L) {
+  rows <- do.call(rbind, lapply(rownames(counts), function(group) {
+    data.frame(treatment = group,
+               response = rep(c("Yes", "No"), counts[group, c("Yes", "No")]))
+  }))
+  rows <- cbind(subject_id = sprintf("k%02d", seq_len(nrow(rows))), rows)
+  if (missing_response > 0L) rows$response[seq_len(missing_response)] <- NA
+  rows
+}
+chisq_fixture <- write_fixture(chisq_rows(chisq_counts))
+chisq_spec <- study$analyses$responders_chisq
+chisq_spec$row_levels <- c("A", "B", "C")
+chisq_result <- run_analysis(chisq_fixture, chisq_spec)
+direct_chisq <- chisq.test(chisq_counts[, c("No", "Yes")], correct = FALSE)
+chisq_cells <- chisq_result$tables$cells
+cell_order <- order(match(chisq_cells$row_level, c("A", "B", "C")), chisq_cells$column_level)
+stopifnot(
+  isTRUE(all.equal(chisq_result$tables$test$chi_square, unname(direct_chisq$statistic))),
+  chisq_result$tables$test$df == 2,
+  isTRUE(all.equal(chisq_result$tables$test$p_value, direct_chisq$p.value)),
+  isTRUE(all.equal(sum(chisq_cells$observed), 36)),
+  isTRUE(all.equal(
+    chisq_cells$standardized_residual[chisq_cells$row_level == "A" & chisq_cells$column_level == "Yes"],
+    direct_chisq$stdres["A", "Yes"])),
+  isTRUE(all.equal(
+    chisq_cells$expected[chisq_cells$row_level == "C" & chisq_cells$column_level == "No"],
+    direct_chisq$expected["C", "No"])),
+  chisq_result$tables$test$cells_expected_below_5 == 0L,
+  !grepl("Pearson", chisq_result$tables$test$sparse_warning, fixed = TRUE)
+)
+# Missing responses are excluded and counted.
+missing_fixture <- write_fixture(chisq_rows(chisq_counts, missing_response = 3L))
+missing_chisq <- suppressWarnings(run_analysis(missing_fixture, chisq_spec))
+stopifnot(missing_chisq$tables$subjects$excluded_subjects == 3L,
+          missing_chisq$tables$subjects$complete_subjects == 33L,
+          sum(missing_chisq$tables$cells$observed) == 33)
+# Sparse 2x2 table: the warning is raised, recorded, and points to Fisher.
+sparse_counts <- rbind(A = c(Yes = 1, No = 3), B = c(Yes = 4, No = 0))
+sparse_fixture <- write_fixture(chisq_rows(sparse_counts))
+sparse_spec <- chisq_spec
+sparse_spec$row_levels <- c("A", "B")
+caught <- character()
+sparse_result <- withCallingHandlers(
+  run_analysis(sparse_fixture, sparse_spec),
+  warning = function(w) { caught <<- c(caught, conditionMessage(w)); invokeRestart("muffleWarning") }
+)
+direct_sparse <- suppressWarnings(chisq.test(sparse_counts[, c("No", "Yes")], correct = FALSE))
+stopifnot(
+  length(caught) == 1L, grepl("expected counts below 5", caught, fixed = TRUE),
+  grepl("fisher_exact", caught, fixed = TRUE),
+  sparse_result$tables$test$cells_expected_below_5 == 4L,
+  isTRUE(all.equal(sparse_result$tables$test$chi_square, unname(direct_sparse$statistic))),
+  grepl("fisher_exact", sparse_result$methods, fixed = TRUE),
+  all(sparse_result$tables$cells$expected_below_5)
+)
+# Empty margins and single-level variables are rejected.
+empty_spec <- chisq_spec
+empty_spec$column_levels <- c("No", "Yes", "Maybe")
+empty_message <- tryCatch(run_analysis(chisq_fixture, empty_spec), error = conditionMessage)
+one_level <- write_fixture(data.frame(subject_id = sprintf("o%d", 1:6), treatment = rep(c("A", "B"), 3),
+                                      response = "Yes"))
+level_spec <- chisq_spec
+level_spec$row_levels <- NULL
+level_spec$column_levels <- NULL
+one_level_message <- tryCatch(run_analysis(one_level, level_spec), error = conditionMessage)
+stopifnot(grepl("empty margin", empty_message, fixed = TRUE),
+          grepl("at least two observed levels", one_level_message, fixed = TRUE))
+unlink(c(chisq_fixture, missing_fixture, sparse_fixture, one_level))
+
+# Run the chi-square example end to end with sparse data and confirm the report shows the warning.
+check_sparse_report <- function() {
+  root <- getwd()
+  workspace <- tempfile("study-sparse-")
+  dir.create(workspace)
+  on.exit(unlink(workspace, recursive = TRUE), add = TRUE)
+  on.exit(setwd(root), add = TRUE, after = FALSE)
+  stopifnot(all(file.copy(c("00_run.R", "r", "data"), workspace, recursive = TRUE)))
+  setwd(workspace)
+  tiny <- data.frame(
+    subject_id = sprintf("t%02d", 1:9), treatment = rep(c("Control", "Low", "High"), each = 3),
+    response = c("Yes", "Yes", "No", "Yes", "No", "No", "Yes", "Yes", "Yes")
+  )
+  write.csv(tiny, "data/examples/responders.csv", row.names = FALSE)
+  output <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"), c("00_run.R", "responders_chisq"),
+                                     stdout = TRUE, stderr = TRUE))
+  if (!is.null(attr(output, "status"))) stop(paste(output, collapse = "\n"))
+  folder <- grep("^results_", list.dirs(".", full.names = FALSE, recursive = FALSE), value = TRUE)
+  stopifnot(length(folder) == 1L)
+  html <- paste(readLines(file.path(folder, "report.html"), warn = FALSE), collapse = " ")
+  stopifnot(grepl("Warnings:", html, fixed = TRUE), grepl("expected counts below 5", html, fixed = TRUE))
+  test_csv <- read.csv(file.path(folder, "responders_chisq", "test.csv"))
+  stopifnot(test_csv$cells_expected_below_5 > 0)
+}
+check_sparse_report()
 
 visits <- study$analyses$visits
 visit_data <- study$datasets$visits

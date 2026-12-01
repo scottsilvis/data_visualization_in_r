@@ -60,6 +60,8 @@ run_study <- function(study, analyses = names(study$analyses)) {
   if (any(methods %in% c("one_way_anova", "repeated_measures"))) required <- c(required, "emmeans")
   if ("repeated_measures" %in% methods) required <- c(required, "nlme")
   if ("ridge_logistic" %in% methods) required <- c(required, "glmnet")
+  # The separation check in logistic_regression uses a linear program.
+  if ("logistic_regression" %in% methods) required <- c(required, "lpSolve")
   installed <- vapply(required, requireNamespace, logical(1), quietly = TRUE)
   if (!all(installed)) stop("Missing R packages: ", paste(required[!installed], collapse = ", "))
 

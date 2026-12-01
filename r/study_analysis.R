@@ -119,6 +119,11 @@ run_analysis <- function(path, spec) {
   if (identical(spec$method, "mcnemar_exact")) return(run_mcnemar(path, spec))
   if (identical(spec$method, "fisher_exact")) return(run_fisher(path, spec))
   if (identical(spec$method, "spearman_correlation")) return(run_spearman(path, spec))
+  if (identical(spec$method, "pearson_correlation")) return(run_pearson(path, spec))
+  if (identical(spec$method, "bland_altman")) return(run_bland_altman(path, spec))
+  if (identical(spec$method, "linear_regression")) return(run_linear(path, spec))
+  if (identical(spec$method, "logistic_regression")) return(run_logistic(path, spec))
+  if (identical(spec$method, "chi_square_independence")) return(run_chisq(path, spec))
   # Rank-based and omnibus-only methods have no confidence level.
   if (!spec$method %in% c("kruskal_dunn", "wilcoxon_rank_sum", "welch_anova") &&
       (length(spec$confidence) != 1L || !is.numeric(spec$confidence) ||

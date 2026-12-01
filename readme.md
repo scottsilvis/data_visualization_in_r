@@ -29,7 +29,7 @@ below in RStudio's **Terminal** tab or a terminal at the repository root.
 From the repository root, install the R dependencies once and run the synthetic study.
 
 ```r
-install.packages(c("readr", "emmeans", "nlme", "ggplot2", "htmltools", "base64enc", "ragg", "glmnet"))
+install.packages(c("readr", "emmeans", "nlme", "ggplot2", "htmltools", "base64enc", "ragg", "glmnet", "lpSolve"))
 ```
 
 ```sh

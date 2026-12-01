@@ -54,6 +54,23 @@ Use `mcnemar_exact` for a binary outcome at two visits. See the
 Use `spearman_correlation` for two numeric measurements per subject. See the
 [method guide](spearman_correlation.md).
 
+## Regression
+
+Use `linear_regression` or `logistic_regression` for adjusted associations. See the
+[method guide](regression_models.md).
+
+## Pearson correlation
+
+See the [method guide](pearson_correlation.md).
+
+## Bland-Altman agreement
+
+See the [method guide](bland_altman.md).
+
+## Chi-square test of independence
+
+See the [method guide](chi_square_independence.md).
+
 ## Repeated measures
 
 Use `repeated_measures` for a numeric outcome across categorical visits

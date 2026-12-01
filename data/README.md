@@ -85,6 +85,40 @@ numeric columns named by `x` and `y` in `00_run.R`. Blank cells exclude the
 subject. The [classification CSV](examples/classification.csv) works as an example
 (`measurement_a` and `measurement_b`).
 
+## Regression
+
+Used by `linear_regression` and `logistic_regression`. One row per subject with
+unique IDs, an outcome column, a predictor column, and any covariate columns.
+Numeric columns must hold numbers. Columns declared in `categorical_levels` hold
+labels. A blank cell excludes the subject, and exclusions are counted. See the
+[regression CSV](examples/regression.csv) (numeric outcome with a categorical
+predictor) and the [classification CSV](examples/classification.csv) (binary
+`response` with numeric predictors).
+
+```csv
+subject_id,treatment,age,sex,value
+R001,Control,56,F,15
+R002,Control,50,M,13.19
+```
+
+## Two measurements per subject, same units
+
+Used by `bland_altman`, and the same one-row-per-subject layout as the Spearman and
+Pearson examples above. Both columns must use the same units. See the
+[method comparison CSV](examples/method_comparison.csv).
+
+```csv
+subject_id,device_a,device_b
+M001,98.2,95.9
+M002,110.4,
+```
+
+## Two categorical variables
+
+Used by `chi_square_independence`. One row per subject with two label columns.
+A blank cell excludes the subject. The [responders CSV](examples/responders.csv)
+works as an example (`treatment` by `response`).
+
 ## Paired measurements
 
 Store a pair as two rows with the same subject ID and different condition
