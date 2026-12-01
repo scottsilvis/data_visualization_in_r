@@ -6,11 +6,9 @@
 # The example settings below run against the included synthetic CSVs.
 study <- list(
   # ---- Study identity and timestamps ----
-  # Give the report a title (one string). Record the source template's Git commit
-  # when starting a fork. NULL leaves it unspecified. The time zone controls
+  # Give the report a title (one string). The time zone controls
   # folder names and defaults to America/Chicago. Use an IANA zone such as "UTC".
   title = "Synthetic treatment study",
-  template_start = NULL, # Set to the template commit when starting a study fork.
   timezone = "America/Chicago",
 
   # ---- Datasets ----

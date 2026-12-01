@@ -6,6 +6,7 @@
 # ---- Check analysis outputs ----
 source("00_run.R")
 source("r/study_analysis.R")
+source("r/run_study.R")
 
 endpoint <- study$analyses$endpoint
 endpoint_result <- run_analysis(study$datasets$endpoint, endpoint)
@@ -39,6 +40,40 @@ rows <- readLines(visit_data)
 writeLines(c(rows, rows[2]), fixture)
 duplicate <- tryCatch(run_analysis(fixture, visits), error = conditionMessage)
 stopifnot(is.character(duplicate), grepl("Repeated observation keys", duplicate, fixed = TRUE))
+
+# ---- Check the Git baseline ----
+
+# Use a scratch checkout so this test cannot tag the template itself.
+check_git_baseline <- function() {
+  original_directory <- getwd()
+  checkout <- tempfile("study-git-")
+  dir.create(checkout)
+  on.exit({
+    setwd(original_directory)
+    unlink(checkout, recursive = TRUE)
+  })
+  setwd(checkout)
+  git <- function(args) {
+    output <- system2("git", args, stdout = TRUE, stderr = TRUE)
+    if (!is.null(attr(output, "status"))) stop(paste(output, collapse = "\n"))
+    output
+  }
+  git(c("init", "-q"))
+  git(c("config", "user.name", "StudyTest"))
+  git(c("config", "user.email", "study-test@example.invalid"))
+  git(c("config", "commit.gpgSign", "false"))
+  git(c("commit", "-qm", "Setup", "--allow-empty"))
+  first <- git_metadata()
+  stopifnot(!is.na(first$commit), identical(first$first_commit, first$commit))
+  git(c("commit", "-qm", "Study-specific-change", "--allow-empty"))
+  later <- git_metadata()
+  stopifnot(
+    identical(later$first_commit, first$commit),
+    identical(later$commit, git(c("rev-parse", "HEAD"))),
+    !identical(later$commit, first$commit)
+  )
+}
+if (nzchar(Sys.which("git"))) check_git_baseline()
 
 # ---- Check the command-line runner and reports ----
 

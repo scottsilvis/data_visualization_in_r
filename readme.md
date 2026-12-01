@@ -1,9 +1,24 @@
 # R Study Analysis Template
 
 Fork this repository for each study. Edit [00_run.R](00_run.R) to declare the datasets,
-column roles, methods, contrasts, and outputs. Each study keeps its starting
-implementation. Add study-specific changes in that fork when needed and record
-the starting template commit in `template_start`.
+column roles, methods, contrasts, and outputs.
+
+## Study setup and implementation freeze
+
+During setup, bring in upstream changes with GitHub's **Sync fork** or by
+merging the upstream branch locally. When study analysis begins, stop syncing
+upstream. Add any changes needed by the study in its own fork.
+
+On the first analysis run from the fork's checkout, the runner tags the fork's
+current commit as `study-analysis-start`. This is the study commit, including
+any committed setup changes. Commit the code you want to preserve before that
+run. Later runs record the same baseline alongside their current commit,
+working-tree status, and executed `00_run.R`. A synthetic run in the study
+checkout also counts, so use a separate checkout to try the examples first.
+
+To share the baseline with collaborators or preserve it across clones, push
+the tag to the study fork with `git push origin study-analysis-start`.
+The runner creates the tag locally. It does not sync or push to GitHub.
 
 ## Quick start
 

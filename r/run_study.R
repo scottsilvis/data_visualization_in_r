@@ -6,17 +6,40 @@
 
 # ---- Collect Git information ----
 
-# Returns the commit and working-tree status as character vectors.
+# Returns the fork's first-analysis commit, current HEAD, and working-tree status.
+# The local Git tag preserves the first commit across runs in this clone.
 git_metadata <- function() {
+  metadata <- list(first_commit = NA_character_, commit = NA_character_,
+                   status = NA_character_)
   git <- Sys.which("git")
-  if (!nzchar(git)) return(list(commit = NA_character_, status = NA_character_))
+  if (!nzchar(git)) return(metadata)
+
   read_git <- function(args) {
     result <- suppressWarnings(system2(git, args, stdout = TRUE, stderr = TRUE))
     if (!is.null(attr(result, "status"))) return(NA_character_)
     result
   }
-  list(commit = read_git(c("rev-parse", "HEAD")),
-       status = read_git(c("status", "--porcelain")))
+  # Only record a baseline when running from the root of a Git checkout.
+  if (!identical(read_git(c("rev-parse", "--show-toplevel")), normalizePath("."))) {
+    return(metadata)
+  }
+  metadata$commit <- read_git(c("rev-parse", "--verify", "HEAD"))
+  metadata$status <- read_git(c("status", "--porcelain"))
+  if (is.na(metadata$commit)) return(metadata)
+
+  tag <- "study-analysis-start"
+  tag_revision <- paste0("refs/tags/", tag, "^{commit}")
+  metadata$first_commit <- read_git(c("rev-parse", "--verify", tag_revision))
+  if (is.na(metadata$first_commit)) {
+    # Git refuses to overwrite an existing tag, including one made by a
+    # concurrent run. Read it again to obtain the recorded baseline.
+    read_git(c("-c", "tag.gpgSign=false", "tag", tag, metadata$commit))
+    metadata$first_commit <- read_git(c("rev-parse", "--verify", tag_revision))
+    if (is.na(metadata$first_commit)) {
+      warning("Could not record the first analysis commit as the Git tag ", tag, ".")
+    }
+  }
+  metadata
 }
 
 # ---- Run and export the study ----
@@ -38,12 +61,12 @@ run_study <- function(study, analyses = names(study$analyses)) {
   started <- Sys.time()
   timestamp <- format(started, "%Y-%m-%d %H:%M:%S %Z", tz = study$timezone)
   path <- paste0("results_", format(started, "%Y-%m-%d_%H-%M-%S", tz = study$timezone))
-  git <- git_metadata()
   if (!dir.create(path, showWarnings = FALSE)) {
     stop("Could not create ", path, ". If a run already started this second, retry.")
   }
   if (!file.copy("00_run.R", file.path(path, "00_run.R"))) stop("Could not save the run file.")
   dput(study, file = file.path(path, "settings.R"))
+  git <- git_metadata()
   packages <- vapply(required, function(pkg) as.character(utils::packageVersion(pkg)), character(1))
 
   # Keep one record per analysis so a failure can appear beside completed results.
@@ -89,7 +112,8 @@ run_study <- function(study, analyses = names(study$analyses)) {
   details <- lapply(records, function(record) record[c("input", "input_md5", "warnings", "error")])
   run_record <- list(
     timestamp = timestamp, timezone = study$timezone,
-    template_start = study$template_start, study_commit = git$commit, git_status = git$status,
+    study_first_analysis_commit = git$first_commit,
+    study_commit = git$commit, git_status = git$status,
     analyses = details, packages = packages, session = capture.output(utils::sessionInfo())
   )
   dput(run_record, file = file.path(path, "run-record.txt"))
