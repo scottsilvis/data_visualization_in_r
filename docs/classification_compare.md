@@ -60,7 +60,9 @@ family from them, the winning outer score is optimistic and is not an
 independent evaluation of the chosen model. Set `holdout` above zero for an
 evaluation that stays out of tuning and family selection. The family with the
 best mean outer score is tuned on all development subjects, refit, and scored
-once on the holdout.
+once on the holdout. The run exports `holdout_tuning_folds` and
+`holdout_candidate_scores` for this final tuning pass on development subjects.
+The `holdout_metrics` table records the override reason when one applies.
 
 | Table | Rows used | Used for tuning | Used to compare families |
 |---|---|---|---|
