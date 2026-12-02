@@ -33,31 +33,9 @@ Nested, stratified cross-validation separates two jobs.
 - **Outer assessment** scores the refit model on subjects that tuning never saw.
   Every model is assessed on the same outer subjects.
 
-```mermaid
-flowchart TD
-    A[One row per subject, unique IDs] --> B[Set aside holdout if holdout > 0]
-    B --> H[Holdout subjects]
-    B --> C[Development subjects]
-    C --> D[Outer folds stratified by outcome or site and outcome]
-    D --> E[Outer training set and outer assessment fold]
-    E --> F[Inner folds inside the training set, shared by all models]
-    F --> G[Score each candidate on inner validation folds]
-    G --> I[Recommend a setting; apply a predeclared override if any]
-    I --> J[Refit on the full outer training set]
-    J --> K[Predict the outer assessment fold]
-    K --> L[Outer scores and model comparison]
-    G --> P[Inner out-of-fold predictions of the setting used]
-    P --> Q[Learn threshold if rule is max_balanced_accuracy]
-    Q --> R[Confusion counts and rates on the assessment fold]
-    K --> R
-    K --> S[Average precision, Brier score, calibration bins]
-    L --> M[Choose a model family if desired]
-    M --> N[Tune the chosen family on all development subjects and refit]
-    N --> O[Evaluate once on the holdout]
-    N --> T[Threshold learned from development inner out-of-fold predictions only]
-    T --> O
-    H --> O
-```
+[![Nested classifier comparison workflow](images/classification-comparison.svg)](images/classification-comparison.svg)
+
+[Edit the diagram in diagrams.net](images/classification-comparison.drawio)
 
 Outer scores never feed back into tuning (the path from K to G does not exist).
 The same holds for thresholds: they come from the inner out-of-fold predictions (P),

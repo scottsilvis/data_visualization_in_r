@@ -25,15 +25,6 @@ Use `chi_square_independence` for two categorical variables, one row per subject
 - Missing values exclude the subject (counted). A declared level with no subjects is an
   empty margin and is rejected; so is a variable with fewer than two observed levels.
 
-```mermaid
-flowchart LR
-    A[One row per subject] --> B[Exclude subjects with missing values]
-    B --> C{Empty margin or fewer than 2 levels?}
-    C -->|yes| D[Stop with error]
-    C -->|no| E[chisq.test, correct = FALSE]
-    E --> F[Observed, expected, standardized residuals]
-    E --> G{Expected count below 5?}
-    G -->|yes| H[Warn in report; suggest fisher_exact for 2x2]
-    F --> I[CSV and report]
-    H --> I
-```
+[![Chi-square test of independence workflow](images/chi-square.svg)](images/chi-square.svg)
+
+[Edit the diagram in diagrams.net](images/chi-square.drawio)

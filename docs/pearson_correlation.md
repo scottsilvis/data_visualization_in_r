@@ -24,14 +24,6 @@ describe linear association, not causation.
 - Constant inputs are rejected, and at least four complete subjects are required
   for the interval.
 
-```mermaid
-flowchart LR
-    A[One row per subject] --> B[Exclude subjects with missing values]
-    B --> C{Constant input or fewer than 4 complete?}
-    C -->|yes| D[Stop with error]
-    C -->|no| E[cor.test, pearson]
-    E --> F[r, interval, t, df, p, scatterplot]
-    B --> G[Missing counts]
-    F --> H[CSV and report]
-    G --> H
-```
+[![Pearson correlation workflow](images/pearson-correlation.svg)](images/pearson-correlation.svg)
+
+[Edit the diagram in diagrams.net](images/pearson-correlation.drawio)

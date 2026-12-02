@@ -28,13 +28,6 @@ subject (layout in [data layouts](../data/README.md); example: the responders CS
   all) is rejected because the odds ratio is undefined.
 - `annotate`: `TRUE` (default) or `FALSE`; tables are unchanged.
 
-```mermaid
-flowchart LR
-    A[One binary outcome per subject] --> B[Select two groups in order]
-    B --> C[Exclude other groups and missing outcomes]
-    C --> D[Build 2x2 table: event, non-event]
-    D --> E{Empty margin?}
-    E -->|yes| F[Stop with error]
-    E -->|no| G[fisher.test]
-    G --> H[Table, odds ratio, exact p, CSV and report]
-```
+[![Fisher’s exact test workflow](images/fisher-exact.svg)](images/fisher-exact.svg)
+
+[Edit the diagram in diagrams.net](images/fisher-exact.drawio)

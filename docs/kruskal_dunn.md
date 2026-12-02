@@ -29,13 +29,6 @@ Interpretation notes: the test compares rank distributions, not medians, unless
 group shapes are similar. Dunn comparisons are usually run after a significant
 omnibus test, but this workflow always reports every pair.
 
-```mermaid
-flowchart LR
-    A[One endpoint per subject] --> B[Validate groups and outcomes]
-    B --> C[Kruskal-Wallis omnibus test]
-    B --> D[Rank pooled data, Dunn z for every pair]
-    D --> E[Adjust p-values across all pairs]
-    E --> F[Selected figure annotation]
-    E --> G[Full report and CSV]
-    C --> G
-```
+[![Kruskal–Wallis and Dunn comparisons workflow](images/kruskal-dunn.svg)](images/kruskal-dunn.svg)
+
+[Edit the diagram in diagrams.net](images/kruskal-dunn.drawio)

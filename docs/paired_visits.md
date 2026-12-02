@@ -42,15 +42,6 @@ treatment group, with one row per subject and visit (layout in
   unchanged. The figure draws one line per subject pair.
 - No extra R packages are needed.
 
-```mermaid
-flowchart LR
-    A[Visits CSV] --> B[Select group and two visits]
-    B --> C[Match by subject ID]
-    C --> D[Exclude incomplete pairs and count them]
-    C --> E[Difference = first - second]
-    E --> F[t.test or wilcox.test, paired]
-    D --> G[Pairing and excluded tables]
-    F --> H[Comparison table, CSV and report]
-    F --> I[Paired plot and optional caption]
-    G --> H
-```
+[![Tests for paired visits workflow](images/paired-visits.svg)](images/paired-visits.svg)
+
+[Edit the diagram in diagrams.net](images/paired-visits.drawio)

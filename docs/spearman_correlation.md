@@ -28,14 +28,6 @@ monotonic association, not causation.
   noted in the methods text.
 - `annotate`: `TRUE` (default) or `FALSE`; tables are unchanged.
 
-```mermaid
-flowchart LR
-    A[One row per subject] --> B[Exclude subjects with missing values]
-    B --> C{Constant input?}
-    C -->|yes| D[Stop with error]
-    C -->|no| E[cor.test, spearman, exact = FALSE]
-    C -->|no| F[Bootstrap whole rows with fixed seed]
-    F --> G[Count unusable resamples, percentile interval]
-    E --> H[Tables, scatterplot, CSV and report]
-    G --> H
-```
+[![Spearman correlation workflow](images/spearman-correlation.svg)](images/spearman-correlation.svg)
+
+[Edit the diagram in diagrams.net](images/spearman-correlation.drawio)

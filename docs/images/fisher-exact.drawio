@@ -1,0 +1,58 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Fisher’s exact test">
+    <mxGraphModel grid="1" gridSize="10" page="1" background="#ffffff" pageWidth="390" pageHeight="574">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" parent="1" vertex="1" value="Fisher’s exact test" style="text;align=left;fontSize=24;fontStyle=1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="22" y="12" width="343.5" height="30" />
+        </mxCell>
+        <mxCell id="A" parent="1" vertex="1" value="One binary outcome per subject" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#087f68;strokeColor=#087f68;fontColor=#ffffff;">
+          <mxGeometry as="geometry" x="22.0" y="62.0" width="257.0" height="36.0" />
+        </mxCell>
+        <mxCell id="B" parent="1" vertex="1" value="Select two groups in order" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="43.5" y="125.0" width="214.0" height="36.0" />
+        </mxCell>
+        <mxCell id="C" parent="1" vertex="1" value="Exclude other groups and&#10;missing outcomes" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="45.0" y="188.0" width="211.0" height="52.0" />
+        </mxCell>
+        <mxCell id="D" parent="1" vertex="1" value="Build 2x2 table: event, non-&#10;event" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="39.0" y="267.0" width="223.0" height="52.0" />
+        </mxCell>
+        <mxCell id="E" parent="1" vertex="1" value="Empty margin?" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#edf9f5;strokeColor=#087f68;fontColor=#172744;">
+          <mxGeometry as="geometry" x="83.0" y="346.0" width="135.0" height="36.0" />
+        </mxCell>
+        <mxCell id="F" parent="1" vertex="1" value="Stop with error" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#edf9f5;strokeColor=#087f68;fontColor=#172744;">
+          <mxGeometry as="geometry" x="62.0" y="422.0" width="131.0" height="36.0" />
+        </mxCell>
+        <mxCell id="G" parent="1" vertex="1" value="fisher.test" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="211.5" y="422.0" width="96.0" height="36.0" />
+        </mxCell>
+        <mxCell id="H" parent="1" vertex="1" value="Table, odds ratio, exact p,&#10;CSV and report" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#edf9f5;strokeColor=#087f68;fontColor=#172744;">
+          <mxGeometry as="geometry" x="153.5" y="485.0" width="212.0" height="52.0" />
+        </mxCell>
+        <mxCell id="edge-0" parent="1" edge="1" source="A" target="B" value="" style="endArrow=block;strokeColor=#087f68;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-1" parent="1" edge="1" source="B" target="C" value="" style="endArrow=block;strokeColor=#087f68;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-2" parent="1" edge="1" source="C" target="D" value="" style="endArrow=block;strokeColor=#087f68;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-3" parent="1" edge="1" source="D" target="E" value="" style="endArrow=block;strokeColor=#087f68;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-4" parent="1" edge="1" source="E" target="F" value="yes" style="endArrow=block;strokeColor=#087f68;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-5" parent="1" edge="1" source="E" target="G" value="no" style="endArrow=block;strokeColor=#087f68;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-6" parent="1" edge="1" source="G" target="H" value="" style="endArrow=block;strokeColor=#087f68;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

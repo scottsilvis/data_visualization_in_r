@@ -1,0 +1,61 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Ridge logistic regression">
+    <mxGraphModel grid="1" gridSize="10" page="1" background="#ffffff" pageWidth="353" pageHeight="601">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" parent="1" vertex="1" value="Ridge logistic regression" style="text;align=left;fontSize=24;fontStyle=1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="22" y="12" width="307.0" height="30" />
+        </mxCell>
+        <mxCell id="A" parent="1" vertex="1" value="Validate binary outcome and&#10;numeric inputs" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#9a4c10;strokeColor=#9a4c10;fontColor=#ffffff;">
+          <mxGeometry as="geometry" x="92.75" y="62.0" width="231.0" height="52.0" />
+        </mxCell>
+        <mxCell id="B" parent="1" vertex="1" value="Stratify training and holdout" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="96.25" y="140.0" width="224.0" height="36.0" />
+        </mxCell>
+        <mxCell id="C" parent="1" vertex="1" value="Score lambda candidates on&#10;training folds" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="92.25" y="202.0" width="232.0" height="52.0" />
+        </mxCell>
+        <mxCell id="D" parent="1" vertex="1" value="Recommend lambda" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="62.25" y="280.0" width="176.0" height="36.0" />
+        </mxCell>
+        <mxCell id="E" parent="1" vertex="1" value="Apply override if configured" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="26.75" y="342.0" width="223.0" height="36.0" />
+        </mxCell>
+        <mxCell id="F" parent="1" vertex="1" value="Refit on all training rows" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="44.75" y="404.0" width="199.0" height="36.0" />
+        </mxCell>
+        <mxCell id="G" parent="1" vertex="1" value="Score the holdout" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="82.75" y="466.0" width="153.0" height="36.0" />
+        </mxCell>
+        <mxCell id="H" parent="1" vertex="1" value="Export tuning evidence" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#fff5e9;strokeColor=#9a4c10;fontColor=#172744;">
+          <mxGeometry as="geometry" x="115.25" y="528.0" width="192.0" height="36.0" />
+        </mxCell>
+        <mxCell id="edge-0" parent="1" edge="1" source="A" target="B" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-1" parent="1" edge="1" source="B" target="C" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-2" parent="1" edge="1" source="C" target="D" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-3" parent="1" edge="1" source="C" target="H" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-4" parent="1" edge="1" source="D" target="E" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-5" parent="1" edge="1" source="E" target="F" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-6" parent="1" edge="1" source="F" target="G" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-7" parent="1" edge="1" source="G" target="H" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

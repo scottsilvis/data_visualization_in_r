@@ -1,0 +1,139 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Nested classifier comparison">
+    <mxGraphModel grid="1" gridSize="10" page="1" background="#ffffff" pageWidth="800" pageHeight="1299">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" parent="1" vertex="1" value="Nested classifier comparison" style="text;align=left;fontSize=24;fontStyle=1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="22" y="12" width="753.5" height="30" />
+        </mxCell>
+        <mxCell id="A" parent="1" vertex="1" value="One row per subject, unique&#10;IDs" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#9a4c10;strokeColor=#9a4c10;fontColor=#ffffff;">
+          <mxGeometry as="geometry" x="85.0" y="62.0" width="229.0" height="52.0" />
+        </mxCell>
+        <mxCell id="B" parent="1" vertex="1" value="Set aside holdout if&#10;holdout &gt; 0" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="117.0" y="140.0" width="165.0" height="52.0" />
+        </mxCell>
+        <mxCell id="H" parent="1" vertex="1" value="Holdout subjects" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="22.0" y="288.0" width="147.0" height="36.0" />
+        </mxCell>
+        <mxCell id="C" parent="1" vertex="1" value="Development subjects" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="189.5" y="218.0" width="186.0" height="36.0" />
+        </mxCell>
+        <mxCell id="D" parent="1" vertex="1" value="Outer folds stratified by&#10;outcome or site and outcome" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="252.5" y="280.0" width="236.0" height="52.0" />
+        </mxCell>
+        <mxCell id="E" parent="1" vertex="1" value="Outer training set and&#10;outer assessment fold" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="285.5" y="358.0" width="186.0" height="52.0" />
+        </mxCell>
+        <mxCell id="F" parent="1" vertex="1" value="Inner folds inside the&#10;training set, shared by all&#10;models" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="307.0" y="436.0" width="207.0" height="70.0" />
+        </mxCell>
+        <mxCell id="G" parent="1" vertex="1" value="Score each candidate on&#10;inner validation folds" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="324.5" y="532.0" width="206.0" height="52.0" />
+        </mxCell>
+        <mxCell id="I" parent="1" vertex="1" value="Recommend a setting; apply&#10;a predeclared override if&#10;any" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="311.5" y="610.0" width="232.0" height="70.0" />
+        </mxCell>
+        <mxCell id="J" parent="1" vertex="1" value="Refit on the full outer&#10;training set" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="340.5" y="706.0" width="176.0" height="52.0" />
+        </mxCell>
+        <mxCell id="K" parent="1" vertex="1" value="Predict the outer&#10;assessment fold" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="359.0" y="784.0" width="145.0" height="52.0" />
+        </mxCell>
+        <mxCell id="L" parent="1" vertex="1" value="Outer scores and model&#10;comparison" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="115.5" y="862.0" width="200.0" height="52.0" />
+        </mxCell>
+        <mxCell id="P" parent="1" vertex="1" value="Inner out-of-fold&#10;predictions of the setting&#10;used" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="562.0" y="610.0" width="203.0" height="70.0" />
+        </mxCell>
+        <mxCell id="Q" parent="1" vertex="1" value="Learn threshold if rule is&#10;max_balanced_accuracy" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="560.0" y="784.0" width="207.0" height="52.0" />
+        </mxCell>
+        <mxCell id="R" parent="1" vertex="1" value="Confusion counts and rates&#10;on the assessment fold" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#fff5e9;strokeColor=#9a4c10;fontColor=#172744;">
+          <mxGeometry as="geometry" x="551.5" y="862.0" width="224.0" height="52.0" />
+        </mxCell>
+        <mxCell id="S" parent="1" vertex="1" value="Average precision, Brier&#10;score, calibration bins" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#fff5e9;strokeColor=#9a4c10;fontColor=#172744;">
+          <mxGeometry as="geometry" x="334.0" y="862.0" width="199.0" height="52.0" />
+        </mxCell>
+        <mxCell id="M" parent="1" vertex="1" value="Choose a model family if&#10;desired" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="117.5" y="940.0" width="204.0" height="52.0" />
+        </mxCell>
+        <mxCell id="N" parent="1" vertex="1" value="Tune the chosen family on&#10;all development subjects&#10;and refit" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="114.5" y="1018.0" width="216.0" height="70.0" />
+        </mxCell>
+        <mxCell id="O" parent="1" vertex="1" value="Evaluate once on the&#10;holdout" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#fff5e9;strokeColor=#9a4c10;fontColor=#172744;">
+          <mxGeometry as="geometry" x="35.0" y="1210.0" width="179.0" height="52.0" />
+        </mxCell>
+        <mxCell id="T" parent="1" vertex="1" value="Threshold learned from&#10;development inner out-of-&#10;fold predictions only" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="153.0" y="1114.0" width="211.0" height="70.0" />
+        </mxCell>
+        <mxCell id="edge-0" parent="1" edge="1" source="A" target="B" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-1" parent="1" edge="1" source="B" target="H" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-2" parent="1" edge="1" source="B" target="C" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-3" parent="1" edge="1" source="H" target="O" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-4" parent="1" edge="1" source="C" target="D" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-5" parent="1" edge="1" source="D" target="E" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-6" parent="1" edge="1" source="E" target="F" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-7" parent="1" edge="1" source="F" target="G" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-8" parent="1" edge="1" source="G" target="I" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-9" parent="1" edge="1" source="G" target="P" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-10" parent="1" edge="1" source="I" target="J" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-11" parent="1" edge="1" source="J" target="K" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-12" parent="1" edge="1" source="K" target="L" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-13" parent="1" edge="1" source="K" target="R" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-14" parent="1" edge="1" source="K" target="S" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-15" parent="1" edge="1" source="L" target="M" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-16" parent="1" edge="1" source="P" target="Q" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-17" parent="1" edge="1" source="Q" target="R" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-18" parent="1" edge="1" source="M" target="N" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-19" parent="1" edge="1" source="N" target="O" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-20" parent="1" edge="1" source="N" target="T" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-21" parent="1" edge="1" source="T" target="O" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

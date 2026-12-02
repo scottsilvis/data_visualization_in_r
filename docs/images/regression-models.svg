@@ -1,0 +1,152 @@
+<svg role="img" aria-labelledby="diagram-title diagram-description" width="737pt" height="671pt"
+ viewBox="0.00 0.00 737.06 670.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title id="diagram-title">Linear and logistic regression</title>
+<desc id="diagram-description">One row per subject → Declare predictor, covariates, reference levels. Declare predictor, covariates, reference levels → Exclude incomplete cases and count them. Exclude incomplete cases and count them → Rank-deficient?. Rank-deficient? → Stop and name aliased terms. Rank-deficient? → Method. Method → lm, t-based intervals, residual plot. Method → Separation?. Separation? → Stop with explanation. Separation? → glm, log-odds and Wald odds ratios. lm, t-based intervals, residual plot → Tables, CSV and report. glm, log-odds and Wald odds ratios → Tables, CSV and report.</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 653.28)">
+<title>flow</title>
+<polygon fill="#ffffff" stroke="transparent" points="-17.28,17.28 -17.28,-653.28 719.78,-653.28 719.78,17.28 -17.28,17.28"/>
+<text text-anchor="middle" x="181" y="-612.8" font-family="Liberation Sans Bold" font-size="24.00" fill="#172744">Linear and logistic regression</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#9a4c10" stroke="#9a4c10" stroke-width="1.25" d="M247,-602C247,-602 100,-602 100,-602 94,-602 88,-596 88,-590 88,-590 88,-578 88,-578 88,-572 94,-566 100,-566 100,-566 247,-566 247,-566 253,-566 259,-572 259,-578 259,-578 259,-590 259,-590 259,-596 253,-602 247,-602"/>
+<text text-anchor="middle" x="173.5" y="-580.2" font-family="Liberation Sans" font-size="16.00" fill="#ffffff">One row per subject</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M280,-539C280,-539 67,-539 67,-539 61,-539 55,-533 55,-527 55,-527 55,-499 55,-499 55,-493 61,-487 67,-487 67,-487 280,-487 280,-487 286,-487 292,-493 292,-499 292,-499 292,-527 292,-527 292,-533 286,-539 280,-539"/>
+<text text-anchor="middle" x="173.5" y="-518.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Declare predictor, covariates,</text>
+<text text-anchor="middle" x="173.5" y="-500.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">reference levels</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M173.5,-565.94C173.5,-559.9 173.5,-552.88 173.5,-546"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="175.78,-545.7 173.5,-539.2 171.23,-545.7 175.78,-545.7"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M284.5,-460C284.5,-460 62.5,-460 62.5,-460 56.5,-460 50.5,-454 50.5,-448 50.5,-448 50.5,-420 50.5,-420 50.5,-414 56.5,-408 62.5,-408 62.5,-408 284.5,-408 284.5,-408 290.5,-408 296.5,-414 296.5,-420 296.5,-420 296.5,-448 296.5,-448 296.5,-454 290.5,-460 284.5,-460"/>
+<text text-anchor="middle" x="173.5" y="-439.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Exclude incomplete cases and</text>
+<text text-anchor="middle" x="173.5" y="-421.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">count them</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M173.5,-486.79C173.5,-480.34 173.5,-473.33 173.5,-466.6"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="175.78,-466.51 173.5,-460.01 171.23,-466.51 175.78,-466.51"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#fff5e9" stroke="#9a4c10" stroke-width="1.25" d="M231,-381C231,-381 116,-381 116,-381 110,-381 104,-375 104,-369 104,-369 104,-357 104,-357 104,-351 110,-345 116,-345 116,-345 231,-345 231,-345 237,-345 243,-351 243,-357 243,-357 243,-369 243,-369 243,-375 237,-381 231,-381"/>
+<text text-anchor="middle" x="173.5" y="-359.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Rank&#45;deficient?</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M173.5,-407.7C173.5,-401.26 173.5,-394.36 173.5,-387.99"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="175.78,-387.83 173.5,-381.33 171.23,-387.83 175.78,-387.83"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#fff5e9" stroke="#9a4c10" stroke-width="1.25" d="M225,-305C225,-305 12,-305 12,-305 6,-305 0,-299 0,-293 0,-293 0,-281 0,-281 0,-275 6,-269 12,-269 12,-269 225,-269 225,-269 231,-269 237,-275 237,-281 237,-281 237,-293 237,-293 237,-299 231,-305 225,-305"/>
+<text text-anchor="middle" x="118.5" y="-283.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Stop and name aliased terms</text>
+</g>
+<!-- D&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M160.74,-344.84C153.11,-334.56 143.32,-321.39 135.09,-310.32"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="136.89,-308.93 131.19,-305.07 133.24,-311.64 136.89,-308.93"/>
+<text text-anchor="middle" x="163" y="-321.6" font-family="Liberation Sans Bold" font-size="13.00" fill="#172744">yes</text>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#fff5e9" stroke="#9a4c10" stroke-width="1.25" d="M324,-305C324,-305 267,-305 267,-305 261,-305 255,-299 255,-293 255,-293 255,-281 255,-281 255,-275 261,-269 267,-269 267,-269 324,-269 324,-269 330,-269 336,-275 336,-281 336,-281 336,-293 336,-293 336,-299 330,-305 324,-305"/>
+<text text-anchor="middle" x="295.5" y="-283.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Method</text>
+</g>
+<!-- D&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>D&#45;&gt;F</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M201.8,-344.84C219.66,-334 242.83,-319.95 261.66,-308.52"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="262.98,-310.39 267.36,-305.07 260.62,-306.5 262.98,-310.39"/>
+<text text-anchor="middle" x="253" y="-321.6" font-family="Liberation Sans Bold" font-size="13.00" fill="#172744">no</text>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M321,-180C321,-180 168,-180 168,-180 162,-180 156,-174 156,-168 156,-168 156,-140 156,-140 156,-134 162,-128 168,-128 168,-128 321,-128 321,-128 327,-128 333,-134 333,-140 333,-140 333,-168 333,-168 333,-174 327,-180 321,-180"/>
+<text text-anchor="middle" x="244.5" y="-159.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">lm, t&#45;based intervals,</text>
+<text text-anchor="middle" x="244.5" y="-141.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">residual plot</text>
+</g>
+<!-- F&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M285.72,-268.78C283.55,-264.65 281.34,-260.22 279.5,-256 269.58,-233.29 260.49,-206.79 254.05,-186.63"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="256.19,-185.83 252.06,-180.32 251.85,-187.2 256.19,-185.83"/>
+<text text-anchor="middle" x="298" y="-245.6" font-family="Liberation Sans Bold" font-size="13.00" fill="#172744">linear</text>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#fff5e9" stroke="#9a4c10" stroke-width="1.25" d="M403.5,-229C403.5,-229 313.5,-229 313.5,-229 307.5,-229 301.5,-223 301.5,-217 301.5,-217 301.5,-205 301.5,-205 301.5,-199 307.5,-193 313.5,-193 313.5,-193 403.5,-193 403.5,-193 409.5,-193 415.5,-199 415.5,-205 415.5,-205 415.5,-217 415.5,-217 415.5,-223 409.5,-229 403.5,-229"/>
+<text text-anchor="middle" x="358.5" y="-207.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Separation?</text>
+</g>
+<!-- F&#45;&gt;H -->
+<g id="edge7" class="edge">
+<title>F&#45;&gt;H</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M310.11,-268.84C318.86,-258.56 330.07,-245.39 339.5,-234.32"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="341.49,-235.49 343.97,-229.07 338.02,-232.54 341.49,-235.49"/>
+<text text-anchor="middle" x="356.5" y="-245.6" font-family="Liberation Sans Bold" font-size="13.00" fill="#172744">logistic</text>
+</g>
+<!-- K -->
+<g id="node11" class="node">
+<title>K</title>
+<path fill="#fff5e9" stroke="#9a4c10" stroke-width="1.25" d="M337,-36C337,-36 168,-36 168,-36 162,-36 156,-30 156,-24 156,-24 156,-12 156,-12 156,-6 162,0 168,0 168,0 337,0 337,0 343,0 349,-6 349,-12 349,-12 349,-24 349,-24 349,-30 343,-36 337,-36"/>
+<text text-anchor="middle" x="252.5" y="-14.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Tables, CSV and report</text>
+</g>
+<!-- G&#45;&gt;K -->
+<g id="edge10" class="edge">
+<title>G&#45;&gt;K</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M246,-127.8C247.46,-103.37 249.66,-66.6 251.09,-42.7"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="253.37,-42.64 251.48,-36.02 248.83,-42.37 253.37,-42.64"/>
+</g>
+<!-- I -->
+<g id="node9" class="node">
+<title>I</title>
+<path fill="#fff5e9" stroke="#9a4c10" stroke-width="1.25" d="M436.5,-107C436.5,-107 280.5,-107 280.5,-107 274.5,-107 268.5,-101 268.5,-95 268.5,-95 268.5,-83 268.5,-83 268.5,-77 274.5,-71 280.5,-71 280.5,-71 436.5,-71 436.5,-71 442.5,-71 448.5,-77 448.5,-83 448.5,-83 448.5,-95 448.5,-95 448.5,-101 442.5,-107 436.5,-107"/>
+<text text-anchor="middle" x="358.5" y="-85.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Stop with explanation</text>
+</g>
+<!-- H&#45;&gt;I -->
+<g id="edge8" class="edge">
+<title>H&#45;&gt;I</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M358.5,-192.81C358.5,-172.04 358.5,-137.01 358.5,-113.7"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="360.78,-113.66 358.5,-107.16 356.23,-113.66 360.78,-113.66"/>
+<text text-anchor="middle" x="370" y="-150.6" font-family="Liberation Sans Bold" font-size="13.00" fill="#172744">yes</text>
+</g>
+<!-- J -->
+<g id="node10" class="node">
+<title>J</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M690.5,-115C690.5,-115 478.5,-115 478.5,-115 472.5,-115 466.5,-109 466.5,-103 466.5,-103 466.5,-75 466.5,-75 466.5,-69 472.5,-63 478.5,-63 478.5,-63 690.5,-63 690.5,-63 696.5,-63 702.5,-69 702.5,-75 702.5,-75 702.5,-103 702.5,-103 702.5,-109 696.5,-115 690.5,-115"/>
+<text text-anchor="middle" x="584.5" y="-94.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">glm, log&#45;odds and Wald odds</text>
+<text text-anchor="middle" x="584.5" y="-76.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">ratios</text>
+</g>
+<!-- H&#45;&gt;J -->
+<g id="edge9" class="edge">
+<title>H&#45;&gt;J</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M390.88,-192.81C427.56,-173.33 487.88,-141.3 531.46,-118.16"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="532.55,-120.16 537.22,-115.1 530.41,-116.14 532.55,-120.16"/>
+<text text-anchor="middle" x="519" y="-150.6" font-family="Liberation Sans Bold" font-size="13.00" fill="#172744">no</text>
+</g>
+<!-- J&#45;&gt;K -->
+<g id="edge11" class="edge">
+<title>J&#45;&gt;K</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M466.05,-63.38C424.85,-54.82 379.39,-45.37 341.04,-37.4"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="341.29,-35.13 334.46,-36.03 340.36,-39.58 341.29,-35.13"/>
+</g>
+</g>
+</svg>

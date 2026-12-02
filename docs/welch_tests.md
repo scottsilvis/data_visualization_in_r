@@ -34,15 +34,6 @@ may differ (layout in [data layouts](../data/README.md); example: the endpoint C
 - `annotate`: `TRUE` (default) or `FALSE` for the figure caption; tables are unchanged.
 - No extra R packages are needed.
 
-```mermaid
-flowchart LR
-    A[One endpoint per subject] --> B{Method}
-    B -->|welch_t_test| C[Select two groups in order]
-    C --> D[Exclude and count other groups]
-    C --> E[t.test, var.equal = FALSE]
-    B -->|welch_anova| F[Declare three or more groups]
-    F --> G[oneway.test, var.equal = FALSE]
-    E --> H[Group summaries, comparison table, CSV, report]
-    G --> I[Group summaries, omnibus table, CSV, report]
-    D --> H
-```
+[![Welch t-test and Welch ANOVA workflow](images/welch-tests.svg)](images/welch-tests.svg)
+
+[Edit the diagram in diagrams.net](images/welch-tests.drawio)

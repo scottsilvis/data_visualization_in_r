@@ -30,16 +30,6 @@ accounting are shared with the paired numeric workflows (see
   `status` says so, and the methods text and caption report it.
 - `annotate`: `TRUE` (default) or `FALSE`; tables are unchanged.
 
-```mermaid
-flowchart LR
-    A[Visits CSV with binary outcome] --> B[Select group and two visits]
-    B --> C[Match by subject ID]
-    C --> D[Exclude incomplete pairs and count them]
-    C --> E[Paired 2x2 table]
-    E --> F[Count discordant pairs by direction]
-    F --> G{Any discordant pairs?}
-    G -->|no| H[Report test not computed]
-    G -->|yes| I[binom.test, p = 0.5, two-sided]
-    H --> J[Tables, CSV and report]
-    I --> J
-```
+[![Exact McNemar test workflow](images/mcnemar-exact.svg)](images/mcnemar-exact.svg)
+
+[Edit the diagram in diagrams.net](images/mcnemar-exact.drawio)

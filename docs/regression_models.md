@@ -47,17 +47,6 @@ These workflows estimate associations; they do not establish causation.
   (`install.packages("lpSolve")`). Packages that fit penalized models were not used
   because the template reports ordinary maximum-likelihood results.
 
-```mermaid
-flowchart LR
-    A[One row per subject] --> B[Declare predictor, covariates, reference levels]
-    B --> C[Exclude incomplete cases and count them]
-    C --> D{Rank-deficient?}
-    D -->|yes| E[Stop and name aliased terms]
-    D -->|no| F{Method}
-    F -->|linear| G[lm, t-based intervals, residual plot]
-    F -->|logistic| H{Separation?}
-    H -->|yes| I[Stop with explanation]
-    H -->|no| J[glm, log-odds and Wald odds ratios]
-    G --> K[Tables, CSV and report]
-    J --> K
-```
+[![Linear and logistic regression workflow](images/regression-models.svg)](images/regression-models.svg)
+
+[Edit the diagram in diagrams.net](images/regression-models.drawio)

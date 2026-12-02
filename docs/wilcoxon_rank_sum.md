@@ -30,13 +30,6 @@ ordinal-like endpoint with one row per subject (layout in
 The test addresses stochastic ordering, and reads as a median shift only when the
 group distributions have similar shapes.
 
-```mermaid
-flowchart LR
-    A[One endpoint per subject] --> B[Select two groups in order]
-    B --> C[Exclude and count other groups]
-    B --> D[wilcox.test with ties, normal approximation]
-    D --> E[Comparison table and CSV]
-    D --> F[Optional figure caption]
-    C --> G[Report and methods text]
-    E --> G
-```
+[![Wilcoxon rank-sum test workflow](images/wilcoxon-rank-sum.svg)](images/wilcoxon-rank-sum.svg)
+
+[Edit the diagram in diagrams.net](images/wilcoxon-rank-sum.drawio)

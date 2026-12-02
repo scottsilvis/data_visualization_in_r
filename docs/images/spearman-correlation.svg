@@ -1,0 +1,114 @@
+<svg role="img" aria-labelledby="diagram-title diagram-description" width="443pt" height="548pt"
+ viewBox="0.00 0.00 443.06 547.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title id="diagram-title">Spearman correlation</title>
+<desc id="diagram-description">One row per subject → Exclude subjects with missing values. Exclude subjects with missing values → Constant input?. Constant input? → Stop with error. Constant input? → cor.test, spearman, exact = FALSE. Constant input? → Bootstrap whole rows with fixed seed. Bootstrap whole rows with fixed seed → Count unusable resamples, percentile interval. cor.test, spearman, exact = FALSE → Tables, scatterplot, CSV and report. Count unusable resamples, percentile interval → Tables, scatterplot, CSV and report.</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 530.28)">
+<title>flow</title>
+<polygon fill="#ffffff" stroke="transparent" points="-17.28,17.28 -17.28,-530.28 425.78,-530.28 425.78,17.28 -17.28,17.28"/>
+<text text-anchor="middle" x="132.5" y="-489.8" font-family="Liberation Sans Bold" font-size="24.00" fill="#172744">Spearman correlation</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#6844a6" stroke="#6844a6" stroke-width="1.25" d="M233,-479C233,-479 86,-479 86,-479 80,-479 74,-473 74,-467 74,-467 74,-455 74,-455 74,-449 80,-443 86,-443 86,-443 233,-443 233,-443 239,-443 245,-449 245,-455 245,-455 245,-467 245,-467 245,-473 239,-479 233,-479"/>
+<text text-anchor="middle" x="159.5" y="-457.2" font-family="Liberation Sans" font-size="16.00" fill="#ffffff">One row per subject</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M268.5,-416C268.5,-416 50.5,-416 50.5,-416 44.5,-416 38.5,-410 38.5,-404 38.5,-404 38.5,-376 38.5,-376 38.5,-370 44.5,-364 50.5,-364 50.5,-364 268.5,-364 268.5,-364 274.5,-364 280.5,-370 280.5,-376 280.5,-376 280.5,-404 280.5,-404 280.5,-410 274.5,-416 268.5,-416"/>
+<text text-anchor="middle" x="159.5" y="-395.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Exclude subjects with missing</text>
+<text text-anchor="middle" x="159.5" y="-377.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">values</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#6844a6" stroke-width="1.5" d="M159.5,-442.94C159.5,-436.9 159.5,-429.88 159.5,-423"/>
+<polygon fill="#6844a6" stroke="#6844a6" stroke-width="1.5" points="161.78,-422.7 159.5,-416.2 157.23,-422.7 161.78,-422.7"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#f5f0fc" stroke="#6844a6" stroke-width="1.25" d="M217.5,-337C217.5,-337 101.5,-337 101.5,-337 95.5,-337 89.5,-331 89.5,-325 89.5,-325 89.5,-313 89.5,-313 89.5,-307 95.5,-301 101.5,-301 101.5,-301 217.5,-301 217.5,-301 223.5,-301 229.5,-307 229.5,-313 229.5,-313 229.5,-325 229.5,-325 229.5,-331 223.5,-337 217.5,-337"/>
+<text text-anchor="middle" x="159.5" y="-315.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Constant input?</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#6844a6" stroke-width="1.5" d="M159.5,-363.7C159.5,-357.26 159.5,-350.36 159.5,-343.99"/>
+<polygon fill="#6844a6" stroke="#6844a6" stroke-width="1.5" points="161.78,-343.83 159.5,-337.33 157.23,-343.83 161.78,-343.83"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#f5f0fc" stroke="#6844a6" stroke-width="1.25" d="M119,-253C119,-253 12,-253 12,-253 6,-253 0,-247 0,-241 0,-241 0,-229 0,-229 0,-223 6,-217 12,-217 12,-217 119,-217 119,-217 125,-217 131,-223 131,-229 131,-229 131,-241 131,-241 131,-247 125,-253 119,-253"/>
+<text text-anchor="middle" x="65.5" y="-231.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Stop with error</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#6844a6" stroke-width="1.5" d="M131.65,-300.87C125.81,-296.88 119.81,-292.48 114.5,-288 103.85,-279 93.1,-267.88 84.4,-258.23"/>
+<polygon fill="#6844a6" stroke="#6844a6" stroke-width="1.5" points="86.07,-256.69 80.05,-253.34 82.67,-259.71 86.07,-256.69"/>
+<text text-anchor="middle" x="126" y="-277.6" font-family="Liberation Sans Bold" font-size="13.00" fill="#172744">yes</text>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M257.5,-196C257.5,-196 59.5,-196 59.5,-196 53.5,-196 47.5,-190 47.5,-184 47.5,-184 47.5,-156 47.5,-156 47.5,-150 53.5,-144 59.5,-144 59.5,-144 257.5,-144 257.5,-144 263.5,-144 269.5,-150 269.5,-156 269.5,-156 269.5,-184 269.5,-184 269.5,-190 263.5,-196 257.5,-196"/>
+<text text-anchor="middle" x="158.5" y="-175.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">cor.test, spearman, exact =</text>
+<text text-anchor="middle" x="158.5" y="-157.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">FALSE</text>
+</g>
+<!-- C&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#6844a6" stroke-width="1.5" d="M159.38,-300.85C159.22,-276.84 158.92,-232.78 158.72,-202.7"/>
+<polygon fill="#6844a6" stroke="#6844a6" stroke-width="1.5" points="160.99,-202.62 158.67,-196.14 156.44,-202.65 160.99,-202.62"/>
+<text text-anchor="middle" x="168" y="-277.6" font-family="Liberation Sans Bold" font-size="13.00" fill="#172744">no</text>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M390,-261C390,-261 201,-261 201,-261 195,-261 189,-255 189,-249 189,-249 189,-221 189,-221 189,-215 195,-209 201,-209 201,-209 390,-209 390,-209 396,-209 402,-215 402,-221 402,-221 402,-249 402,-249 402,-255 396,-261 390,-261"/>
+<text text-anchor="middle" x="295.5" y="-240.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Bootstrap whole rows with</text>
+<text text-anchor="middle" x="295.5" y="-222.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">fixed seed</text>
+</g>
+<!-- C&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>C&#45;&gt;F</title>
+<path fill="none" stroke="#6844a6" stroke-width="1.5" d="M188.01,-300.81C205.45,-290.29 228.2,-276.58 248.28,-264.47"/>
+<polygon fill="#6844a6" stroke="#6844a6" stroke-width="1.5" points="249.47,-266.41 253.86,-261.11 247.12,-262.51 249.47,-266.41"/>
+<text text-anchor="middle" x="241" y="-277.6" font-family="Liberation Sans Bold" font-size="13.00" fill="#172744">no</text>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#f5f0fc" stroke="#6844a6" stroke-width="1.25" d="M272,-52C272,-52 65,-52 65,-52 59,-52 53,-46 53,-40 53,-40 53,-12 53,-12 53,-6 59,0 65,0 65,0 272,0 272,0 278,0 284,-6 284,-12 284,-12 284,-40 284,-40 284,-46 278,-52 272,-52"/>
+<text text-anchor="middle" x="168.5" y="-31.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Tables, scatterplot, CSV and</text>
+<text text-anchor="middle" x="168.5" y="-13.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">report</text>
+</g>
+<!-- E&#45;&gt;H -->
+<g id="edge7" class="edge">
+<title>E&#45;&gt;H</title>
+<path fill="none" stroke="#6844a6" stroke-width="1.5" d="M160.26,-143.94C161.93,-120.26 164.44,-84.63 166.25,-58.92"/>
+<polygon fill="#6844a6" stroke="#6844a6" stroke-width="1.5" points="168.53,-58.93 166.72,-52.29 163.99,-58.61 168.53,-58.93"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M396.5,-131C396.5,-131 196.5,-131 196.5,-131 190.5,-131 184.5,-125 184.5,-119 184.5,-119 184.5,-91 184.5,-91 184.5,-85 190.5,-79 196.5,-79 196.5,-79 396.5,-79 396.5,-79 402.5,-79 408.5,-85 408.5,-91 408.5,-91 408.5,-119 408.5,-119 408.5,-125 402.5,-131 396.5,-131"/>
+<text text-anchor="middle" x="296.5" y="-110.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Count unusable resamples,</text>
+<text text-anchor="middle" x="296.5" y="-92.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">percentile interval</text>
+</g>
+<!-- F&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#6844a6" stroke-width="1.5" d="M295.7,-208.71C295.86,-188.37 296.08,-159.69 296.25,-137.79"/>
+<polygon fill="#6844a6" stroke="#6844a6" stroke-width="1.5" points="298.53,-137.75 296.3,-131.24 293.98,-137.72 298.53,-137.75"/>
+</g>
+<!-- G&#45;&gt;H -->
+<g id="edge8" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#6844a6" stroke-width="1.5" d="M254.59,-78.79C242.2,-71.33 228.54,-63.12 215.83,-55.47"/>
+<polygon fill="#6844a6" stroke="#6844a6" stroke-width="1.5" points="216.81,-53.41 210.07,-52.01 214.47,-57.31 216.81,-53.41"/>
+</g>
+</g>
+</svg>

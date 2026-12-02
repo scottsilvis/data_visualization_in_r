@@ -58,15 +58,9 @@ The report includes all Tukey comparisons, including adjusted p-values,
 simultaneous confidence intervals, and contrast direction. Assess residual
 behavior and equal variance in the context of the study design.
 
-```mermaid
-flowchart LR
-    A[One endpoint per subject] --> B[Validate groups and outcomes]
-    B --> C[Fit one-way ANOVA]
-    C --> D[Omnibus table and residuals]
-    C --> E[All Tukey comparisons]
-    E --> F[Selected figure annotation]
-    E --> G[Full report and CSV]
-```
+[![One-way ANOVA and Tukey comparisons workflow](images/anova-tukey.svg)](images/anova-tukey.svg)
+
+[Edit the diagram in diagrams.net](images/anova-tukey.drawio)
 
 ## Kruskal–Wallis and Dunn
 
@@ -138,14 +132,9 @@ the planned comparison, and residuals. Interval and p-value for this single
 comparison are unadjusted. Review the random-intercept and missing-data
 assumptions for each study.
 
-```mermaid
-flowchart LR
-    A[One outcome per subject and visit] --> B[Validate visit keys and group membership]
-    B --> C[Fit random-intercept model]
-    C --> D[Estimate means by group and visit]
-    D --> E[Compare requested groups at selected visit]
-    E --> F[Table, figure caption and report]
-```
+[![Repeated-measures analysis workflow](images/repeated-measures.svg)](images/repeated-measures.svg)
+
+[Edit the diagram in diagrams.net](images/repeated-measures.drawio)
 
 ## Ridge logistic regression
 
@@ -174,17 +163,9 @@ The report includes fold assignments (0 identifies the holdout), individual
 fold scores, mean and standard deviation for each candidate, win counts,
 the recommended and final penalties, and holdout AUC and log loss.
 
-```mermaid
-flowchart LR
-    A[Validate binary outcome and numeric inputs] --> B[Stratify training and holdout]
-    B --> C[Score lambda candidates on training folds]
-    C --> D[Recommend lambda]
-    D --> E[Apply override if configured]
-    E --> F[Refit on all training rows]
-    F --> G[Score the holdout]
-    C --> H[Export tuning evidence]
-    G --> H
-```
+[![Ridge logistic regression workflow](images/ridge-logistic.svg)](images/ridge-logistic.svg)
+
+[Edit the diagram in diagrams.net](images/ridge-logistic.drawio)
 
 
 See also the [classification model comparison](classification_compare.md): nested, stratified

@@ -49,16 +49,9 @@ Pass analysis names to run only those analyses. When adapting the template,
 update the inline dataset options to match your registered dataset names.
 See [data layouts](data/README.md) and the [Choose an analysis guide](docs/README.md#start-with-your-study-question).
 
-```mermaid
-flowchart LR
-    A[Edit and run 00_run.R] --> B[Validate study inputs]
-    B --> C[Fit each selected analysis]
-    C --> D[Export tables and figures]
-    C --> E[Generate report and methods draft]
-    A --> F[Record settings and executed file]
-    B --> F
-    C --> F
-```
+[![From study settings to results workflow](docs/images/study-workflow.svg)](docs/images/study-workflow.svg)
+
+[Edit the diagram in diagrams.net](docs/images/study-workflow.drawio)
 
 Each invocation writes to `results_YYYY-MM-DD_HH-MM-SS/` using the configured
 timezone. Open `report.html` for the methods, results, embedded figures, residual
