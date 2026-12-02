@@ -187,10 +187,7 @@ fit_anova <- function(data, spec) {
     annotation <- comparison_label(comparisons[selected, , drop = FALSE])
   }
 
-  plot <- ggplot2::ggplot(data, ggplot2::aes(group, value, color = group)) +
-    ggplot2::geom_boxplot(outlier.shape = NA, show.legend = FALSE) +
-    ggplot2::geom_point(position = ggplot2::position_jitter(width = 0.13, seed = 42),
-                        show.legend = FALSE)
+  plot <- group_plot(data)
   list(
     tables = list(omnibus = omnibus, comparisons = comparisons),
     plot = plot, annotation = annotation, diagnostic = diagnostic_plot(fit),
@@ -233,10 +230,7 @@ fit_kruskal_dunn <- function(data, spec) {
     annotation <- dunn_label(comparisons[selected, , drop = FALSE])
   }
 
-  plot <- ggplot2::ggplot(data, ggplot2::aes(group, value, color = group)) +
-    ggplot2::geom_boxplot(outlier.shape = NA, show.legend = FALSE) +
-    ggplot2::geom_point(position = ggplot2::position_jitter(width = 0.13, seed = 42),
-                        show.legend = FALSE)
+  plot <- group_plot(data)
   list(
     tables = list(omnibus = omnibus, comparisons = comparisons),
     plot = plot, annotation = annotation, diagnostic = NULL,
@@ -341,10 +335,7 @@ fit_wilcoxon <- function(data, spec) {
                           comparisons$w_statistic,
                           format.pval(comparisons$p_value, digits = 3, eps = 0.001), alternative)
   }
-  plot <- ggplot2::ggplot(data, ggplot2::aes(group, value, color = group)) +
-    ggplot2::geom_boxplot(outlier.shape = NA, show.legend = FALSE) +
-    ggplot2::geom_point(position = ggplot2::position_jitter(width = 0.13, seed = 42),
-                        show.legend = FALSE)
+  plot <- group_plot(data)
   hypothesis <- switch(alternative,
     two.sided = "the distributions of the two groups differ by a location shift",
     greater = sprintf("values in %s tend to be greater than values in %s", first, second),

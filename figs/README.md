@@ -6,4 +6,4 @@ This folder is the default destination for the standalone plotting helper in
 
 Figures from the study runner live in the corresponding analysis subfolder
 under `results_<timestamp>/`, alongside the study report and tables. See the
-[project README](../readme.md) for the run workflow.
+[study instructions](../instructions.md) for the run workflow.

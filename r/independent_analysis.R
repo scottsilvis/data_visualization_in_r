@@ -40,6 +40,7 @@ fit_welch_t <- function(data, spec) {
   }
   list(
     tables = list(group_summaries = summarize_groups(data), comparisons = comparisons),
+    summary_only = "observations",
     plot = group_plot(data), annotation = annotation, diagnostic = NULL,
     methods = sprintf(paste(
       "%s was compared between %s (n = %d) and %s (n = %d) using Welch's two-sample t-test",
@@ -84,6 +85,7 @@ fit_welch_anova <- function(data, spec) {
   }
   list(
     tables = list(group_summaries = summarize_groups(data), omnibus = omnibus),
+    summary_only = "observations",
     plot = group_plot(data), annotation = annotation, diagnostic = NULL,
     methods = sprintf(paste(
       "%s was compared across %d independent groups using Welch's one-way ANOVA",
