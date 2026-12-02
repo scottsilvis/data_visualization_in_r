@@ -1,5 +1,15 @@
 # Pearson correlation
 
+## Method card
+
+### `pearson_correlation`
+
+- **Data roles** — Map `id`, numeric `x`, and numeric `y` with one matched row per subject.
+- **Assumptions** — Subjects are independent. Pearson describes linear association, and the standard test assumes approximately bivariate normal measurements for inference. Inspect the scatterplot for outliers and curvature.
+- **Settings to change** — Choose `x` and `y` for the plot axes. Set `confidence` for the interval and `annotate` for the caption.
+- **What runs and what you get** — Analyze complete rows and export r, its interval, the test statistic and p-value, exclusions, and a scatterplot.
+- **Try it** — `Rscript 00_run.R measurements_pearson`
+
 Use `pearson_correlation` for two numeric measurements on the same subject, one row
 per subject (same layout as Spearman; see [data layouts](../data/README.md)). Results
 describe linear association, not causation.

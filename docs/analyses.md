@@ -1,5 +1,51 @@
 # Analysis guide
 
+## Start with your study question
+
+```mermaid
+flowchart TD
+    Q{"What do you want to learn?"}
+    Q -->|"Compare groups or visits"| O{"What kind of outcome?"}
+    Q -->|"Relate two measurements"| R{"Association or agreement?"}
+    Q -->|"Adjust for other variables"| J{"What kind of outcome?"}
+    Q -->|"Predict a binary outcome"| P["Ridge tuning or classifier comparison"]
+
+    O -->|"Numeric"| D{"Who contributed the measurements?"}
+    O -->|"Categorical"| C{"Independent or paired?"}
+    D -->|"Different subjects"| I["Independent numeric groups"]
+    D -->|"Same subjects at two visits"| A["Paired t-test or signed-rank"]
+    D -->|"Repeated visits with group and time effects"| M["Repeated-measures mixed model"]
+    C -->|"Independent"| F["Fisher exact or chi-square"]
+    C -->|"Same subjects, binary outcome at two visits"| N["Exact McNemar"]
+
+    R -->|"Linear or monotonic association"| S["Pearson or Spearman"]
+    R -->|"Agreement in the same units"| B["Bland–Altman"]
+    J -->|"Numeric"| L["Linear regression"]
+    J -->|"Binary"| G["Logistic regression"]
+```
+
+For independent numeric groups, use this second map. Start by deciding
+whether the study question concerns **means** or **rank distributions**.
+
+```mermaid
+flowchart TD
+    A{"What should the comparison describe?"}
+    A -->|"Means"| M{"How many groups?"}
+    A -->|"Rank distributions"| R{"How many groups?"}
+    M -->|"Two"| T["Welch t-test"]
+    M -->|"Three or more"| G{"Which result do you need?"}
+    G -->|"Omnibus with unequal variances"| W["Welch ANOVA"]
+    G -->|"Pairwise mean differences with common variance"| H["One-way ANOVA and Tukey"]
+    R -->|"Two"| X["Wilcoxon rank-sum"]
+    R -->|"Three or more"| Y["Kruskal–Wallis and Dunn"]
+```
+
+Use the linked methods below to confirm the data roles, assumptions, and
+settings. A method's assumptions depend on its model and study design.
+For example, the paired t-test concerns the distribution of **within-subject
+differences**. The template currently has no dedicated time-to-event or
+count-rate regression workflow.
+
 ## Choose a method
 
 Start with the study design and the quantity you want to estimate. For example,
@@ -30,6 +76,14 @@ the repository root. Use the method value when configuring your own analysis.
 | How do classifiers compare on the same nested assessment folds? | [`classification_compare`](classification_compare.md) | `classification_compare`, `classification_compare_extended` |
 
 ## One-way ANOVA and Tukey
+
+### `one_way_anova`
+
+- **Data roles** — Map `id`, numeric `outcome`, and categorical `group` for one row per independent subject.
+- **Assumptions** — Use a common within-group variance and approximately normal residuals for the model-based inference.
+- **Settings to change** — Use `group_levels` to set display and contrast order. Set `confidence` for simultaneous Tukey intervals and `annotate` to a contrast label or `NULL` for the figure.
+- **What runs and what you get** — Fit ANOVA, then compute all Tukey comparisons. Read the omnibus and pairwise tables, group plot, and residual plot.
+- **Try it** — `Rscript 00_run.R endpoint`
 
 Use `one_way_anova` for a numeric endpoint measured once per independent
 subject, with a categorical group. Declare group order and confidence level.
@@ -102,6 +156,14 @@ See the [method guide](chi_square_independence.md).
 
 ## Repeated measures
 
+### `repeated_measures`
+
+- **Data roles** — Map `id`, numeric `outcome`, `group`, and categorical visit column `time`. Keep one row per subject and visit.
+- **Assumptions** — Subjects are independent. The fitted model uses a subject random intercept, with a group-by-visit interaction and conditional residual assumptions. Review the missing-data mechanism when visits are incomplete.
+- **Settings to change** — Set `group_levels` and `time_levels` to the intended order. Set `contrast` to two groups in subtraction order, `contrast_visit` to the planned visit, and `confidence` to the desired interval level.
+- **What runs and what you get** — Fit the mixed model, estimate group means by visit, and export the planned contrast, trajectory plot, and residual diagnostic.
+- **Try it** — `Rscript 00_run.R visits`
+
 Use `repeated_measures` for a numeric outcome across categorical visits
 within subjects. The model fits group, visit, and their interaction with a
 subject random intercept. Set `contrast` to two groups in subtraction order
@@ -120,6 +182,14 @@ flowchart LR
 ```
 
 ## Ridge logistic regression
+
+### `ridge_logistic`
+
+- **Data roles** — Map `id`, binary `outcome`, its `positive` label, and complete numeric `predictors`. Use one row per subject.
+- **Assumptions** — Subjects are independent and the training, validation, and holdout data represent the intended prediction setting. Each split needs both classes.
+- **Settings to change** — Use `folds`, `holdout`, and `seed` for the split design. Change `lambda_grid` to explore penalty strength. Choose `metric` and `selection` before tuning. Set `lambda_override` to a grid value and record `override_reason` for a predeclared penalty.
+- **What runs and what you get** — Score candidates on training folds, refit the chosen setting on training data, and export tuning evidence and holdout performance.
+- **Try it** — `Rscript 00_run.R ridge`
 
 Use `ridge_logistic` for a binary outcome and numeric predictors. Set the
 positive label and predictor columns. The runner stratifies the holdout and
@@ -152,4 +222,4 @@ flowchart LR
 
 
 See also the [classification model comparison](classification_compare.md): nested, stratified
-cross-validation of ridge, elastic-net, and PCA + LDA models.
+cross-validation of multiple binary classifiers.

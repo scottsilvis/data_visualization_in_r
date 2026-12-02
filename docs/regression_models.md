@@ -1,5 +1,23 @@
 # Linear and logistic regression
 
+## Method cards
+
+### `linear_regression`
+
+- **Data roles** — Map `id`, numeric `outcome`, `predictor`, and optional `covariates`. Declare categorical predictors in `categorical_levels`.
+- **Assumptions** — Subjects are independent and the conditional mean is modeled correctly. Standard inference assumes constant residual variance and approximately normal residuals.
+- **Settings to change** — Choose covariates based on the study question. Put the intended reference first in each categorical level list. Set `confidence` for the coefficient intervals and `annotate` for the figure caption.
+- **What runs and what you get** — Account for incomplete rows, fit the model, and report coefficients, model fit, and residuals versus fitted values.
+- **Try it** — `Rscript 00_run.R regression_linear`
+
+### `logistic_regression`
+
+- **Data roles** — Map `id`, binary `outcome`, explicit `event` and `non_event`, `predictor`, and optional `covariates`. Declare categorical levels and references.
+- **Assumptions** — Subjects are independent and numeric effects are modeled as linear on the log-odds scale. The design must have full rank and overlap sufficient for finite maximum-likelihood estimates.
+- **Settings to change** — Set the event and reference levels to establish odds-ratio direction. Choose adjustment variables before fitting, set `confidence` for Wald intervals, and use `annotate` for the caption.
+- **What runs and what you get** — Check complete cases, rank, and separation. Fit the model and export log-odds coefficients and adjusted odds ratios with Wald intervals.
+- **Try it** — `Rscript 00_run.R classification_logistic`
+
 Use `linear_regression` for a numeric outcome and `logistic_regression` for a binary
 outcome, with one primary predictor and optional adjustment covariates (layout in
 [data layouts](../data/README.md); examples: the regression and classification CSVs).

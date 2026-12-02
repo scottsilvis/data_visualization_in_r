@@ -1,5 +1,15 @@
 # Exact McNemar test
 
+## Method card
+
+### `mcnemar_exact`
+
+- **Data roles** — Map `id`, binary `outcome`, `time`, and `group`. Supply one row per subject and visit.
+- **Assumptions** — Pairs are independent between subjects. The exact test conditions on the number of discordant pairs and tests whether the two directions are equally likely.
+- **Settings to change** — Set `group_level` and ordered `visits`. Declare both `event` and `non_event`, including when a label is absent. Toggle `annotate` for the caption.
+- **What runs and what you get** — Match complete pairs, count the four paired outcomes, and test the discordant directions. When there are zero discordant pairs, the report gives counts and leaves the p-value blank.
+- **Try it** — `Rscript 00_run.R paired_binary_mcnemar`
+
 Use `mcnemar_exact` for a binary outcome measured at two visits on the same
 subjects in one group (layout in [data layouts](../data/README.md); example:
 the paired binary CSV). Pairing, duplicate-key rejection, and incomplete-pair

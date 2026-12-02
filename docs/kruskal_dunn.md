@@ -1,5 +1,15 @@
 # Kruskal–Wallis and Dunn comparisons
 
+## Method card
+
+### `kruskal_dunn`
+
+- **Data roles** — Map `id`, numeric or numerically coded ordinal `outcome`, and `group` for independent subjects.
+- **Assumptions** — Observations are independent. A location interpretation requires comparable group distribution shapes.
+- **Settings to change** — Set `group_levels` for ordering. Keep `p_adjust = "holm"` unless you have planned a different multiplicity procedure for the full set of pairs. Set `annotate` to one contrast or `NULL`.
+- **What runs and what you get** — Compute the omnibus rank test and all Dunn comparisons. Export raw and adjusted p-values and the selected figure annotation.
+- **Try it** — `Rscript 00_run.R endpoint_kruskal`
+
 Use `kruskal_dunn` for a numeric or ordinal-like endpoint measured once per
 independent subject, when a rank-based comparison of groups is preferred over
 ANOVA. Input layout matches the ANOVA workflow (see [data layouts](../data/README.md)).

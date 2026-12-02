@@ -1,5 +1,15 @@
 # Spearman correlation
 
+## Method card
+
+### `spearman_correlation`
+
+- **Data roles** — Map `id`, numeric `x`, and numeric `y` with one matched row per subject.
+- **Assumptions** — Subjects are independent. Spearman summarizes monotonic association. The bootstrap treats subject rows as exchangeable.
+- **Settings to change** — Set `confidence` for the percentile interval, `bootstrap_replicates` to change Monte Carlo precision, and `seed` to reproduce the resampling. Toggle `annotate` for the caption.
+- **What runs and what you get** — Rank complete measurements, bootstrap whole subjects, and export rho, the approximate p-value, the interval, unusable resample counts, and a scatterplot.
+- **Try it** — `Rscript 00_run.R measurements_spearman`
+
 Use `spearman_correlation` for two numeric measurements on the same subject,
 one row per subject (layout in [data layouts](../data/README.md); example: the
 classification CSV, using two of its measurement columns). Results describe

@@ -1,5 +1,23 @@
 # Welch t-test and Welch ANOVA
 
+## Method cards
+
+### `welch_t_test`
+
+- **Data roles** — Map `id`, numeric `outcome`, and `group` for one row per independent subject.
+- **Assumptions** — Observations are independent. Approximate within-group normality matters particularly for small samples. Group variances may differ.
+- **Settings to change** — Set `groups` to two labels in first-minus-second order. Set `alternative` for a prespecified direction and `confidence` for the interval. Toggle `annotate` for the plot caption.
+- **What runs and what you get** — Select the two groups and account for exclusions, then estimate the mean difference and export the interval, t statistic, Welch degrees of freedom, and p-value.
+- **Try it** — `Rscript 00_run.R endpoint_welch`
+
+### `welch_anova`
+
+- **Data roles** — Map `id`, numeric `outcome`, and `group` with three or more groups.
+- **Assumptions** — Subjects are independent, each group has positive variance, and approximate within-group normality matters particularly for small samples.
+- **Settings to change** — Set `group_levels` to the groups and display order. Toggle `annotate` to show or hide the omnibus result in the figure.
+- **What runs and what you get** — Summarize groups, then export the omnibus Welch F statistic, degrees of freedom, and p-value.
+- **Try it** — `Rscript 00_run.R endpoint_welch_anova`
+
 Use these for a numeric endpoint with one row per subject when group variances
 may differ (layout in [data layouts](../data/README.md); example: the endpoint CSV).
 

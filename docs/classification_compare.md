@@ -1,5 +1,15 @@
 # Classification model comparison
 
+## Method card
+
+### `classification_compare`
+
+- **Data roles** — Map `id`, binary `outcome`, its `positive` label, complete numeric `predictors`, and optional `site` for stratification. Use one row per subject.
+- **Assumptions** — Subjects are independent, folds have enough examples for each stratum, and the split design reflects the intended prediction setting. Reserve a holdout when evaluating the selected model independently.
+- **Settings to change** — Use `models` and the candidate grids below to define the search. Change `outer_folds`, `inner_folds`, `holdout`, and `seed` to specify the split design. Set `metric` and `selection` before tuning, and record any `overrides`. Use `report_thresholds`, `threshold_rule`, `threshold`, and `calibration_bins` to control evaluation displays and decisions.
+- **What runs and what you get** — Tune each model within inner folds and compare on shared outer folds. Optionally refit the chosen family and score the holdout. Export tuning evidence, predictions, probability metrics, and threshold results.
+- **Try it** — `Rscript 00_run.R classification_compare_extended`
+
 `classification_compare` compares ridge logistic regression, elastic-net
 logistic regression, PCA followed by linear discriminant analysis (PCA + LDA),
 a decision tree, a random forest, boosted trees, and a one-hidden-layer neural

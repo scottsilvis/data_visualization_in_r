@@ -1,5 +1,15 @@
 # Chi-square test of independence
 
+## Method card
+
+### `chi_square_independence`
+
+- **Data roles** — Map `id`, `row`, and `column` for one row per independent subject and two categorical variables.
+- **Assumptions** — Categories are mutually exclusive and counts are independent. Sparse expected counts can make the chi-square approximation unreliable.
+- **Settings to change** — Declare `row_levels` and `column_levels` to set categories and table order. Toggle `annotate` for the caption. For a sparse 2×2 design, consider the Fisher workflow.
+- **What runs and what you get** — Construct the contingency table and export observed and expected counts, standardized residuals, the test, and any sparse-cell warning.
+- **Try it** — `Rscript 00_run.R responders_chisq`
+
 Use `chi_square_independence` for two categorical variables, one row per subject
 (layout in [data layouts](../data/README.md); example: the responders CSV, treatment by response).
 
