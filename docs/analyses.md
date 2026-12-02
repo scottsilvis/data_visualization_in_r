@@ -1,5 +1,34 @@
 # Analysis guide
 
+## Choose a method
+
+Start with the study design and the quantity you want to estimate. For example,
+use a paired workflow when the same subjects contribute both measurements.
+Check the linked guide for assumptions and [data layouts](../data/README.md)
+for CSV examples. To try a row below, run `Rscript 00_run.R <example>` from
+the repository root. Use the method value when configuring your own analysis.
+
+| Study question | Method in `00_run.R` | Example |
+| --- | --- | --- |
+| How much do two independent group means differ? | [`welch_t_test`](welch_tests.md) | `endpoint_welch` |
+| Do three or more independent group means differ, allowing unequal variances? | [`welch_anova`](welch_tests.md) | `endpoint_welch_anova` |
+| Which group means differ under the one-way ANOVA model? | [`one_way_anova`](#one-way-anova-and-tukey) | `endpoint` |
+| How do ranks compare between two independent groups? | [`wilcoxon_rank_sum`](wilcoxon_rank_sum.md) | `endpoint_wilcoxon` |
+| How do ranks compare across independent groups and their pairwise contrasts? | [`kruskal_dunn`](kruskal_dunn.md) | `endpoint_kruskal` |
+| What is the mean within-subject difference between two visits? | [`paired_t_test`](paired_visits.md) | `visits_paired_t` |
+| Do within-subject differences show a rank-based shift? | [`wilcoxon_signed_rank`](paired_visits.md) | `visits_signed_rank` |
+| How do numeric outcomes vary by group and visit across repeated measurements? | [`repeated_measures`](#repeated-measures) | `visits` |
+| How do binary event odds compare between independent groups? | [`fisher_exact`](fisher_exact.md) | `responders_fisher` |
+| Do paired binary outcomes change between visits? | [`mcnemar_exact`](mcnemar_exact.md) | `paired_binary_mcnemar` |
+| Are two categorical variables associated? | [`chi_square_independence`](chi_square_independence.md) | `responders_chisq` |
+| How strongly do two numeric variables vary together linearly? | [`pearson_correlation`](pearson_correlation.md) | `measurements_pearson` |
+| How strongly do two measurements vary together in rank order? | [`spearman_correlation`](spearman_correlation.md) | `measurements_spearman` |
+| How closely do two measurements in the same units agree? | [`bland_altman`](bland_altman.md) | `methods_agreement` |
+| How is a predictor associated with a numeric outcome after adjustment? | [`linear_regression`](regression_models.md) | `regression_linear` |
+| How is a predictor associated with the odds of an event after adjustment? | [`logistic_regression`](regression_models.md) | `classification_logistic` |
+| How well does a tuned ridge model predict a binary outcome? | [`ridge_logistic`](#ridge-logistic-regression) | `ridge` |
+| How do classifiers compare on the same nested assessment folds? | [`classification_compare`](classification_compare.md) | `classification_compare`, `classification_compare_extended` |
+
 ## One-way ANOVA and Tukey
 
 Use `one_way_anova` for a numeric endpoint measured once per independent

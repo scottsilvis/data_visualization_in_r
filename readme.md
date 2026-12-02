@@ -23,14 +23,20 @@ The runner creates the tag locally. It does not sync or push to GitHub.
 ## Quick start
 
 Open [Study.Rproj](Study.Rproj) in RStudio to start at the repository root.
-The project uses UTF-8 and starts with a fresh R workspace. Run the commands
-below in RStudio's **Terminal** tab or a terminal at the repository root.
+The project uses UTF-8 and starts with a fresh R workspace.
 
-From the repository root, install the R dependencies once and run the synthetic study.
+In the RStudio **Console**, install the packages for the full synthetic study.
+The runner checks packages for the analyses you select.
 
 ```r
-install.packages(c("readr", "emmeans", "nlme", "ggplot2", "htmltools", "base64enc", "ragg", "glmnet", "lpSolve"))
+install.packages(c(
+  "readr", "emmeans", "nlme", "ggplot2", "htmltools", "base64enc", "ragg",
+  "glmnet", "lpSolve", "MASS", "rpart", "ranger", "xgboost", "nnet"
+))
 ```
+
+Then run all examples or select an analysis by name from the RStudio
+**Terminal** tab or a terminal at the repository root.
 
 ```sh
 Rscript 00_run.R
@@ -41,7 +47,7 @@ Rscript 00_run.R classification_compare
 
 Pass analysis names to run only those analyses. When adapting the template,
 update the inline dataset options to match your registered dataset names.
-See [data layouts](data/README.md) and the [analysis guide](docs/analyses.md).
+See [data layouts](data/README.md) and the [method selection guide](docs/analyses.md).
 
 ```mermaid
 flowchart LR
