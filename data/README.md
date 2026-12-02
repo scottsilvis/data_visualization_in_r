@@ -125,7 +125,7 @@ Store a pair as two rows with the same subject ID and different condition
 labels. One row per subject–condition combination preserves the pairing and
 lets you identify incomplete pairs. Use this layout when adding a paired
 workflow. The current methods are documented in the
-[analysis guide](../docs/analyses.md).
+[analysis guide](../docs/README.md).
 
 ## Binary classification
 

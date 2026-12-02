@@ -47,7 +47,7 @@ Rscript 00_run.R classification_compare
 
 Pass analysis names to run only those analyses. When adapting the template,
 update the inline dataset options to match your registered dataset names.
-See [data layouts](data/README.md) and the [Choose an analysis guide](docs/analyses.md#start-with-your-study-question).
+See [data layouts](data/README.md) and the [Choose an analysis guide](docs/README.md#start-with-your-study-question).
 
 ```mermaid
 flowchart LR
