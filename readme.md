@@ -1,27 +1,79 @@
-# R Study Analysis Template
+# [Study title]
 
-A reusable RStudio project for running statistical analyses and comparing
-binary classifiers. Fork it for each study and configure the datasets,
-methods, contrasts, and model settings in [`00_run.R`](00_run.R).
+[Author names]
 
-**[Set up and run a study](instructions.md)** · **[Choose an analysis](docs/README.md)** · **[Prepare your data](data/README.md)**
+---
 
-## Study workflow
+This repository contains the analysis code for [study or manuscript title].
+The analyses evaluate [primary research question] in [study population or
+experimental system].
 
-[![From study settings to results workflow](docs/images/study-workflow.svg)](docs/images/study-workflow.svg)
+## Project Overview
 
-[Editable workflow diagram](docs/images/study-workflow.drawio)
+- **Objective** — [State the primary question or hypothesis.]
+- **Study design** — [Describe the experimental unit, groups, and measurement schedule.]
+- **Outcomes** — [Name the primary outcome and any secondary outcomes.]
+- **Planned analyses** — [Summarize the statistical comparisons or prediction tasks and the outputs they support.]
 
-Each run produces an HTML report, CSV tables, figures, editable methods prose,
-and a record of the code, inputs, and settings used. The included synthetic
-datasets let you try the workflows before configuring your own study.
+## Repository Structure
 
-## Repository layout
+```text
+.
+├── 00_run.R         Study datasets, methods, and analysis settings
+├── Study.Rproj      RStudio project
+├── data/            Input layouts and synthetic example datasets
+├── r/               Analysis methods and report generation
+├── docs/            Method guides and workflow diagrams
+├── tests/           Automated software checks
+├── test/            Standalone example data generator
+└── figs/            Standalone figure output
+```
 
-| Folder | Contents |
-| --- | --- |
-| [data/](data/README.md) | Input layouts and synthetic examples |
-| [docs/](docs/README.md) | Decision map, method cards, and workflow diagrams |
-| [r/](r/README.md) | Study runner, analysis methods, and reporting code |
-| [tests/](tests/README.md) | Automated software checks |
-| [test/](test/README.md) and [figs/](figs/README.md) | Standalone example generator and figure output |
+## Data
+
+[Describe the datasets used by the configured analyses. For each dataset,
+give its source, explain what one row represents, and note any access
+restrictions or preprocessing.]
+
+| Dataset | Unit of observation | Key variables | Used in |
+| --- | --- | --- | --- |
+| [Dataset name or path] | [Subject, subject and visit, or other unit] | [ID, groups, outcomes, and covariates] | [Analysis name in `00_run.R`] |
+
+The template includes [synthetic example datasets](data/examples/README.md).
+See the [data guide](data/README.md) for input layouts. Private study inputs
+can live in the Git-ignored `data/local/` folder.
+
+## Analysis Workflow
+
+### 1. [Primary analysis]
+
+[Describe which dataset is used, which groups or measurements are compared,
+and what the analysis estimates. Name the table or figure it produces.]
+
+### 2. [Secondary analysis]
+
+[Describe any follow-up comparison, repeated-measures analysis, or model
+evaluation. Add sections for the remaining analyses in this study.]
+
+The [analysis guide](docs/README.md) maps study questions to methods and
+explains the assumptions, settings, and outputs for each workflow.
+
+## Setup and Execution
+
+1. Open [Study.Rproj](Study.Rproj) in RStudio and install the packages listed
+   in the [setup instructions](instructions.md#quick-start).
+2. Configure the study datasets and named analyses in [00_run.R](00_run.R).
+   Commit the intended study code before running it for the first time so
+   the runner can record that commit as the study baseline.
+3. From the **Terminal** at the repository root, run the configured study.
+
+   ```sh
+   Rscript 00_run.R
+   ```
+
+   To run one analysis, pass its name as an argument.
+4. Open `report.html` in the new `results_<timestamp>/` folder. The same folder
+   contains the CSV tables, figures, editable methods draft, and run record.
+
+See the [full instructions](instructions.md) for trying the examples,
+managing the study baseline, and running the software checks.
