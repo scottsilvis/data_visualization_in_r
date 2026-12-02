@@ -21,6 +21,7 @@ data/raw/*
 test/*
 !test/
 !test/generate_test_data.R
+!test/README.md
 
 # ===============================
 # Ignore everything in final/
