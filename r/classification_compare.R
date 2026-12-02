@@ -452,20 +452,28 @@ compare_predict <- function(model, grid, x_train, y_train, x_new,
 # x, y: rows of one training set. inner: inner fold labels for those rows.
 # settings: from compare_settings(). Returns one row per candidate and inner fold with
 # ROC AUC and log loss. A candidate whose fit failed has NA scores and a failure note.
+#
+# The inner out-of-fold probabilities (rows of x by candidates; each row is predicted by the
+# fit that left its inner fold out) are attached as the "oof" attribute. Thresholds are
+# learned from them, so no extra fits are needed.
 compare_inner_scores <- function(model, grid, x, y, inner, settings = compare_settings(list(seed = 1L))) {
-  rows <- lapply(sort(unique(inner)), function(fold) {
+  oof <- matrix(NA_real_, length(y), nrow(grid))
+  rows <- list()
+  for (fold in sort(unique(inner))) {
     validate <- inner == fold
     probability <- compare_predict(model, grid, x[!validate, , drop = FALSE], y[!validate],
                                    x[validate, , drop = FALSE], settings)
+    oof[validate, ] <- probability
     failure <- attr(probability, "failure")
     score <- function(metric) {
       ifelse(nzchar(failure), NA_real_,
              apply(probability, 2, function(p) ridge_score(y[validate], p, metric)))
     }
-    data.frame(inner_fold = fold, candidate = grid$candidate, roc_auc = score("roc_auc"),
-               log_loss = score("log_loss"), failure = failure, row.names = NULL)
-  })
-  do.call(rbind, rows)
+    rows[[length(rows) + 1L]] <- data.frame(
+      inner_fold = fold, candidate = grid$candidate, roc_auc = score("roc_auc"),
+      log_loss = score("log_loss"), failure = failure, row.names = NULL)
+  }
+  structure(do.call(rbind, rows), oof = oof)
 }
 
 # probability: output of compare_predict(). used: column index of the setting to use.
@@ -522,6 +530,247 @@ compare_rank <- function(scores, grid, metric, selection) {
   grid
 }
 
+# ---- Probability metrics, calibration, and thresholds ----
+
+# Average precision (AP), defined here as the step-wise area under the precision-recall curve:
+#   AP = sum over distinct scores s, from high to low, of (recall(s) - recall(previous s)) * precision(s),
+# where a subject is called positive when its score is >= s. Subjects that share a score enter
+# together, so AP does not depend on the order of tied rows. AP is NA without positive subjects.
+# y: 0/1 vector. p: probabilities. Returns one row per distinct score (high to low).
+compare_pr_points <- function(y, p) {
+  cut <- sort(unique(p), decreasing = TRUE)
+  tp <- vapply(cut, function(t) sum(y == 1L & p >= t), numeric(1))
+  fp <- vapply(cut, function(t) sum(y == 0L & p >= t), numeric(1))
+  data.frame(threshold = cut, tp = tp, fp = fp, recall = tp / sum(y == 1L),
+             precision = tp / (tp + fp))
+}
+
+compare_average_precision <- function(y, p) {
+  if (!any(y == 1L)) return(NA_real_)
+  points <- compare_pr_points(y, p)
+  sum(diff(c(0, points$recall)) * points$precision)
+}
+
+# y: 0/1 vector. p: probabilities of the positive class. Returns one row: n, n_positive,
+# prevalence (n_positive / n), ROC AUC (NA unless both classes occur), log loss, average
+# precision, and the Brier score (mean squared difference between probability and outcome).
+compare_probability_metrics <- function(y, p) {
+  both <- any(y == 1L) && any(y == 0L)
+  data.frame(
+    n = length(y), n_positive = sum(y), prevalence = mean(y),
+    roc_auc = if (both) ridge_score(y, p, "roc_auc") else NA_real_,
+    log_loss = ridge_score(y, p, "log_loss"),
+    average_precision = compare_average_precision(y, p),
+    brier = mean((p - y)^2)
+  )
+}
+
+# Mean and SD that stay missing, rather than NaN, when nothing is defined.
+compare_mean <- function(x) if (all(is.na(x))) NA_real_ else mean(x, na.rm = TRUE)
+compare_sd <- function(x) if (sum(!is.na(x)) < 2L) NA_real_ else stats::sd(x, na.rm = TRUE)
+
+# y, p: as above. bins: number of equal-width probability bins on [0, 1]. A bin is
+# [lower, upper); the last bin also holds p = 1. Returns one row per bin, empty bins included.
+compare_calibration_bins <- function(y, p, bins) {
+  index <- pmin(floor(p * bins) + 1L, bins)
+  do.call(rbind, lapply(seq_len(bins), function(bin) {
+    keep <- index == bin
+    data.frame(bin = bin, lower = (bin - 1) / bins, upper = bin / bins, n = sum(keep),
+               n_positive = sum(y[keep]),
+               mean_predicted = if (any(keep)) mean(p[keep]) else NA_real_,
+               observed_rate = if (any(keep)) mean(y[keep]) else NA_real_)
+  }))
+}
+
+# num, den: counts. Returns num / den, or NA when the denominator is zero.
+compare_rate <- function(num, den) if (den > 0) num / den else NA_real_
+
+# Rule for probabilities exactly equal to the threshold: a subject is called positive when
+# probability >= threshold, so equality counts as positive. Returns one row of TP, FP, TN, FN,
+# sensitivity, specificity, precision, and balanced accuracy; undefined rates are NA.
+compare_confusion <- function(y, p, threshold) {
+  call <- p >= threshold
+  tp <- sum(call & y == 1L)
+  fp <- sum(call & y == 0L)
+  tn <- sum(!call & y == 0L)
+  fn <- sum(!call & y == 1L)
+  sensitivity <- compare_rate(tp, tp + fn)
+  specificity <- compare_rate(tn, tn + fp)
+  data.frame(TP = tp, FP = fp, TN = tn, FN = fn, sensitivity = sensitivity,
+             specificity = specificity, precision = compare_rate(tp, tp + fp),
+             balanced_accuracy = if (anyNA(c(sensitivity, specificity))) NA_real_ else
+               (sensitivity + specificity) / 2)
+}
+
+# Rule "max_balanced_accuracy". y, p: the fitting data's inner out-of-fold outcomes and
+# probabilities (nothing else is an input). Candidates are the distinct probabilities in p, each
+# used as "positive when probability >= candidate". The candidate with the highest balanced
+# accuracy wins. Ties (within 1e-12) go to the candidate closest to 0.5 (distance rounded to 12
+# digits), and any remaining tie to the smaller candidate.
+compare_choose_threshold <- function(y, p) {
+  if (!any(y == 1L) || !any(y == 0L) || anyNA(p)) {
+    stop("Learning a threshold needs finite inner predictions for both classes.", call. = FALSE)
+  }
+  candidates <- sort(unique(p))
+  balanced <- vapply(candidates, function(t) compare_confusion(y, p, t)$balanced_accuracy,
+                     numeric(1))
+  best <- which(balanced >= max(balanced) - 1e-12)
+  chosen <- best[order(round(abs(candidates[best] - 0.5), 12), candidates[best])[1L]]
+  list(threshold = candidates[chosen], balanced_accuracy = balanced[chosen],
+       n = length(y), n_positive = sum(y))
+}
+
+# spec: analysis list. Returns list(report, rule, fixed, bins).
+#   report_thresholds: FALSE (default) or TRUE. threshold_rule: "fixed" (default) or
+#   "max_balanced_accuracy". threshold: NULL (0.5) or a number in [0, 1]; used by "fixed" only.
+#   calibration_bins: whole number of at least 2 (default 10).
+compare_report_settings <- function(spec) {
+  report <- spec$report_thresholds %||% FALSE
+  rule <- spec$threshold_rule %||% "fixed"
+  # [[ ]] avoids partial matching of threshold to threshold_rule.
+  fixed <- spec[["threshold"]] %||% 0.5
+  bins <- spec$calibration_bins %||% 10L
+  if (!isTRUE(report) && !isFALSE(report)) stop("Set report_thresholds to TRUE or FALSE.")
+  if (length(rule) != 1L || !rule %in% c("fixed", "max_balanced_accuracy")) {
+    stop("Set threshold_rule to \"fixed\" or \"max_balanced_accuracy\".")
+  }
+  if (length(fixed) != 1L || !is.numeric(fixed) || !is.finite(fixed) || fixed < 0 || fixed > 1) {
+    stop("Set threshold to NULL or a probability from 0 to 1.")
+  }
+  if (length(bins) != 1L || !is.numeric(bins) || !is.finite(bins) || bins != floor(bins) || bins < 2) {
+    stop("Set calibration_bins to a whole number of at least 2.")
+  }
+  list(report = report, rule = rule, fixed = as.numeric(fixed), bins = as.integer(bins))
+}
+
+# One row for one model in one scope. The threshold comes from fit_y and fit_p alone (inner
+# out-of-fold outcomes and probabilities of the used setting); new_y and new_p are only scored.
+# scope: "outer_assessment" or "holdout". source: text naming the data behind fit_y and fit_p.
+compare_threshold_row <- function(scope, outer_fold, model, setting, fit_y, fit_p, new_y, new_p,
+                                  reporting, source) {
+  if (reporting$rule == "fixed") {
+    learned <- list(threshold = reporting$fixed, balanced_accuracy = NA_real_,
+                    n = NA_integer_, n_positive = NA_integer_)
+    source <- "none (fixed setting)"
+  } else {
+    learned <- compare_choose_threshold(fit_y, fit_p)
+  }
+  cbind(
+    data.frame(scope = scope, outer_fold = outer_fold, model = model, used_setting = setting,
+               threshold_rule = reporting$rule, threshold = learned$threshold,
+               threshold_data = source, n_threshold_data = learned$n,
+               n_threshold_positive = learned$n_positive,
+               threshold_data_balanced_accuracy = learned$balanced_accuracy,
+               n_scored = length(new_y)),
+    compare_confusion(new_y, new_p, learned$threshold)
+  )
+}
+
+# thresholds: outer-assessment rows from compare_threshold_row(). models: model names.
+# Returns, per model and quantity, the mean and SD of the fold values (undefined folds are
+# skipped and counted) beside the pooled out-of-fold value. Pooled counts are sums over folds
+# and pooled rates come from those sums; with a learned rule each fold has its own threshold.
+compare_threshold_summary <- function(thresholds, models) {
+  quantities <- c("TP", "FP", "TN", "FN", "sensitivity", "specificity", "precision",
+                  "balanced_accuracy")
+  do.call(rbind, lapply(models, function(model) {
+    part <- thresholds[thresholds$model == model, ]
+    total <- colSums(part[c("TP", "FP", "TN", "FN")])
+    pooled <- c(total, sensitivity = compare_rate(total[["TP"]], total[["TP"]] + total[["FN"]]),
+                specificity = compare_rate(total[["TN"]], total[["TN"]] + total[["FP"]]),
+                precision = compare_rate(total[["TP"]], total[["TP"]] + total[["FP"]]))
+    pooled <- c(pooled, balanced_accuracy = mean(pooled[c("sensitivity", "specificity")]))
+    data.frame(
+      model = model, threshold_rule = part$threshold_rule[1], quantity = quantities,
+      n_outer_folds = nrow(part),
+      n_folds_defined = vapply(quantities, function(q) sum(!is.na(part[[q]])), integer(1)),
+      mean_of_fold_values = vapply(quantities, function(q) compare_mean(part[[q]]), numeric(1)),
+      sd_of_fold_values = vapply(quantities, function(q) compare_sd(part[[q]]), numeric(1)),
+      pooled_out_of_fold = unname(pooled[quantities]),
+      evidence = "Model-comparison evidence (outer assessment folds).", row.names = NULL
+    )
+  }))
+}
+
+# outer_scores: per-fold scores. predictions: pooled outer predictions. models: names.
+# Returns per model and probability metric the mean of the fold scores and the value on all
+# out-of-fold predictions pooled. The pooled value is a different quantity: it mixes folds fitted
+# on different training sets and weights subjects, not folds, equally.
+compare_metric_summary <- function(outer_scores, predictions, models) {
+  quantities <- c("roc_auc", "log_loss", "average_precision", "brier", "prevalence")
+  do.call(rbind, lapply(models, function(model) {
+    part <- outer_scores[outer_scores$model == model, ]
+    held <- predictions[predictions$model == model, ]
+    pooled <- compare_probability_metrics(held$observed, held$probability)
+    data.frame(
+      model = model, metric = quantities, n_outer_folds = nrow(part),
+      n_folds_defined = vapply(quantities, function(q) sum(!is.na(part[[q]])), integer(1)),
+      mean_of_fold_scores = vapply(quantities, function(q) compare_mean(part[[q]]), numeric(1)),
+      sd_of_fold_scores = vapply(quantities, function(q) compare_sd(part[[q]]), numeric(1)),
+      min_fold_score = vapply(quantities, function(q) suppressWarnings(min(part[[q]], na.rm = TRUE)), numeric(1)),
+      max_fold_score = vapply(quantities, function(q) suppressWarnings(max(part[[q]], na.rm = TRUE)), numeric(1)),
+      pooled_out_of_fold = unname(unlist(pooled[quantities])),
+      evidence = "Model-comparison evidence (outer assessment folds).", row.names = NULL
+    )
+  }))
+}
+
+# predictions: data frame with model, observed, probability. models: names. bins: bin count.
+# scope: label stored in the table. Returns binned calibration for each model.
+compare_calibration_table <- function(predictions, models, bins, scope) {
+  do.call(rbind, lapply(models, function(model) {
+    part <- predictions[predictions$model == model, ]
+    cbind(scope = scope, model = model, compare_calibration_bins(part$observed, part$probability, bins))
+  }))
+}
+
+# predictions: model, observed, probability. models: names. title: names the evidence shown.
+# Returns a precision-recall plot per model with a dashed prevalence baseline.
+compare_pr_plot <- function(predictions, models, title) {
+  curves <- do.call(rbind, lapply(models, function(model) {
+    part <- predictions[predictions$model == model, ]
+    points <- compare_pr_points(part$observed, part$probability)
+    data.frame(model = model, recall = c(0, points$recall),
+               precision = c(points$precision[1], points$precision))
+  }))
+  baseline <- data.frame(model = models, prevalence = vapply(models, function(model) {
+    mean(predictions$observed[predictions$model == model])
+  }, numeric(1)))
+  curves$model <- factor(curves$model, levels = models)
+  baseline$model <- factor(baseline$model, levels = models)
+  ggplot2::ggplot(curves, ggplot2::aes(recall, precision)) +
+    ggplot2::geom_hline(data = baseline, ggplot2::aes(yintercept = prevalence),
+                        linetype = "dashed", color = "grey40") +
+    ggplot2::geom_step(direction = "vh") +
+    ggplot2::facet_wrap(ggplot2::vars(model)) +
+    ggplot2::coord_cartesian(xlim = c(0, 1), ylim = c(0, 1)) +
+    ggplot2::theme_bw(base_size = 11) +
+    ggplot2::labs(x = "Recall", y = "Precision", title = title,
+                  caption = "Dashed line: prevalence (precision of a no-skill classifier).") +
+    ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0),
+                   plot.title = ggplot2::element_text(size = 10))
+}
+
+# bins: output of compare_calibration_table(). title: names the evidence shown.
+# Returns observed rate against mean predicted probability for non-empty bins; labels are bin counts.
+compare_calibration_plot <- function(bins, models, title) {
+  bins <- bins[bins$n > 0L, ]
+  bins$model <- factor(bins$model, levels = models)
+  ggplot2::ggplot(bins, ggplot2::aes(mean_predicted, observed_rate)) +
+    ggplot2::geom_abline(intercept = 0, slope = 1, linetype = "dashed", color = "grey40") +
+    ggplot2::geom_line(color = "grey60") +
+    ggplot2::geom_point() +
+    ggplot2::geom_text(ggplot2::aes(label = n), vjust = -0.9, size = 3) +
+    ggplot2::facet_wrap(ggplot2::vars(model)) +
+    ggplot2::coord_cartesian(xlim = c(0, 1), ylim = c(-0.05, 1.1)) +
+    ggplot2::theme_bw(base_size = 11) +
+    ggplot2::labs(x = "Mean predicted probability in bin", y = "Observed positive rate",
+                  title = title,
+                  caption = "Numbers are subjects per bin. Dashed line: perfect calibration.") +
+    ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0),
+                   plot.title = ggplot2::element_text(size = 10))
+}
+
 # ---- Run the comparison ----
 
 # grid: candidates of one model. used: row index. Returns one row of used_<parameter>
@@ -560,6 +809,7 @@ run_classification_compare <- function(path, spec) {
   settings <- compare_settings(spec)
   models <- names(grids)
   overrides <- compare_overrides(spec, grids)
+  reporting <- compare_report_settings(spec)
   reason_for <- function(model) if (is.null(overrides[[model]])) "" else overrides[[model]]$reason
 
   # Strata: outcome, or site by outcome.
@@ -580,7 +830,7 @@ run_classification_compare <- function(path, spec) {
   subject <- function(rows) input$id[rows]
 
   inner_tables <- score_tables <- summary_tables <- selected_tables <- list()
-  prediction_tables <- list()
+  prediction_tables <- threshold_tables <- list()
   for (split in seq_len(outer_folds)) {
     training <- which(outer != 0L & outer != split)
     assessment <- which(outer == split)
@@ -592,6 +842,8 @@ run_classification_compare <- function(path, spec) {
       grid <- grids[[model]]
       scores <- compare_inner_scores(model, grid, input$x[training, , drop = FALSE],
                                      input$y[training], inner, settings)
+      inner_oof <- attr(scores, "oof")
+      attr(scores, "oof") <- NULL
       ranked <- compare_rank(scores, grid, spec$metric, spec$selection)
       recommended <- which(ranked$recommended)
       used <- if (is.null(overrides[[model]])) recommended else overrides[[model]]$row
@@ -601,6 +853,13 @@ run_classification_compare <- function(path, spec) {
                                      settings)
       probability <- compare_used_probability(probability, grid, used,
                                               paste("outer fold", split, "refit"))
+      if (reporting$report) {
+        # The threshold uses the inner out-of-fold predictions of this outer training set only.
+        threshold_tables[[length(threshold_tables) + 1L]] <- compare_threshold_row(
+          "outer_assessment", split, model, grid$candidate[used],
+          input$y[training], inner_oof[, used], input$y[assessment], probability, reporting,
+          sprintf("inner out-of-fold predictions in outer training set %d (setting used)", split))
+      }
       key <- data.frame(outer_fold = split, model = model)
       score_tables[[length(score_tables) + 1L]] <- cbind(key, scores)
       summary_tables[[length(summary_tables) + 1L]] <- cbind(key, ranked[compare_summary_columns])
@@ -623,15 +882,18 @@ run_classification_compare <- function(path, spec) {
   predictions <- bind(prediction_tables)
   outer_scores <- bind(lapply(split(predictions, list(predictions$outer_fold, predictions$model),
                                     drop = TRUE), function(part) {
-    data.frame(outer_fold = part$outer_fold[1], model = part$model[1], n_assessed = nrow(part),
-               n_positive = sum(part$observed),
-               roc_auc = ridge_score(part$observed, part$probability, "roc_auc"),
-               log_loss = ridge_score(part$observed, part$probability, "log_loss"))
+    metrics <- compare_probability_metrics(part$observed, part$probability)
+    cbind(data.frame(outer_fold = part$outer_fold[1], model = part$model[1], n_assessed = nrow(part)),
+          metrics[c("n_positive", "roc_auc", "log_loss", "prevalence", "average_precision", "brier")])
   }))
   outer_scores <- outer_scores[order(match(outer_scores$model, models), outer_scores$outer_fold), ]
   row.names(outer_scores) <- NULL
   comparison <- compare_models_table(outer_scores, models, spec$metric)
   differences <- compare_paired_differences(outer_scores, models, spec$metric)
+  metric_summary <- compare_metric_summary(outer_scores, predictions, models)
+  outer_calibration <- compare_calibration_table(predictions, models, reporting$bins,
+                                                 "outer_assessment_pooled_out_of_fold")
+  outer_thresholds <- if (reporting$report) bind(threshold_tables)
 
   # Optional holdout: tune the chosen family on all development rows, refit, evaluate.
   holdout_tables <- NULL
@@ -641,6 +903,8 @@ run_classification_compare <- function(path, spec) {
     inner <- stratified_folds(strata[development], inner_folds, spec$seed + 2L + outer_folds)
     scores <- compare_inner_scores(chosen, grid, input$x[development, , drop = FALSE],
                                    input$y[development], inner, settings)
+    development_oof <- attr(scores, "oof")
+    attr(scores, "oof") <- NULL
     ranked <- compare_rank(scores, grid, spec$metric, spec$selection)
     recommended <- which(ranked$recommended)
     used <- if (is.null(overrides[[chosen]])) recommended else overrides[[chosen]]$row
@@ -648,6 +912,14 @@ run_classification_compare <- function(path, spec) {
     probability <- compare_predict(chosen, grid, input$x[development, , drop = FALSE],
                                    input$y[development], input$x[test, , drop = FALSE], settings)
     probability <- compare_used_probability(probability, grid, used, "holdout refit")
+    holdout_scored <- data.frame(model = chosen, observed = input$y[test], probability = probability)
+    holdout_probability <- compare_probability_metrics(input$y[test], probability)
+    holdout_calibration <- compare_calibration_table(holdout_scored, chosen, reporting$bins,
+                                                     "holdout")
+    holdout_thresholds <- if (reporting$report) compare_threshold_row(
+      "holdout", NA_integer_, chosen, grid$candidate[used], input$y[development],
+      development_oof[, used], input$y[test], probability, reporting,
+      "development cross-validation (inner out-of-fold) predictions of the setting used")
     holdout_tables <- list(
       holdout_tuning_folds = data.frame(subject_id = subject(development), inner_fold = inner),
       holdout_candidate_scores = cbind(model = chosen, scores),
@@ -661,9 +933,14 @@ run_classification_compare <- function(path, spec) {
         used_setting = grid$candidate[used], override = !is.null(overrides[[chosen]]),
         override_reason = reason_for(chosen),
         n_holdout = length(test), n_positive = sum(input$y[test]),
-        roc_auc = ridge_score(input$y[test], probability, "roc_auc"),
-        log_loss = ridge_score(input$y[test], probability, "log_loss")
-      )
+        roc_auc = holdout_probability$roc_auc, log_loss = holdout_probability$log_loss,
+        prevalence = holdout_probability$prevalence,
+        average_precision = holdout_probability$average_precision,
+        brier = holdout_probability$brier,
+        evidence = "Holdout: single evaluation, not used for tuning or model choice."
+      ),
+      holdout_calibration_bins = holdout_calibration,
+      holdout_thresholds = holdout_thresholds
     )
   }
 
@@ -680,27 +957,50 @@ run_classification_compare <- function(path, spec) {
     used_for_tuning = c(TRUE, FALSE, if (any(holdout)) FALSE),
     used_for_model_family_comparison = c(FALSE, TRUE, if (any(holdout)) FALSE)
   )
+  threshold_output <- NULL
+  if (reporting$report) {
+    threshold_output <- list(
+      outer_thresholds = outer_thresholds,
+      outer_threshold_summary = compare_threshold_summary(outer_thresholds, models)
+    )
+  }
   tables <- c(
     list(
       model_comparison = comparison, paired_differences = differences,
-      outer_scores = outer_scores, selected_settings = bind(selected_tables),
+      outer_scores = outer_scores, probability_metrics = metric_summary,
+      selected_settings = bind(selected_tables),
       candidate_summary = bind(summary_tables), candidate_scores = bind(score_tables),
-      outer_predictions = predictions, outer_folds = fold_assignments,
-      inner_folds = bind(inner_tables), metric_data = metric_data
+      outer_predictions = predictions, outer_calibration_bins = outer_calibration,
+      outer_folds = fold_assignments, inner_folds = bind(inner_tables), metric_data = metric_data
     ),
-    holdout_tables
+    threshold_output,
+    Filter(Negate(is.null), holdout_tables)
   )
+
+  figures <- list(
+    precision_recall = compare_pr_plot(predictions, models,
+      "Outer assessment: out-of-fold predictions pooled across folds (model-comparison evidence)"),
+    calibration = compare_calibration_plot(outer_calibration, models,
+      "Outer assessment: out-of-fold predictions pooled across folds (model-comparison evidence)")
+  )
+  if (any(holdout)) {
+    holdout_title <- sprintf("Holdout: %s, n = %d (single evaluation; model chosen from outer scores)",
+                             chosen, length(test))
+    figures$holdout_precision_recall <- compare_pr_plot(holdout_scored, chosen, holdout_title)
+    figures$holdout_calibration <- compare_calibration_plot(holdout_calibration, chosen, holdout_title)
+  }
 
   caption <- paste("Outer assessment scores are model-comparison evidence. If a model family",
                    "is chosen from them, the best score is not an independent evaluation.")
   list(
     tables = tables,
     plot = compare_plot(outer_scores, models, spec$metric, caption),
+    figures = figures,
     annotation = caption,
     summary_only = c("outer_folds", "inner_folds", "candidate_scores", "outer_predictions",
                      "holdout_predictions", "holdout_tuning_folds", "holdout_candidate_scores"),
     methods = compare_methods(spec, input, grids, overrides, outer, holdout, stratified_by,
-                              comparison, tables$holdout_metrics)
+                              comparison, tables$holdout_metrics, reporting)
   )
 }
 
@@ -769,7 +1069,7 @@ compare_plot <- function(outer_scores, models, metric, caption) {
 
 # Returns the methods draft as paragraphs separated by blank lines.
 compare_methods <- function(spec, input, grids, overrides, outer, holdout, stratified_by,
-                            comparison, holdout_metrics) {
+                            comparison, holdout_metrics, reporting) {
   direction <- if (spec$metric == "log_loss") "smaller" else "larger"
   metric_name <- c(roc_auc = "ROC AUC", log_loss = "log loss")[[spec$metric]]
   rule <- c(best_mean = "best mean inner-fold score",
@@ -841,11 +1141,39 @@ compare_methods <- function(spec, input, grids, overrides, outer, holdout, strat
       "A separate holdout of %d subjects was set aside before any fitting and was not used for",
       "tuning or model-family selection. The family chosen from outer scores (%s) was tuned by",
       "inner folds on all development subjects, refit, and evaluated once on the holdout",
-      "(ROC AUC %.3f, log loss %.3f)."),
+      "(ROC AUC %.3f, log loss %.3f, average precision %.3f, Brier score %.3f; prevalence %.3f)."),
       holdout_metrics$n_holdout, holdout_metrics$model, holdout_metrics$roc_auc,
-      holdout_metrics$log_loss)
+      holdout_metrics$log_loss, holdout_metrics$average_precision, holdout_metrics$brier,
+      holdout_metrics$prevalence)
+  }
+  probability_text <- sprintf(paste(
+    "Each outer fold and the holdout were also scored by average precision (the area under the",
+    "step-wise precision-recall curve, summing the gain in recall times the precision at each distinct",
+    "score; subjects with equal scores enter together), positive-class prevalence, and the Brier",
+    "score. Fold-level values are reported with their mean and SD across outer folds; the same",
+    "measures on all out-of-fold predictions pooled are labeled pooled_out_of_fold and are a",
+    "different quantity. Calibration uses %d equal-width probability bins on the pooled out-of-fold",
+    "predictions (and on the holdout). These measures do not affect model ranking, which uses %s."),
+    reporting$bins, metric_name)
+  threshold_text <- ""
+  if (reporting$report) {
+    how <- if (reporting$rule == "fixed") {
+      sprintf("a fixed probability threshold of %g", reporting$fixed)
+    } else {
+      paste("a threshold learned in each outer training set (and, for the holdout, on the development",
+            "subjects) as the observed inner out-of-fold probability that maximized balanced accuracy;",
+            "ties went to the value closest to 0.5, then to the smaller value. Assessment and holdout",
+            "subjects were never used to choose it")
+    }
+    threshold_text <- sprintf(paste(
+      "Classes were called with %s. A subject was called positive when its probability was greater",
+      "than or equal to the threshold, so a probability exactly at the threshold is positive.",
+      "TP, FP, TN, FN, sensitivity, specificity, precision, and balanced accuracy were computed per",
+      "outer fold and for the holdout; a rate with a zero denominator is missing and balanced",
+      "accuracy is missing if either of its rates is."), how)
   }
   notes <- if (is.null(spec$notes)) "" else spec$notes
-  paragraphs <- c(design, preprocessing, selection, override_text, evidence, holdout_text, notes)
+  paragraphs <- c(design, preprocessing, selection, override_text, evidence, probability_text,
+                  threshold_text, holdout_text, notes)
   paste(paragraphs[nzchar(paragraphs)], collapse = "\n\n")
 }

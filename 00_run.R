@@ -287,6 +287,9 @@ study <- list(
     #   list(ridge = list(lambda = 10, reason = "Fixed penalty set before analysis")),
     #   list(elastic_net = list(alpha = 0.5, lambda = 0.1, reason = "...")),
     #   list(pca_lda = list(components = 2, reason = "...")). Each value must be in its grid.
+    # calibration_bins: whole number of at least 2 (default 10); equal-width probability bins.
+    # report_thresholds: FALSE (default) or TRUE; adds confusion counts and rates per outer fold
+    #   and for the holdout. Ranking still uses metric. See classification_compare_extended.
     classification_compare = list(
       data = "classification", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
       method = "classification_compare", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
@@ -321,6 +324,12 @@ study <- list(
     # overrides use each model's parameter names, e.g.
     #   list(decision_tree = list(cp = 0.05, maxdepth = 2, reason = "..."))
     #   list(neural_network = list(hidden_units = 2, decay = 0.1, reason = "...")).
+    # report_thresholds: TRUE adds TP, FP, TN, FN, sensitivity, specificity, precision, and
+    #   balanced accuracy at a probability threshold (positive when probability >= threshold).
+    # threshold_rule: "fixed" (default) uses threshold; "max_balanced_accuracy" learns it inside each
+    #   outer split from inner out-of-fold predictions (holdout: from development predictions only).
+    # threshold: NULL (0.5) or a probability from 0 to 1; ignored by "max_balanced_accuracy".
+    # calibration_bins: whole number of at least 2 (default 10).
     classification_compare_extended = list(
       data = "classification", # Options: "endpoint", "visits", "classification", "responders", "paired_binary", "regression", "method_comparison".
       method = "classification_compare", # Options: "one_way_anova", "kruskal_dunn", "wilcoxon_rank_sum", "paired_t_test", "wilcoxon_signed_rank", "welch_t_test", "welch_anova", "fisher_exact", "mcnemar_exact", "spearman_correlation", "pearson_correlation", "bland_altman", "linear_regression", "logistic_regression", "chi_square_independence", "repeated_measures", "ridge_logistic", "classification_compare".
@@ -334,6 +343,10 @@ study <- list(
       forest_mtry = c(1, 2), forest_trees = 100L, threads = 1L,
       boost_max_depth = c(2, 3), boost_learning_rate = c(0.1, 0.3), boost_nrounds = c(20, 40),
       nn_hidden_units = c(2, 4), nn_decay = c(0.1, 0.01), nn_maxit = 500L,
+      report_thresholds = TRUE,
+      threshold_rule = "max_balanced_accuracy", # Options: "fixed", "max_balanced_accuracy".
+      threshold = 0.5, # Used only by "fixed".
+      calibration_bins = 5L,
       metric = "roc_auc",
       selection = "best_mean",
       overrides = NULL,

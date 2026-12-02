@@ -51,6 +51,9 @@ write_study_report <- function(title, path, timestamp, records) {
       tables,
       tags$figure(image("figure.png", paste(name, "analysis figure")),
                   if (!is.null(record$annotation)) tags$figcaption(record$annotation)),
+      lapply(names(record$figures), function(figure) {
+        tags$figure(image(paste0(figure, ".png"), gsub("_", " ", figure)))
+      }),
       if (!is.null(record$diagnostic)) tags$div(
         tags$h3("Model diagnostics"),
         tags$p("Inspect residuals against fitted values for systematic patterns and unequal spread."),

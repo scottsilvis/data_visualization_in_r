@@ -1228,6 +1228,9 @@ stopifnot(is.character(duplicate), grepl("Repeated observation keys", duplicate,
 # ---- Check the Git baseline ----
 
 # Use a scratch checkout so this test cannot tag the template itself.
+# Precision-recall, calibration, and threshold checks live in their own focused script.
+source("tests/check_classification_evaluation.R")
+
 check_git_baseline <- function() {
   original_directory <- getwd()
   checkout <- tempfile("study-git-")

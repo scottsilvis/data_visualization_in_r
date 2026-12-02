@@ -110,6 +110,11 @@ run_study <- function(study, analyses = names(study$analyses)) {
       }
       ggplot2::ggsave(file.path(folder, "figure.png"), result$plot,
                       device = ragg::agg_png, width = 6.5, height = 4.5, dpi = 300)
+      # Optional named list of extra ggplots, written as <name>.png beside figure.png.
+      for (figure in names(result$figures)) {
+        ggplot2::ggsave(file.path(folder, paste0(figure, ".png")), result$figures[[figure]],
+                        device = ragg::agg_png, width = 6.5, height = 4.5, dpi = 300)
+      }
       if (!is.null(result$diagnostic)) {
         ggplot2::ggsave(file.path(folder, "residuals.png"), result$diagnostic,
                         device = ragg::agg_png, width = 6.5, height = 4.5, dpi = 150)
