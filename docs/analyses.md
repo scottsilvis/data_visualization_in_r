@@ -2,43 +2,9 @@
 
 ## Start with your study question
 
-```mermaid
-flowchart TD
-    Q{"What do you want to learn?"}
-    Q -->|"Compare groups or visits"| O{"What kind of outcome?"}
-    Q -->|"Relate two measurements"| R{"Association or agreement?"}
-    Q -->|"Adjust for other variables"| J{"What kind of outcome?"}
-    Q -->|"Predict a binary outcome"| P["Ridge tuning or classifier comparison"]
+[![Analysis decision map organized by study question, data and design, and method to consider.](images/analysis-map.svg)](images/analysis-map.svg)
 
-    O -->|"Numeric"| D{"Who contributed the measurements?"}
-    O -->|"Categorical"| C{"Independent or paired?"}
-    D -->|"Different subjects"| I["Independent numeric groups"]
-    D -->|"Same subjects at two visits"| A["Paired t-test or signed-rank"]
-    D -->|"Repeated visits with group and time effects"| M["Repeated-measures mixed model"]
-    C -->|"Independent"| F["Fisher exact or chi-square"]
-    C -->|"Same subjects, binary outcome at two visits"| N["Exact McNemar"]
-
-    R -->|"Linear or monotonic association"| S["Pearson or Spearman"]
-    R -->|"Agreement in the same units"| B["Bland–Altman"]
-    J -->|"Numeric"| L["Linear regression"]
-    J -->|"Binary"| G["Logistic regression"]
-```
-
-For independent numeric groups, use this second map. Start by deciding
-whether the study question concerns **means** or **rank distributions**.
-
-```mermaid
-flowchart TD
-    A{"What should the comparison describe?"}
-    A -->|"Means"| M{"How many groups?"}
-    A -->|"Rank distributions"| R{"How many groups?"}
-    M -->|"Two"| T["Welch t-test"]
-    M -->|"Three or more"| G{"Which result do you need?"}
-    G -->|"Omnibus with unequal variances"| W["Welch ANOVA"]
-    G -->|"Pairwise mean differences with common variance"| H["One-way ANOVA and Tukey"]
-    R -->|"Two"| X["Wilcoxon rank-sum"]
-    R -->|"Three or more"| Y["Kruskal–Wallis and Dunn"]
-```
+[Open the full-size SVG](images/analysis-map.svg) · [Editable diagram for diagrams.net](images/analysis-map.drawio)
 
 Use the linked methods below to confirm the data roles, assumptions, and
 settings. A method's assumptions depend on its model and study design.
