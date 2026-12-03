@@ -1,0 +1,134 @@
+<svg role="img" aria-labelledby="diagram-title diagram-description" width="604pt" height="591pt"
+ viewBox="0.00 0.00 604.06 590.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title id="diagram-title">Exact McNemar test</title>
+<desc id="diagram-description">Visits CSV with binary outcome → Select group and two visits. Select group and two visits → Match by subject ID. Match by subject ID → Exclude incomplete pairs and count them. Match by subject ID → Paired 2x2 table. Paired 2x2 table → Count discordant pairs by direction. Count discordant pairs by direction → Any discordant pairs?. Any discordant pairs? → Report test not computed. Any discordant pairs? → binom.test, p = 0.5, two-sided. Report test not computed → Tables, CSV and report. binom.test, p = 0.5, two-sided → Tables, CSV and report.</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 573.28)">
+<title>flow</title>
+<polygon fill="#ffffff" stroke="transparent" points="-17.28,17.28 -17.28,-573.28 586.78,-573.28 586.78,17.28 -17.28,17.28"/>
+<text text-anchor="middle" x="123" y="-532.8" font-family="Liberation Sans Bold" font-size="24.00" fill="#172744">Exact McNemar test</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#087f68" stroke="#087f68" stroke-width="1.25" d="M245,-522C245,-522 18,-522 18,-522 12,-522 6,-516 6,-510 6,-510 6,-498 6,-498 6,-492 12,-486 18,-486 18,-486 245,-486 245,-486 251,-486 257,-492 257,-498 257,-498 257,-510 257,-510 257,-516 251,-522 245,-522"/>
+<text text-anchor="middle" x="131.5" y="-500.2" font-family="Liberation Sans" font-size="16.00" fill="#ffffff">Visits CSV with binary outcome</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M229,-459C229,-459 34,-459 34,-459 28,-459 22,-453 22,-447 22,-447 22,-435 22,-435 22,-429 28,-423 34,-423 34,-423 229,-423 229,-423 235,-423 241,-429 241,-435 241,-435 241,-447 241,-447 241,-453 235,-459 229,-459"/>
+<text text-anchor="middle" x="131.5" y="-437.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Select group and two visits</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M131.5,-485.68C131.5,-479.58 131.5,-472.6 131.5,-466.04"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="133.78,-465.65 131.5,-459.15 129.23,-465.65 133.78,-465.65"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M204,-396C204,-396 59,-396 59,-396 53,-396 47,-390 47,-384 47,-384 47,-372 47,-372 47,-366 53,-360 59,-360 59,-360 204,-360 204,-360 210,-360 216,-366 216,-372 216,-372 216,-384 216,-384 216,-390 210,-396 204,-396"/>
+<text text-anchor="middle" x="131.5" y="-374.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Match by subject ID</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M131.5,-422.68C131.5,-416.58 131.5,-409.6 131.5,-403.04"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="133.78,-402.65 131.5,-396.15 129.23,-402.65 133.78,-402.65"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#edf9f5" stroke="#087f68" stroke-width="1.25" d="M227,-333C227,-333 12,-333 12,-333 6,-333 0,-327 0,-321 0,-321 0,-293 0,-293 0,-287 6,-281 12,-281 12,-281 227,-281 227,-281 233,-281 239,-287 239,-293 239,-293 239,-321 239,-321 239,-327 233,-333 227,-333"/>
+<text text-anchor="middle" x="119.5" y="-312.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Exclude incomplete pairs and</text>
+<text text-anchor="middle" x="119.5" y="-294.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">count them</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M128.53,-359.94C127.48,-353.9 126.26,-346.88 125.07,-340"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="127.24,-339.22 123.88,-333.2 122.76,-340 127.24,-339.22"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M389.5,-325C389.5,-325 269.5,-325 269.5,-325 263.5,-325 257.5,-319 257.5,-313 257.5,-313 257.5,-301 257.5,-301 257.5,-295 263.5,-289 269.5,-289 269.5,-289 389.5,-289 389.5,-289 395.5,-289 401.5,-295 401.5,-301 401.5,-301 401.5,-313 401.5,-313 401.5,-319 395.5,-325 389.5,-325"/>
+<text text-anchor="middle" x="329.5" y="-303.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Paired 2x2 table</text>
+</g>
+<!-- C&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M180.44,-359.94C208.88,-350.03 244.8,-337.52 274.25,-327.25"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="275.04,-329.39 280.43,-325.1 273.55,-325.09 275.04,-329.39"/>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M422.5,-254C422.5,-254 236.5,-254 236.5,-254 230.5,-254 224.5,-248 224.5,-242 224.5,-242 224.5,-214 224.5,-214 224.5,-208 230.5,-202 236.5,-202 236.5,-202 422.5,-202 422.5,-202 428.5,-202 434.5,-208 434.5,-214 434.5,-214 434.5,-242 434.5,-242 434.5,-248 428.5,-254 422.5,-254"/>
+<text text-anchor="middle" x="329.5" y="-233.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Count discordant pairs by</text>
+<text text-anchor="middle" x="329.5" y="-215.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">direction</text>
+</g>
+<!-- E&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M329.5,-288.91C329.5,-280.63 329.5,-270.41 329.5,-260.78"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="331.78,-260.73 329.5,-254.23 327.23,-260.73 331.78,-260.73"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#edf9f5" stroke="#087f68" stroke-width="1.25" d="M409,-175C409,-175 250,-175 250,-175 244,-175 238,-169 238,-163 238,-163 238,-151 238,-151 238,-145 244,-139 250,-139 250,-139 409,-139 409,-139 415,-139 421,-145 421,-151 421,-151 421,-163 421,-163 421,-169 415,-175 409,-175"/>
+<text text-anchor="middle" x="329.5" y="-153.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Any discordant pairs?</text>
+</g>
+<!-- F&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M329.5,-201.7C329.5,-195.26 329.5,-188.36 329.5,-181.99"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="331.78,-181.83 329.5,-175.33 327.23,-181.83 331.78,-181.83"/>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M301.5,-99C301.5,-99 117.5,-99 117.5,-99 111.5,-99 105.5,-93 105.5,-87 105.5,-87 105.5,-75 105.5,-75 105.5,-69 111.5,-63 117.5,-63 117.5,-63 301.5,-63 301.5,-63 307.5,-63 313.5,-69 313.5,-75 313.5,-75 313.5,-87 313.5,-87 313.5,-93 307.5,-99 301.5,-99"/>
+<text text-anchor="middle" x="209.5" y="-77.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Report test not computed</text>
+</g>
+<!-- G&#45;&gt;H -->
+<g id="edge7" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M301.67,-138.84C284.1,-128 261.31,-113.95 242.78,-102.52"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="243.91,-100.55 237.18,-99.07 241.52,-104.42 243.91,-100.55"/>
+<text text-anchor="middle" x="289" y="-115.6" font-family="Liberation Sans Bold" font-size="13.00" fill="#172744">no</text>
+</g>
+<!-- I -->
+<g id="node9" class="node">
+<title>I</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M557.5,-99C557.5,-99 343.5,-99 343.5,-99 337.5,-99 331.5,-93 331.5,-87 331.5,-87 331.5,-75 331.5,-75 331.5,-69 337.5,-63 343.5,-63 343.5,-63 557.5,-63 557.5,-63 563.5,-63 569.5,-69 569.5,-75 569.5,-75 569.5,-87 569.5,-87 569.5,-93 563.5,-99 557.5,-99"/>
+<text text-anchor="middle" x="450.5" y="-77.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">binom.test, p = 0.5, two&#45;sided</text>
+</g>
+<!-- G&#45;&gt;I -->
+<g id="edge8" class="edge">
+<title>G&#45;&gt;I</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M357.56,-138.84C375.28,-128 398.26,-113.95 416.94,-102.52"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="418.23,-104.4 422.59,-99.07 415.86,-100.52 418.23,-104.4"/>
+<text text-anchor="middle" x="412" y="-115.6" font-family="Liberation Sans Bold" font-size="13.00" fill="#172744">yes</text>
+</g>
+<!-- J -->
+<g id="node10" class="node">
+<title>J</title>
+<path fill="#edf9f5" stroke="#087f68" stroke-width="1.25" d="M414,-36C414,-36 245,-36 245,-36 239,-36 233,-30 233,-24 233,-24 233,-12 233,-12 233,-6 239,0 245,0 245,0 414,0 414,0 420,0 426,-6 426,-12 426,-12 426,-24 426,-24 426,-30 420,-36 414,-36"/>
+<text text-anchor="middle" x="329.5" y="-14.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Tables, CSV and report</text>
+</g>
+<!-- H&#45;&gt;J -->
+<g id="edge9" class="edge">
+<title>H&#45;&gt;J</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M243.25,-62.85C257.81,-55.44 274.95,-46.73 290.09,-39.03"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="291.24,-41 296.01,-36.03 289.18,-36.94 291.24,-41"/>
+</g>
+<!-- I&#45;&gt;J -->
+<g id="edge10" class="edge">
+<title>I&#45;&gt;J</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M416.47,-62.85C401.79,-55.44 384.51,-46.73 369.24,-39.03"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="370.1,-36.92 363.27,-36.03 368.05,-40.98 370.1,-36.92"/>
+</g>
+</g>
+</svg>

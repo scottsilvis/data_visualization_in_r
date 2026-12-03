@@ -1,78 +1,79 @@
-# Scientific Data Visualization in R (ggplot2)
+# [Study title]
 
-A lightweight, publication-focused R workflow for loading data, creating analysis-ready objects, and generating consistent ggplot2 figures for manuscripts, posters, and reports.
-
-## Goals
-- Reproducible figure generation (same inputs → same outputs)
-- Consistent styling across plots (fonts, sizes, themes, colors)
-- Script-per-figure-type so it’s easy to reuse and extend
+[Author names]
 
 ---
+
+This repository contains the analysis code for [study or manuscript title].
+The analyses evaluate [primary research question] in [study population or
+experimental system].
+
+## Project Overview
+
+- **Objective** — [State the primary question or hypothesis.]
+- **Study design** — [Describe the experimental unit, groups, and measurement schedule.]
+- **Outcomes** — [Name the primary outcome and any secondary outcomes.]
+- **Planned analyses** — [Summarize the statistical comparisons or prediction tasks and the outputs they support.]
 
 ## Repository Structure
 
-```
+```text
 .
-├─ data/
-│ ├─ raw/ # original, immutable exports (csv/xlsx/etc.)
-│ └─ processed/ # derived data (optional; keep small)
-├─ figs/
-│ ├─ draft/ # quick iter plots
-│ └─ final/ # publication-ready exports
-├─ r/
-│ ├─ 00_setup.R # packages, theme, global helpers
-│ ├─ 01_load_data.R # data input + assignment
-│ ├─ plot_scatter.R
-│ ├─ plot_line.R
-│ ├─ plot_bar.R
-│ ├─ plot_box_violin.R
-│ ├─ plot_hist_density.R
-│ ├─ plot_heatmap.R
-│ └─ plot_facets.R
-└─ README.md
-```
----
-
-## Quick Start
-
-1. Put your raw exports in `data/raw/` (e.g., `data/raw/experiment.csv`)
-
-2. Run setup + load:
-
-```r
-source("R/00_setup.R")
-source("R/01_load_data.R")
+├── 00_run.R         Study datasets, methods, and analysis settings
+├── Study.Rproj      RStudio project
+├── data/            Input layouts and synthetic example datasets
+├── r/               Analysis methods and report generation
+├── docs/            Method guides and workflow diagrams
+├── tests/           Automated software checks
+├── test/            Standalone example data generator
+└── figs/            Standalone figure output
 ```
 
-3. Generate plots (examples):
+## Data
 
-```r
-source("R/plot_scatter.R")
-source("R/plot_line.R")
-```
----
+[Describe the datasets used by the configured analyses. For each dataset,
+give its source, explain what one row represents, and note any access
+restrictions or preprocessing.]
 
-## Conventions
+| Dataset | Unit of observation | Key variables | Used in |
+| --- | --- | --- | --- |
+| [Dataset name or path] | [Subject, subject and visit, or other unit] | [ID, groups, outcomes, and covariates] | [Analysis name in `00_run.R`] |
 
-- Keep data/raw/ immutable; don’t edit files in place.
-- Do all cleanup/reshaping in R/01_load_data.R.
-- Save “final” figures in figs/final/ with fixed size + DPI.
+The template includes [synthetic example datasets](data/examples/README.md).
+See the [data guide](data/README.md) for input layouts. Private study inputs
+can live in the Git-ignored `data/local/` folder.
 
----
+## Analysis Workflow
 
-## Export Recommendations (Publication)
+### 1. [Primary analysis]
 
--- Raster: PNG at 300–600 DPI
--- Vector: PDF or SVG for Illustrator/Inkscape
--- Use consistent units (inches) and a fixed theme
+[Describe which dataset is used, which groups or measurements are compared,
+and what the analysis estimates. Name the table or figure it produces.]
 
----
+### 2. [Secondary analysis]
 
-## Dependencies
+[Describe any follow-up comparison, repeated-measures analysis, or model
+evaluation. Add sections for the remaining analyses in this study.]
 
-- ggplot2, dplyr, readr (or readxl), janitor, here, scales
-- Optional: patchwork (multi-panel), ggpubr (quick annotations)
+The [analysis guide](docs/README.md) maps study questions to methods and
+explains the assumptions, settings, and outputs for each workflow.
 
-## Notes
+## Setup and Execution
 
-Edit R/00_setup.R to set your preferred theme, base font, and default export sizes.
+1. Open [Study.Rproj](Study.Rproj) in RStudio and install the packages listed
+   in the [setup instructions](instructions.md#quick-start).
+2. Configure the study datasets and named analyses in [00_run.R](00_run.R).
+   Commit the intended study code before running it for the first time so
+   the runner can record that commit as the study baseline.
+3. From the **Terminal** at the repository root, run the configured study.
+
+   ```sh
+   Rscript 00_run.R
+   ```
+
+   To run one analysis, pass its name as an argument.
+4. Open `report.html` in the new `results_<timestamp>/` folder. The same folder
+   contains the CSV tables, figures, editable methods draft, and run record.
+
+See the [full instructions](instructions.md) for trying the examples,
+managing the study baseline, and running the software checks.

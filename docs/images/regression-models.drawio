@@ -1,0 +1,79 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Linear and logistic regression">
+    <mxGraphModel grid="1" gridSize="10" page="1" background="#ffffff" pageWidth="748" pageHeight="701">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" parent="1" vertex="1" value="Linear and logistic regression" style="text;align=left;fontSize=24;fontStyle=1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="22" y="12" width="702.5" height="30" />
+        </mxCell>
+        <mxCell id="A" parent="1" vertex="1" value="One row per subject" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#9a4c10;strokeColor=#9a4c10;fontColor=#ffffff;">
+          <mxGeometry as="geometry" x="110.0" y="62.0" width="171.0" height="36.0" />
+        </mxCell>
+        <mxCell id="B" parent="1" vertex="1" value="Declare predictor, covariates,&#10;reference levels" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="77.0" y="125.0" width="237.0" height="52.0" />
+        </mxCell>
+        <mxCell id="C" parent="1" vertex="1" value="Exclude incomplete cases and&#10;count them" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="72.5" y="204.0" width="246.0" height="52.0" />
+        </mxCell>
+        <mxCell id="D" parent="1" vertex="1" value="Rank-deficient?" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#fff5e9;strokeColor=#9a4c10;fontColor=#172744;">
+          <mxGeometry as="geometry" x="126.0" y="283.0" width="139.0" height="36.0" />
+        </mxCell>
+        <mxCell id="E" parent="1" vertex="1" value="Stop and name aliased terms" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#fff5e9;strokeColor=#9a4c10;fontColor=#172744;">
+          <mxGeometry as="geometry" x="22.0" y="359.0" width="237.0" height="36.0" />
+        </mxCell>
+        <mxCell id="F" parent="1" vertex="1" value="Method" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#fff5e9;strokeColor=#9a4c10;fontColor=#172744;">
+          <mxGeometry as="geometry" x="277.0" y="359.0" width="81.0" height="36.0" />
+        </mxCell>
+        <mxCell id="G" parent="1" vertex="1" value="lm, t-based intervals,&#10;residual plot" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="178.0" y="484.0" width="177.0" height="52.0" />
+        </mxCell>
+        <mxCell id="H" parent="1" vertex="1" value="Separation?" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#fff5e9;strokeColor=#9a4c10;fontColor=#172744;">
+          <mxGeometry as="geometry" x="323.5" y="435.0" width="114.0" height="36.0" />
+        </mxCell>
+        <mxCell id="I" parent="1" vertex="1" value="Stop with explanation" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#fff5e9;strokeColor=#9a4c10;fontColor=#172744;">
+          <mxGeometry as="geometry" x="290.5" y="557.0" width="180.0" height="36.0" />
+        </mxCell>
+        <mxCell id="J" parent="1" vertex="1" value="glm, log-odds and Wald odds&#10;ratios" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="488.5" y="549.0" width="236.0" height="52.0" />
+        </mxCell>
+        <mxCell id="K" parent="1" vertex="1" value="Tables, CSV and report" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#fff5e9;strokeColor=#9a4c10;fontColor=#172744;">
+          <mxGeometry as="geometry" x="178.0" y="628.0" width="193.0" height="36.0" />
+        </mxCell>
+        <mxCell id="edge-0" parent="1" edge="1" source="A" target="B" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-1" parent="1" edge="1" source="B" target="C" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-2" parent="1" edge="1" source="C" target="D" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-3" parent="1" edge="1" source="D" target="E" value="yes" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-4" parent="1" edge="1" source="D" target="F" value="no" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-5" parent="1" edge="1" source="F" target="G" value="linear" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-6" parent="1" edge="1" source="F" target="H" value="logistic" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-7" parent="1" edge="1" source="G" target="K" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-8" parent="1" edge="1" source="H" target="I" value="yes" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-9" parent="1" edge="1" source="H" target="J" value="no" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-10" parent="1" edge="1" source="J" target="K" value="" style="endArrow=block;strokeColor=#9a4c10;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

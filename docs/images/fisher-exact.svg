@@ -1,0 +1,105 @@
+<svg role="img" aria-labelledby="diagram-title diagram-description" width="378pt" height="544pt"
+ viewBox="0.00 0.00 378.06 543.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title id="diagram-title">Fisher’s exact test</title>
+<desc id="diagram-description">One binary outcome per subject → Select two groups in order. Select two groups in order → Exclude other groups and missing outcomes. Exclude other groups and missing outcomes → Build 2x2 table: event, non-event. Build 2x2 table: event, non-event → Empty margin?. Empty margin? → Stop with error. Empty margin? → fisher.test. fisher.test → Table, odds ratio, exact p, CSV and report.</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 526.28)">
+<title>flow</title>
+<polygon fill="#ffffff" stroke="transparent" points="-17.28,17.28 -17.28,-526.28 360.78,-526.28 360.78,17.28 -17.28,17.28"/>
+<text text-anchor="middle" x="115" y="-485.8" font-family="Liberation Sans Bold" font-size="24.00" fill="#172744">Fisher’s exact test</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#087f68" stroke="#087f68" stroke-width="1.25" d="M245,-475C245,-475 12,-475 12,-475 6,-475 0,-469 0,-463 0,-463 0,-451 0,-451 0,-445 6,-439 12,-439 12,-439 245,-439 245,-439 251,-439 257,-445 257,-451 257,-451 257,-463 257,-463 257,-469 251,-475 245,-475"/>
+<text text-anchor="middle" x="128.5" y="-453.2" font-family="Liberation Sans" font-size="16.00" fill="#ffffff">One binary outcome per subject</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M223.5,-412C223.5,-412 33.5,-412 33.5,-412 27.5,-412 21.5,-406 21.5,-400 21.5,-400 21.5,-388 21.5,-388 21.5,-382 27.5,-376 33.5,-376 33.5,-376 223.5,-376 223.5,-376 229.5,-376 235.5,-382 235.5,-388 235.5,-388 235.5,-400 235.5,-400 235.5,-406 229.5,-412 223.5,-412"/>
+<text text-anchor="middle" x="128.5" y="-390.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Select two groups in order</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M128.5,-438.68C128.5,-432.58 128.5,-425.6 128.5,-419.04"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="130.78,-418.65 128.5,-412.15 126.23,-418.65 130.78,-418.65"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M222,-349C222,-349 35,-349 35,-349 29,-349 23,-343 23,-337 23,-337 23,-309 23,-309 23,-303 29,-297 35,-297 35,-297 222,-297 222,-297 228,-297 234,-303 234,-309 234,-309 234,-337 234,-337 234,-343 228,-349 222,-349"/>
+<text text-anchor="middle" x="128.5" y="-328.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Exclude other groups and</text>
+<text text-anchor="middle" x="128.5" y="-310.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">missing outcomes</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M128.5,-375.94C128.5,-369.9 128.5,-362.88 128.5,-356"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="130.78,-355.7 128.5,-349.2 126.23,-355.7 130.78,-355.7"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M228,-270C228,-270 29,-270 29,-270 23,-270 17,-264 17,-258 17,-258 17,-230 17,-230 17,-224 23,-218 29,-218 29,-218 228,-218 228,-218 234,-218 240,-224 240,-230 240,-230 240,-258 240,-258 240,-264 234,-270 228,-270"/>
+<text text-anchor="middle" x="128.5" y="-249.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Build 2x2 table: event, non&#45;</text>
+<text text-anchor="middle" x="128.5" y="-231.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">event</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M128.5,-296.79C128.5,-290.34 128.5,-283.33 128.5,-276.6"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="130.78,-276.51 128.5,-270.01 126.23,-276.51 130.78,-276.51"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#edf9f5" stroke="#087f68" stroke-width="1.25" d="M184,-191C184,-191 73,-191 73,-191 67,-191 61,-185 61,-179 61,-179 61,-167 61,-167 61,-161 67,-155 73,-155 73,-155 184,-155 184,-155 190,-155 196,-161 196,-167 196,-167 196,-179 196,-179 196,-185 190,-191 184,-191"/>
+<text text-anchor="middle" x="128.5" y="-169.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Empty margin?</text>
+</g>
+<!-- D&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M128.5,-217.7C128.5,-211.26 128.5,-204.36 128.5,-197.99"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="130.78,-197.83 128.5,-191.33 126.23,-197.83 130.78,-197.83"/>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#edf9f5" stroke="#087f68" stroke-width="1.25" d="M159,-115C159,-115 52,-115 52,-115 46,-115 40,-109 40,-103 40,-103 40,-91 40,-91 40,-85 46,-79 52,-79 52,-79 159,-79 159,-79 165,-79 171,-85 171,-91 171,-91 171,-103 171,-103 171,-109 165,-115 159,-115"/>
+<text text-anchor="middle" x="105.5" y="-93.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Stop with error</text>
+</g>
+<!-- E&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M123.17,-154.84C120.09,-144.94 116.18,-132.35 112.81,-121.53"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="114.91,-120.6 110.81,-115.07 110.56,-121.95 114.91,-120.6"/>
+<text text-anchor="middle" x="131" y="-131.6" font-family="Liberation Sans Bold" font-size="13.00" fill="#172744">yes</text>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M273.5,-115C273.5,-115 201.5,-115 201.5,-115 195.5,-115 189.5,-109 189.5,-103 189.5,-103 189.5,-91 189.5,-91 189.5,-85 195.5,-79 201.5,-79 201.5,-79 273.5,-79 273.5,-79 279.5,-79 285.5,-85 285.5,-91 285.5,-91 285.5,-103 285.5,-103 285.5,-109 279.5,-115 273.5,-115"/>
+<text text-anchor="middle" x="237.5" y="-93.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">fisher.test</text>
+</g>
+<!-- E&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>E&#45;&gt;G</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M153.78,-154.84C169.6,-144.1 190.09,-130.19 206.83,-118.82"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="208.26,-120.6 212.36,-115.07 205.7,-116.84 208.26,-120.6"/>
+<text text-anchor="middle" x="201" y="-131.6" font-family="Liberation Sans Bold" font-size="13.00" fill="#172744">no</text>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#edf9f5" stroke="#087f68" stroke-width="1.25" d="M331.5,-52C331.5,-52 143.5,-52 143.5,-52 137.5,-52 131.5,-46 131.5,-40 131.5,-40 131.5,-12 131.5,-12 131.5,-6 137.5,0 143.5,0 143.5,0 331.5,0 331.5,0 337.5,0 343.5,-6 343.5,-12 343.5,-12 343.5,-40 343.5,-40 343.5,-46 337.5,-52 331.5,-52"/>
+<text text-anchor="middle" x="237.5" y="-31.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Table, odds ratio, exact p,</text>
+<text text-anchor="middle" x="237.5" y="-13.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">CSV and report</text>
+</g>
+<!-- G&#45;&gt;H -->
+<g id="edge7" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M237.5,-78.94C237.5,-72.9 237.5,-65.88 237.5,-59"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="239.78,-58.7 237.5,-52.2 235.23,-58.7 239.78,-58.7"/>
+</g>
+</g>
+</svg>

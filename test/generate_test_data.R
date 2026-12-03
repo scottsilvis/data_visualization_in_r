@@ -1,5 +1,8 @@
-# R/generate_test_data.R
-# Generates a small synthetic dataset for testing visualization scripts
+# generate_test_data.R
+# Purpose: Generate repeatable synthetic data for standalone plot scripts.
+# Run from the project root with Rscript test/generate_test_data.R.
+# Writes data/raw/experiment.csv with one row per subject and time point.
+# The study runner uses its own checked-in examples under data/examples/.
 
 library(dplyr)
 library(readr)
@@ -11,6 +14,8 @@ set.seed(42)
 # Parameters
 # ---------------------------
 
+# n_subjects is a positive count. groups and timepoints are character vectors.
+# If changing their labels, update the case_when mappings below.
 n_subjects <- 60
 groups <- c("Control", "Treatment_A", "Treatment_B")
 timepoints <- c("Day0", "Day7", "Day14")

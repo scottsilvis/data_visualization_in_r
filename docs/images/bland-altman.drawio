@@ -1,0 +1,49 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Bland–Altman agreement">
+    <mxGraphModel grid="1" gridSize="10" page="1" background="#ffffff" pageWidth="354" pageHeight="493">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" parent="1" vertex="1" value="Bland–Altman agreement" style="text;align=left;fontSize=24;fontStyle=1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="22" y="12" width="308.0" height="30" />
+        </mxCell>
+        <mxCell id="A" parent="1" vertex="1" value="One pair per subject" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#6844a6;strokeColor=#6844a6;fontColor=#ffffff;">
+          <mxGeometry as="geometry" x="118.75" y="62.0" width="173.0" height="36.0" />
+        </mxCell>
+        <mxCell id="B" parent="1" vertex="1" value="Exclude incomplete pairs and&#10;count them" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="85.75" y="124.0" width="239.0" height="52.0" />
+        </mxCell>
+        <mxCell id="C" parent="1" vertex="1" value="Difference = first - second;&#10;mean of pair" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="29.25" y="202.0" width="216.0" height="52.0" />
+        </mxCell>
+        <mxCell id="D" parent="1" vertex="1" value="Bias and SD of differences" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="27.25" y="280.0" width="218.0" height="36.0" />
+        </mxCell>
+        <mxCell id="E" parent="1" vertex="1" value="Limits: bias +/- 1.96 SD" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="45.25" y="342.0" width="194.0" height="36.0" />
+        </mxCell>
+        <mxCell id="F" parent="1" vertex="1" value="Agreement table, plot and&#10;methods text" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f5f0fc;strokeColor=#6844a6;fontColor=#172744;">
+          <mxGeometry as="geometry" x="98.25" y="404.0" width="212.0" height="52.0" />
+        </mxCell>
+        <mxCell id="edge-0" parent="1" edge="1" source="A" target="B" value="" style="endArrow=block;strokeColor=#6844a6;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-1" parent="1" edge="1" source="B" target="C" value="" style="endArrow=block;strokeColor=#6844a6;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-2" parent="1" edge="1" source="B" target="F" value="" style="endArrow=block;strokeColor=#6844a6;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-3" parent="1" edge="1" source="C" target="D" value="" style="endArrow=block;strokeColor=#6844a6;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-4" parent="1" edge="1" source="D" target="E" value="" style="endArrow=block;strokeColor=#6844a6;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-5" parent="1" edge="1" source="E" target="F" value="" style="endArrow=block;strokeColor=#6844a6;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

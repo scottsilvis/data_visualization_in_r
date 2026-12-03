@@ -5,6 +5,7 @@
 .RData
 .Rproj.user/
 *.Rproj
+!/Study.Rproj
 .DS_Store
 
 # ===============================
@@ -20,9 +21,13 @@ data/raw/*
 test/*
 !test/
 !test/generate_test_data.R
+!test/README.md
 
 # ===============================
 # Ignore everything in final/
 # ===============================
 figs/final/*
 !figs/final/example_*
+# Study runs and local inputs
+/results_*/
+/data/local/
