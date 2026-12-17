@@ -1,15 +1,18 @@
 # Study template instructions
 
-Fork this repository for each study. Edit [00_run.R](00_run.R) to declare the datasets,
-column roles, methods, contrasts, and outputs.
+Once this repository is marked as a GitHub template, use **Use this template**
+to start a separate repository for each study. Keep the study repository private
+under the approved owner. Edit [00_run.R](00_run.R) to declare the datasets,
+column roles, methods, contrasts, and outputs. The public template contains
+synthetic examples, not study data.
 
 ## Study setup and implementation freeze
 
-During setup, bring in upstream changes with GitHub's **Sync fork** or by
-merging the upstream branch locally. When study analysis begins, stop syncing
-upstream. Add any changes needed by the study in its own fork.
+A repository created from a template has its own history. It does not sync
+with this repository. Bring in reviewed updates deliberately before analysis
+begins, and make study-specific changes in the private study repository.
 
-On the first analysis run from the fork's checkout, the runner tags the fork's
+On the first analysis run from the study checkout, the runner tags the study repository's
 current commit as `study-analysis-start`. This is the study commit, including
 any committed setup changes. Commit the code you want to preserve before that
 run. Later runs record the same baseline alongside their current commit,
@@ -17,7 +20,7 @@ working-tree status, and executed `00_run.R`. A synthetic run in the study
 checkout also counts, so use a separate checkout to try the examples first.
 
 To share the baseline with collaborators or preserve it across clones, push
-the tag to the study fork with `git push origin study-analysis-start`.
+the tag to the private study repository with `git push origin study-analysis-start`.
 The runner creates the tag locally. It does not sync or push to GitHub.
 
 ## Quick start
@@ -48,6 +51,31 @@ Rscript 00_run.R classification_compare
 Pass analysis names to run only those analyses. When adapting the template,
 update the inline dataset options to match your registered dataset names.
 See [data layouts](data/README.md) and the [Choose an analysis guide](docs/README.md#start-with-your-study-question).
+
+## Prepared numeric endpoint: one-command report
+
+First try the bundled example in a **disposable clone**, not your study
+checkout. The first run creates a local baseline tag.
+
+```sh
+Rscript --vanilla 00_run.R endpoint_kruskal
+```
+
+The example uses `data/examples/endpoint.csv`. For a new study, keep the approved,
+prepared numeric outcome table outside Git (for example, in the ignored
+`data/local/` folder). Give the input a name in `study$datasets`, then add one
+named entry to `study$analyses` with that dataset and explicit column roles.
+Choose the method for the study design rather than copying the example by default:
+`endpoint_kruskal` demonstrates Kruskal–Wallis and Dunn comparisons for independent
+observations. It is not a workflow for paired or repeated observations. The
+runner does not convert instrument exports or calculate the outcome from raw
+measurements.
+
+After reviewing and committing the configuration, run
+`Rscript --vanilla 00_run.R <analysis_name>`. Check the named output folder for
+the CSV tables and figure, and the run folder for `report.html`, `methods.md`,
+and `run-record.txt`. Keep these with the study in approved storage. Review the
+report and assumptions before using the results.
 
 ## Review the outputs
 
