@@ -1,0 +1,96 @@
+<svg role="img" aria-labelledby="diagram-title diagram-description" width="499pt" height="385pt"
+ viewBox="0.00 0.00 498.56 384.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title id="diagram-title">Kruskal–Wallis and Dunn comparisons</title>
+<desc id="diagram-description">One endpoint per subject → Validate groups and outcomes. Validate groups and outcomes → Kruskal-Wallis omnibus test. Validate groups and outcomes → Rank pooled data, Dunn z for every pair. Rank pooled data, Dunn z for every pair → Adjust p-values across all pairs. Adjust p-values across all pairs → Selected figure annotation. Adjust p-values across all pairs → Full report and CSV. Kruskal-Wallis omnibus test → Full report and CSV.</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 367.28)">
+<title>flow</title>
+<polygon fill="#ffffff" stroke="transparent" points="-17.28,17.28 -17.28,-367.28 481.28,-367.28 481.28,17.28 -17.28,17.28"/>
+<text text-anchor="middle" x="232" y="-326.8" font-family="Liberation Sans Bold" font-size="24.00" fill="#172744">Kruskal–Wallis and Dunn comparisons</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.25" d="M325.5,-316C325.5,-316 141.5,-316 141.5,-316 135.5,-316 129.5,-310 129.5,-304 129.5,-304 129.5,-292 129.5,-292 129.5,-286 135.5,-280 141.5,-280 141.5,-280 325.5,-280 325.5,-280 331.5,-280 337.5,-286 337.5,-292 337.5,-292 337.5,-304 337.5,-304 337.5,-310 331.5,-316 325.5,-316"/>
+<text text-anchor="middle" x="233.5" y="-294.2" font-family="Liberation Sans" font-size="16.00" fill="#ffffff">One endpoint per subject</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M344,-254C344,-254 123,-254 123,-254 117,-254 111,-248 111,-242 111,-242 111,-230 111,-230 111,-224 117,-218 123,-218 123,-218 344,-218 344,-218 350,-218 356,-224 356,-230 356,-230 356,-242 356,-242 356,-248 350,-254 344,-254"/>
+<text text-anchor="middle" x="233.5" y="-232.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Validate groups and outcomes</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M233.5,-279.97C233.5,-274.06 233.5,-267.33 233.5,-260.98"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="235.78,-260.78 233.5,-254.28 231.23,-260.78 235.78,-260.78"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M217,-106C217,-106 16,-106 16,-106 10,-106 4,-100 4,-94 4,-94 4,-82 4,-82 4,-76 10,-70 16,-70 16,-70 217,-70 217,-70 223,-70 229,-76 229,-82 229,-82 229,-94 229,-94 229,-100 223,-106 217,-106"/>
+<text text-anchor="middle" x="116.5" y="-84.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Kruskal&#45;Wallis omnibus test</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M219.85,-217.97C198.74,-191.62 158.16,-140.98 134.61,-111.6"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="136.27,-110.03 130.43,-106.38 132.72,-112.87 136.27,-110.03"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M436,-192C436,-192 223,-192 223,-192 217,-192 211,-186 211,-180 211,-180 211,-152 211,-152 211,-146 217,-140 223,-140 223,-140 436,-140 436,-140 442,-140 448,-146 448,-152 448,-152 448,-180 448,-180 448,-186 442,-192 436,-192"/>
+<text text-anchor="middle" x="329.5" y="-171.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Rank pooled data, Dunn z for</text>
+<text text-anchor="middle" x="329.5" y="-153.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">every pair</text>
+</g>
+<!-- B&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>B&#45;&gt;D</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M257.72,-217.84C267.09,-211.21 278.07,-203.43 288.59,-195.98"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="290.05,-197.74 294.03,-192.12 287.42,-194.02 290.05,-197.74"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.25" d="M201.5,-36C201.5,-36 57.5,-36 57.5,-36 51.5,-36 45.5,-30 45.5,-24 45.5,-24 45.5,-12 45.5,-12 45.5,-6 51.5,0 57.5,0 57.5,0 201.5,0 201.5,0 207.5,0 213.5,-6 213.5,-12 213.5,-12 213.5,-24 213.5,-24 213.5,-30 207.5,-36 201.5,-36"/>
+<text text-anchor="middle" x="129.5" y="-14.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Full report and CSV</text>
+</g>
+<!-- C&#45;&gt;G -->
+<g id="edge7" class="edge">
+<title>C&#45;&gt;G</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M119.78,-69.84C121.34,-61.69 123.23,-51.81 124.92,-42.94"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="127.19,-43.2 126.18,-36.39 122.72,-42.35 127.19,-43.2"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M446,-114C446,-114 259,-114 259,-114 253,-114 247,-108 247,-102 247,-102 247,-74 247,-74 247,-68 253,-62 259,-62 259,-62 446,-62 446,-62 452,-62 458,-68 458,-74 458,-74 458,-102 458,-102 458,-108 452,-114 446,-114"/>
+<text text-anchor="middle" x="352.5" y="-93.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Adjust p&#45;values across all</text>
+<text text-anchor="middle" x="352.5" y="-75.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">pairs</text>
+</g>
+<!-- D&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M337.16,-139.69C339.02,-133.54 341.03,-126.88 342.97,-120.48"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="345.17,-121.08 344.87,-114.2 340.81,-119.76 345.17,-121.08"/>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.25" d="M448,-36C448,-36 257,-36 257,-36 251,-36 245,-30 245,-24 245,-24 245,-12 245,-12 245,-6 251,0 257,0 257,0 448,0 448,0 454,0 460,-6 460,-12 460,-12 460,-24 460,-24 460,-30 454,-36 448,-36"/>
+<text text-anchor="middle" x="352.5" y="-14.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Selected figure annotation</text>
+</g>
+<!-- E&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M352.5,-61.68C352.5,-55.6 352.5,-49.12 352.5,-43.1"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="354.78,-42.79 352.5,-36.29 350.23,-42.79 354.78,-42.79"/>
+</g>
+<!-- E&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>E&#45;&gt;G</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M270.41,-61.97C244.42,-54.04 216.13,-45.42 191.77,-37.99"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="192.21,-35.75 185.33,-36.03 190.89,-40.1 192.21,-35.75"/>
+</g>
+</g>
+</svg>

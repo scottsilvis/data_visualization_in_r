@@ -1,0 +1,52 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="One-way ANOVA and Tukey comparisons">
+    <mxGraphModel grid="1" gridSize="10" page="1" background="#ffffff" pageWidth="580" pageHeight="383">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" parent="1" vertex="1" value="One-way ANOVA and Tukey comparisons" style="text;align=left;fontSize=24;fontStyle=1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="22" y="12" width="534.5" height="30" />
+        </mxCell>
+        <mxCell id="A" parent="1" vertex="1" value="One endpoint per subject" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#1d4ed8;strokeColor=#1d4ed8;fontColor=#ffffff;">
+          <mxGeometry as="geometry" x="148.5" y="62.0" width="208.0" height="36.0" />
+        </mxCell>
+        <mxCell id="B" parent="1" vertex="1" value="Validate groups and outcomes" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="130.0" y="124.0" width="245.0" height="36.0" />
+        </mxCell>
+        <mxCell id="C" parent="1" vertex="1" value="Fit one-way ANOVA" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="168.5" y="186.0" width="168.0" height="36.0" />
+        </mxCell>
+        <mxCell id="D" parent="1" vertex="1" value="Omnibus table and residuals" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#eff6ff;strokeColor=#1d4ed8;fontColor=#172744;">
+          <mxGeometry as="geometry" x="22.0" y="248.0" width="233.0" height="36.0" />
+        </mxCell>
+        <mxCell id="E" parent="1" vertex="1" value="All Tukey comparisons" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="273.0" y="248.0" width="189.0" height="36.0" />
+        </mxCell>
+        <mxCell id="F" parent="1" vertex="1" value="Selected figure annotation" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#eff6ff;strokeColor=#1d4ed8;fontColor=#172744;">
+          <mxGeometry as="geometry" x="155.0" y="310.0" width="215.0" height="36.0" />
+        </mxCell>
+        <mxCell id="G" parent="1" vertex="1" value="Full report and CSV" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#eff6ff;strokeColor=#1d4ed8;fontColor=#172744;">
+          <mxGeometry as="geometry" x="388.5" y="310.0" width="168.0" height="36.0" />
+        </mxCell>
+        <mxCell id="edge-0" parent="1" edge="1" source="A" target="B" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-1" parent="1" edge="1" source="B" target="C" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-2" parent="1" edge="1" source="C" target="D" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-3" parent="1" edge="1" source="C" target="E" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-4" parent="1" edge="1" source="E" target="F" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-5" parent="1" edge="1" source="E" target="G" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

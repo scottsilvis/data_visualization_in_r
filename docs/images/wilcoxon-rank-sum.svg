@@ -1,0 +1,95 @@
+<svg role="img" aria-labelledby="diagram-title diagram-description" width="620pt" height="369pt"
+ viewBox="0.00 0.00 619.56 368.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title id="diagram-title">Wilcoxon rank-sum test</title>
+<desc id="diagram-description">One endpoint per subject → Select two groups in order. Select two groups in order → Exclude and count other groups. Select two groups in order → wilcox.test with ties, normal approximation. wilcox.test with ties, normal approximation → Comparison table and CSV. wilcox.test with ties, normal approximation → Optional figure caption. Exclude and count other groups → Report and methods text. Comparison table and CSV → Report and methods text.</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 351.28)">
+<title>flow</title>
+<polygon fill="#ffffff" stroke="transparent" points="-17.28,17.28 -17.28,-351.28 602.28,-351.28 602.28,17.28 -17.28,17.28"/>
+<text text-anchor="middle" x="145" y="-310.8" font-family="Liberation Sans Bold" font-size="24.00" fill="#172744">Wilcoxon rank&#45;sum test</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.25" d="M347.5,-300C347.5,-300 163.5,-300 163.5,-300 157.5,-300 151.5,-294 151.5,-288 151.5,-288 151.5,-276 151.5,-276 151.5,-270 157.5,-264 163.5,-264 163.5,-264 347.5,-264 347.5,-264 353.5,-264 359.5,-270 359.5,-276 359.5,-276 359.5,-288 359.5,-288 359.5,-294 353.5,-300 347.5,-300"/>
+<text text-anchor="middle" x="255.5" y="-278.2" font-family="Liberation Sans" font-size="16.00" fill="#ffffff">One endpoint per subject</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M350.5,-238C350.5,-238 160.5,-238 160.5,-238 154.5,-238 148.5,-232 148.5,-226 148.5,-226 148.5,-214 148.5,-214 148.5,-208 154.5,-202 160.5,-202 160.5,-202 350.5,-202 350.5,-202 356.5,-202 362.5,-208 362.5,-214 362.5,-214 362.5,-226 362.5,-226 362.5,-232 356.5,-238 350.5,-238"/>
+<text text-anchor="middle" x="255.5" y="-216.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Select two groups in order</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M255.5,-263.97C255.5,-258.06 255.5,-251.33 255.5,-244.98"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="257.78,-244.78 255.5,-238.28 253.23,-244.78 257.78,-244.78"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M243,-168C243,-168 12,-168 12,-168 6,-168 0,-162 0,-156 0,-156 0,-144 0,-144 0,-138 6,-132 12,-132 12,-132 243,-132 243,-132 249,-132 255,-138 255,-144 255,-144 255,-156 255,-156 255,-162 249,-168 243,-168"/>
+<text text-anchor="middle" x="127.5" y="-146.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Exclude and count other groups</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M223.2,-201.84C205.77,-192.58 184.14,-181.09 165.85,-171.37"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="166.6,-169.19 159.79,-168.15 164.46,-173.21 166.6,-169.19"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M484,-176C484,-176 285,-176 285,-176 279,-176 273,-170 273,-164 273,-164 273,-136 273,-136 273,-130 279,-124 285,-124 285,-124 484,-124 484,-124 490,-124 496,-130 496,-136 496,-136 496,-164 496,-164 496,-170 490,-176 484,-176"/>
+<text text-anchor="middle" x="384.5" y="-155.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">wilcox.test with ties, normal</text>
+<text text-anchor="middle" x="384.5" y="-137.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">approximation</text>
+</g>
+<!-- B&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>B&#45;&gt;D</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M288.05,-201.84C301.1,-194.96 316.48,-186.86 331.08,-179.16"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="332.15,-181.17 336.84,-176.12 330.03,-177.14 332.15,-181.17"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.25" d="M286.5,-36C286.5,-36 106.5,-36 106.5,-36 100.5,-36 94.5,-30 94.5,-24 94.5,-24 94.5,-12 94.5,-12 94.5,-6 100.5,0 106.5,0 106.5,0 286.5,0 286.5,0 292.5,0 298.5,-6 298.5,-12 298.5,-12 298.5,-24 298.5,-24 298.5,-30 292.5,-36 286.5,-36"/>
+<text text-anchor="middle" x="196.5" y="-14.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Report and methods text</text>
+</g>
+<!-- C&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>C&#45;&gt;G</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M128.07,-131.8C129.37,-113.36 133.51,-83.78 146.5,-62 151.27,-54.01 158.05,-46.76 165.08,-40.58"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="166.95,-41.98 170.48,-36.07 164.03,-38.49 166.95,-41.98"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M365.5,-98C365.5,-98 167.5,-98 167.5,-98 161.5,-98 155.5,-92 155.5,-86 155.5,-86 155.5,-74 155.5,-74 155.5,-68 161.5,-62 167.5,-62 167.5,-62 365.5,-62 365.5,-62 371.5,-62 377.5,-68 377.5,-74 377.5,-74 377.5,-86 377.5,-86 377.5,-92 371.5,-98 365.5,-98"/>
+<text text-anchor="middle" x="266.5" y="-76.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Comparison table and CSV</text>
+</g>
+<!-- D&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M340.9,-123.87C328.15,-116.52 314.36,-108.58 302.17,-101.55"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="303.09,-99.46 296.32,-98.18 300.81,-103.4 303.09,-99.46"/>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.25" d="M573,-98C573,-98 408,-98 408,-98 402,-98 396,-92 396,-86 396,-86 396,-74 396,-74 396,-68 402,-62 408,-62 408,-62 573,-62 573,-62 579,-62 585,-68 585,-74 585,-74 585,-86 585,-86 585,-92 579,-98 573,-98"/>
+<text text-anchor="middle" x="490.5" y="-76.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Optional figure caption</text>
+</g>
+<!-- D&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>D&#45;&gt;F</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M423.67,-123.87C435.02,-116.59 447.28,-108.73 458.16,-101.75"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="459.47,-103.61 463.71,-98.18 457.01,-99.78 459.47,-103.61"/>
+</g>
+<!-- E&#45;&gt;G -->
+<g id="edge7" class="edge">
+<title>E&#45;&gt;G</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M246.63,-61.97C238.86,-55.31 229.87,-47.6 221.66,-40.56"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="223.08,-38.79 216.66,-36.28 220.12,-42.24 223.08,-38.79"/>
+</g>
+</g>
+</svg>

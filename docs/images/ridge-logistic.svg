@@ -1,0 +1,108 @@
+<svg role="img" aria-labelledby="diagram-title diagram-description" width="342pt" height="571pt"
+ viewBox="0.00 0.00 341.56 570.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title id="diagram-title">Ridge logistic regression</title>
+<desc id="diagram-description">Validate binary outcome and numeric inputs → Stratify training and holdout. Stratify training and holdout → Score lambda candidates on training folds. Score lambda candidates on training folds → Recommend lambda. Recommend lambda → Apply override if configured. Apply override if configured → Refit on all training rows. Refit on all training rows → Score the holdout. Score lambda candidates on training folds → Export tuning evidence. Score the holdout → Export tuning evidence.</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 553.28)">
+<title>flow</title>
+<polygon fill="#ffffff" stroke="transparent" points="-17.28,17.28 -17.28,-553.28 324.28,-553.28 324.28,17.28 -17.28,17.28"/>
+<text text-anchor="middle" x="153.5" y="-512.8" font-family="Liberation Sans Bold" font-size="24.00" fill="#172744">Ridge logistic regression</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#9a4c10" stroke="#9a4c10" stroke-width="1.25" d="M289.75,-502C289.75,-502 82.75,-502 82.75,-502 76.75,-502 70.75,-496 70.75,-490 70.75,-490 70.75,-462 70.75,-462 70.75,-456 76.75,-450 82.75,-450 82.75,-450 289.75,-450 289.75,-450 295.75,-450 301.75,-456 301.75,-462 301.75,-462 301.75,-490 301.75,-490 301.75,-496 295.75,-502 289.75,-502"/>
+<text text-anchor="middle" x="186.25" y="-481.2" font-family="Liberation Sans" font-size="16.00" fill="#ffffff">Validate binary outcome and</text>
+<text text-anchor="middle" x="186.25" y="-463.2" font-family="Liberation Sans" font-size="16.00" fill="#ffffff">numeric inputs</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M286.25,-424C286.25,-424 86.25,-424 86.25,-424 80.25,-424 74.25,-418 74.25,-412 74.25,-412 74.25,-400 74.25,-400 74.25,-394 80.25,-388 86.25,-388 86.25,-388 286.25,-388 286.25,-388 292.25,-388 298.25,-394 298.25,-400 298.25,-400 298.25,-412 298.25,-412 298.25,-418 292.25,-424 286.25,-424"/>
+<text text-anchor="middle" x="186.25" y="-402.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Stratify training and holdout</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M186.25,-449.68C186.25,-443.6 186.25,-437.12 186.25,-431.1"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="188.53,-430.79 186.25,-424.29 183.98,-430.79 188.53,-430.79"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M290.25,-362C290.25,-362 82.25,-362 82.25,-362 76.25,-362 70.25,-356 70.25,-350 70.25,-350 70.25,-322 70.25,-322 70.25,-316 76.25,-310 82.25,-310 82.25,-310 290.25,-310 290.25,-310 296.25,-310 302.25,-316 302.25,-322 302.25,-322 302.25,-350 302.25,-350 302.25,-356 296.25,-362 290.25,-362"/>
+<text text-anchor="middle" x="186.25" y="-341.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Score lambda candidates on</text>
+<text text-anchor="middle" x="186.25" y="-323.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">training folds</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M186.25,-387.84C186.25,-382 186.25,-375.27 186.25,-368.66"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="188.53,-368.62 186.25,-362.12 183.98,-368.62 188.53,-368.62"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M204.25,-284C204.25,-284 52.25,-284 52.25,-284 46.25,-284 40.25,-278 40.25,-272 40.25,-272 40.25,-260 40.25,-260 40.25,-254 46.25,-248 52.25,-248 52.25,-248 204.25,-248 204.25,-248 210.25,-248 216.25,-254 216.25,-260 216.25,-260 216.25,-272 216.25,-272 216.25,-278 210.25,-284 204.25,-284"/>
+<text text-anchor="middle" x="128.25" y="-262.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Recommend lambda</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M164.65,-309.68C159.02,-303.07 152.98,-295.99 147.48,-289.54"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="148.95,-287.76 143,-284.29 145.49,-290.71 148.95,-287.76"/>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#fff5e9" stroke="#9a4c10" stroke-width="1.25" d="M273.25,-36C273.25,-36 105.25,-36 105.25,-36 99.25,-36 93.25,-30 93.25,-24 93.25,-24 93.25,-12 93.25,-12 93.25,-6 99.25,0 105.25,0 105.25,0 273.25,0 273.25,0 279.25,0 285.25,-6 285.25,-12 285.25,-12 285.25,-24 285.25,-24 285.25,-30 279.25,-36 273.25,-36"/>
+<text text-anchor="middle" x="189.25" y="-14.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Export tuning evidence</text>
+</g>
+<!-- C&#45;&gt;H -->
+<g id="edge7" class="edge">
+<title>C&#45;&gt;H</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M209.56,-309.77C229.92,-285.02 256.25,-245.24 256.25,-205 256.25,-205 256.25,-205 256.25,-141 256.25,-102.36 230.11,-64.39 210.48,-41.33"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="212.14,-39.77 206.16,-36.36 208.71,-42.76 212.14,-39.77"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M215.75,-222C215.75,-222 16.75,-222 16.75,-222 10.75,-222 4.75,-216 4.75,-210 4.75,-210 4.75,-198 4.75,-198 4.75,-192 10.75,-186 16.75,-186 16.75,-186 215.75,-186 215.75,-186 221.75,-186 227.75,-192 227.75,-198 227.75,-198 227.75,-210 227.75,-210 227.75,-216 221.75,-222 215.75,-222"/>
+<text text-anchor="middle" x="116.25" y="-200.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Apply override if configured</text>
+</g>
+<!-- D&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M124.84,-247.97C123.66,-242.06 122.32,-235.33 121.05,-228.98"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="123.21,-228.21 119.71,-222.28 118.75,-229.1 123.21,-228.21"/>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M209.75,-160C209.75,-160 34.75,-160 34.75,-160 28.75,-160 22.75,-154 22.75,-148 22.75,-148 22.75,-136 22.75,-136 22.75,-130 28.75,-124 34.75,-124 34.75,-124 209.75,-124 209.75,-124 215.75,-124 221.75,-130 221.75,-136 221.75,-136 221.75,-148 221.75,-148 221.75,-154 215.75,-160 209.75,-160"/>
+<text text-anchor="middle" x="122.25" y="-138.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Refit on all training rows</text>
+</g>
+<!-- E&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M117.95,-185.97C118.54,-180.06 119.22,-173.33 119.85,-166.98"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="122.14,-166.98 120.52,-160.28 117.61,-166.53 122.14,-166.98"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M201.75,-98C201.75,-98 72.75,-98 72.75,-98 66.75,-98 60.75,-92 60.75,-86 60.75,-86 60.75,-74 60.75,-74 60.75,-68 66.75,-62 72.75,-62 72.75,-62 201.75,-62 201.75,-62 207.75,-62 213.75,-68 213.75,-74 213.75,-74 213.75,-86 213.75,-86 213.75,-92 207.75,-98 201.75,-98"/>
+<text text-anchor="middle" x="137.25" y="-76.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Score the holdout</text>
+</g>
+<!-- F&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M126.51,-123.97C127.98,-118.06 129.67,-111.33 131.26,-104.98"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="133.56,-105.14 132.93,-98.28 129.15,-104.04 133.56,-105.14"/>
+</g>
+<!-- G&#45;&gt;H -->
+<g id="edge8" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#9a4c10" stroke-width="1.5" d="M152.01,-61.97C157.56,-55.56 163.96,-48.18 169.87,-41.36"/>
+<polygon fill="#9a4c10" stroke="#9a4c10" stroke-width="1.5" points="171.73,-42.69 174.27,-36.28 168.29,-39.71 171.73,-42.69"/>
+</g>
+</g>
+</svg>

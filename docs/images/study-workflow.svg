@@ -1,0 +1,90 @@
+<svg role="img" aria-labelledby="diagram-title diagram-description" width="757pt" height="307pt"
+ viewBox="0.00 0.00 757.06 306.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title id="diagram-title">From study settings to results</title>
+<desc id="diagram-description">Edit and run 00_run.R → Validate study inputs. Validate study inputs → Fit each selected analysis. Fit each selected analysis → Export tables and figures. Fit each selected analysis → Generate report and methods draft. Edit and run 00_run.R → Record settings and executed file. Validate study inputs → Record settings and executed file. Fit each selected analysis → Record settings and executed file.</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 289.28)">
+<title>flow</title>
+<polygon fill="#ffffff" stroke="transparent" points="-17.28,17.28 -17.28,-289.28 739.78,-289.28 739.78,17.28 -17.28,17.28"/>
+<text text-anchor="middle" x="182.5" y="-248.8" font-family="Liberation Sans Bold" font-size="24.00" fill="#172744">From study settings to results</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.25" d="M624,-238C624,-238 464,-238 464,-238 458,-238 452,-232 452,-226 452,-226 452,-214 452,-214 452,-208 458,-202 464,-202 464,-202 624,-202 624,-202 630,-202 636,-208 636,-214 636,-214 636,-226 636,-226 636,-232 630,-238 624,-238"/>
+<text text-anchor="middle" x="544" y="-216.2" font-family="Liberation Sans" font-size="16.00" fill="#ffffff">Edit and run 00_run.R</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M562,-176C562,-176 410,-176 410,-176 404,-176 398,-170 398,-164 398,-164 398,-152 398,-152 398,-146 404,-140 410,-140 410,-140 562,-140 562,-140 568,-140 574,-146 574,-152 574,-152 574,-164 574,-164 574,-170 568,-176 562,-176"/>
+<text text-anchor="middle" x="486" y="-154.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Validate study inputs</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M527.53,-201.97C521.22,-195.44 513.93,-187.89 507.23,-180.96"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="508.86,-179.38 502.71,-176.28 505.59,-182.54 508.86,-179.38"/>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.25" d="M710.5,-52C710.5,-52 493.5,-52 493.5,-52 487.5,-52 481.5,-46 481.5,-40 481.5,-40 481.5,-12 481.5,-12 481.5,-6 487.5,0 493.5,0 493.5,0 710.5,0 710.5,0 716.5,0 722.5,-6 722.5,-12 722.5,-12 722.5,-40 722.5,-40 722.5,-46 716.5,-52 710.5,-52"/>
+<text text-anchor="middle" x="602" y="-31.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Record settings and executed</text>
+<text text-anchor="middle" x="602" y="-13.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">file</text>
+</g>
+<!-- A&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>A&#45;&gt;F</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M564.28,-201.59C571.36,-194.4 578.61,-185.52 583,-176 600.3,-138.46 603.46,-90.28 603.36,-59.03"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="605.63,-58.72 603.28,-52.25 601.08,-58.77 605.63,-58.72"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M460.5,-114C460.5,-114 271.5,-114 271.5,-114 265.5,-114 259.5,-108 259.5,-102 259.5,-102 259.5,-90 259.5,-90 259.5,-84 265.5,-78 271.5,-78 271.5,-78 460.5,-78 460.5,-78 466.5,-78 472.5,-84 472.5,-90 472.5,-90 472.5,-102 472.5,-102 472.5,-108 466.5,-114 460.5,-114"/>
+<text text-anchor="middle" x="366" y="-92.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Fit each selected analysis</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M451.93,-139.97C437.62,-132.81 420.87,-124.43 405.97,-116.99"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="406.98,-114.95 400.15,-114.08 404.95,-119.02 406.98,-114.95"/>
+</g>
+<!-- B&#45;&gt;F -->
+<g id="edge6" class="edge">
+<title>B&#45;&gt;F</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M501.4,-139.74C520.12,-118.76 552.04,-82.99 574.9,-57.37"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="576.72,-58.75 579.35,-52.39 573.32,-55.72 576.72,-58.75"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.25" d="M194,-44C194,-44 12,-44 12,-44 6,-44 0,-38 0,-32 0,-32 0,-20 0,-20 0,-14 6,-8 12,-8 12,-8 194,-8 194,-8 200,-8 206,-14 206,-20 206,-20 206,-32 206,-32 206,-38 200,-44 194,-44"/>
+<text text-anchor="middle" x="103" y="-22.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Export tables and figures</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M299.97,-77.93C262.14,-68.15 214.61,-55.86 175.71,-45.8"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="175.92,-43.5 169.05,-44.08 174.78,-47.91 175.92,-43.5"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.25" d="M451.5,-52C451.5,-52 236.5,-52 236.5,-52 230.5,-52 224.5,-46 224.5,-40 224.5,-40 224.5,-12 224.5,-12 224.5,-6 230.5,0 236.5,0 236.5,0 451.5,0 451.5,0 457.5,0 463.5,-6 463.5,-12 463.5,-12 463.5,-40 463.5,-40 463.5,-46 457.5,-52 451.5,-52"/>
+<text text-anchor="middle" x="344" y="-31.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Generate report and methods</text>
+<text text-anchor="middle" x="344" y="-13.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">draft</text>
+</g>
+<!-- C&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M360.45,-77.84C358.56,-72 356.38,-65.27 354.24,-58.66"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="356.29,-57.61 352.13,-52.12 351.96,-59.01 356.29,-57.61"/>
+</g>
+<!-- C&#45;&gt;F -->
+<g id="edge7" class="edge">
+<title>C&#45;&gt;F</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M425.25,-77.93C450.51,-70.65 480.59,-61.98 508.71,-53.88"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="509.44,-56.04 515.06,-52.05 508.18,-51.66 509.44,-56.04"/>
+</g>
+</g>
+</svg>

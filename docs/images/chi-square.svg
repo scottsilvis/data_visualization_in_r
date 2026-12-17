@@ -1,0 +1,125 @@
+<svg role="img" aria-labelledby="diagram-title diagram-description" width="524pt" height="595pt"
+ viewBox="0.00 0.00 524.06 594.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title id="diagram-title">Chi-square test of independence</title>
+<desc id="diagram-description">One row per subject → Exclude subjects with missing values. Exclude subjects with missing values → Empty margin or fewer than 2 levels?. Empty margin or fewer than 2 levels? → Stop with error. Empty margin or fewer than 2 levels? → chisq.test, correct = FALSE. chisq.test, correct = FALSE → Observed, expected, standardized residuals. chisq.test, correct = FALSE → Expected count below 5?. Expected count below 5? → Warn in report; suggest fisher_exact for 2x2. Observed, expected, standardized residuals → CSV and report. Warn in report; suggest fisher_exact for 2x2 → CSV and report.</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 577.28)">
+<title>flow</title>
+<polygon fill="#ffffff" stroke="transparent" points="-17.28,17.28 -17.28,-577.28 506.78,-577.28 506.78,17.28 -17.28,17.28"/>
+<text text-anchor="middle" x="197.5" y="-536.8" font-family="Liberation Sans Bold" font-size="24.00" fill="#172744">Chi&#45;square test of independence</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#087f68" stroke="#087f68" stroke-width="1.25" d="M194.5,-526C194.5,-526 47.5,-526 47.5,-526 41.5,-526 35.5,-520 35.5,-514 35.5,-514 35.5,-502 35.5,-502 35.5,-496 41.5,-490 47.5,-490 47.5,-490 194.5,-490 194.5,-490 200.5,-490 206.5,-496 206.5,-502 206.5,-502 206.5,-514 206.5,-514 206.5,-520 200.5,-526 194.5,-526"/>
+<text text-anchor="middle" x="121" y="-504.2" font-family="Liberation Sans" font-size="16.00" fill="#ffffff">One row per subject</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M230,-463C230,-463 12,-463 12,-463 6,-463 0,-457 0,-451 0,-451 0,-423 0,-423 0,-417 6,-411 12,-411 12,-411 230,-411 230,-411 236,-411 242,-417 242,-423 242,-423 242,-451 242,-451 242,-457 236,-463 230,-463"/>
+<text text-anchor="middle" x="121" y="-442.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Exclude subjects with missing</text>
+<text text-anchor="middle" x="121" y="-424.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">values</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M121,-489.94C121,-483.9 121,-476.88 121,-470"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="123.28,-469.7 121,-463.2 118.73,-469.7 123.28,-469.7"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#edf9f5" stroke="#087f68" stroke-width="1.25" d="M228,-384C228,-384 14,-384 14,-384 8,-384 2,-378 2,-372 2,-372 2,-344 2,-344 2,-338 8,-332 14,-332 14,-332 228,-332 228,-332 234,-332 240,-338 240,-344 240,-344 240,-372 240,-372 240,-378 234,-384 228,-384"/>
+<text text-anchor="middle" x="121" y="-363.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Empty margin or fewer than 2</text>
+<text text-anchor="middle" x="121" y="-345.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">levels?</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M121,-410.79C121,-404.34 121,-397.33 121,-390.6"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="123.28,-390.51 121,-384.01 118.73,-390.51 123.28,-390.51"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#edf9f5" stroke="#087f68" stroke-width="1.25" d="M151.5,-292C151.5,-292 44.5,-292 44.5,-292 38.5,-292 32.5,-286 32.5,-280 32.5,-280 32.5,-268 32.5,-268 32.5,-262 38.5,-256 44.5,-256 44.5,-256 151.5,-256 151.5,-256 157.5,-256 163.5,-262 163.5,-268 163.5,-268 163.5,-280 163.5,-280 163.5,-286 157.5,-292 151.5,-292"/>
+<text text-anchor="middle" x="98" y="-270.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Stop with error</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M113.97,-331.95C111,-321.37 107.56,-309.1 104.64,-298.67"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="106.75,-297.76 102.8,-292.11 102.36,-298.98 106.75,-297.76"/>
+<text text-anchor="middle" x="122.5" y="-308.6" font-family="Liberation Sans Bold" font-size="13.00" fill="#172744">yes</text>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M392,-292C392,-292 194,-292 194,-292 188,-292 182,-286 182,-280 182,-280 182,-268 182,-268 182,-262 188,-256 194,-256 194,-256 392,-256 392,-256 398,-256 404,-262 404,-268 404,-268 404,-280 404,-280 404,-286 398,-292 392,-292"/>
+<text text-anchor="middle" x="293" y="-270.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">chisq.test, correct = FALSE</text>
+</g>
+<!-- C&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M173.54,-331.95C198.39,-320.11 227.65,-306.15 251,-295.02"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="252.22,-296.96 257.11,-292.11 250.26,-292.86 252.22,-296.96"/>
+<text text-anchor="middle" x="236.5" y="-308.6" font-family="Liberation Sans Bold" font-size="13.00" fill="#172744">no</text>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M338.5,-180C338.5,-180 173.5,-180 173.5,-180 167.5,-180 161.5,-174 161.5,-168 161.5,-168 161.5,-140 161.5,-140 161.5,-134 167.5,-128 173.5,-128 173.5,-128 338.5,-128 338.5,-128 344.5,-128 350.5,-134 350.5,-140 350.5,-140 350.5,-168 350.5,-168 350.5,-174 344.5,-180 338.5,-180"/>
+<text text-anchor="middle" x="256" y="-159.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Observed, expected,</text>
+<text text-anchor="middle" x="256" y="-141.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">standardized residuals</text>
+</g>
+<!-- E&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M284.2,-255.77C280.37,-247.78 276.07,-238.06 273,-229 268.4,-215.39 264.63,-199.95 261.82,-186.71"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="263.98,-185.92 260.44,-180.01 259.53,-186.84 263.98,-185.92"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#edf9f5" stroke="#087f68" stroke-width="1.25" d="M477.5,-229C477.5,-229 294.5,-229 294.5,-229 288.5,-229 282.5,-223 282.5,-217 282.5,-217 282.5,-205 282.5,-205 282.5,-199 288.5,-193 294.5,-193 294.5,-193 477.5,-193 477.5,-193 483.5,-193 489.5,-199 489.5,-205 489.5,-205 489.5,-217 489.5,-217 489.5,-223 483.5,-229 477.5,-229"/>
+<text text-anchor="middle" x="386" y="-207.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Expected count below 5?</text>
+</g>
+<!-- E&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>E&#45;&gt;G</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M319.4,-255.68C330.29,-248.54 343.01,-240.2 354.39,-232.74"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="355.67,-234.62 359.85,-229.15 353.17,-230.81 355.67,-234.62"/>
+</g>
+<!-- I -->
+<g id="node9" class="node">
+<title>I</title>
+<path fill="#edf9f5" stroke="#087f68" stroke-width="1.25" d="M327.5,-36C327.5,-36 214.5,-36 214.5,-36 208.5,-36 202.5,-30 202.5,-24 202.5,-24 202.5,-12 202.5,-12 202.5,-6 208.5,0 214.5,0 214.5,0 327.5,0 327.5,0 333.5,0 339.5,-6 339.5,-12 339.5,-12 339.5,-24 339.5,-24 339.5,-30 333.5,-36 327.5,-36"/>
+<text text-anchor="middle" x="271" y="-14.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">CSV and report</text>
+</g>
+<!-- F&#45;&gt;I -->
+<g id="edge8" class="edge">
+<title>F&#45;&gt;I</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M258.82,-127.8C261.56,-103.37 265.67,-66.6 268.35,-42.7"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="270.63,-42.73 269.09,-36.02 266.11,-42.23 270.63,-42.73"/>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M470,-115C470,-115 300,-115 300,-115 294,-115 288,-109 288,-103 288,-103 288,-75 288,-75 288,-69 294,-63 300,-63 300,-63 470,-63 470,-63 476,-63 482,-69 482,-75 482,-75 482,-103 482,-103 482,-109 476,-115 470,-115"/>
+<text text-anchor="middle" x="385" y="-94.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Warn in report; suggest</text>
+<text text-anchor="middle" x="385" y="-76.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">fisher_exact for 2x2</text>
+</g>
+<!-- G&#45;&gt;H -->
+<g id="edge7" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M385.86,-192.81C385.7,-174.29 385.45,-144.41 385.26,-121.63"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="387.54,-121.58 385.21,-115.1 382.99,-121.62 387.54,-121.58"/>
+<text text-anchor="middle" x="397.5" y="-150.6" font-family="Liberation Sans Bold" font-size="13.00" fill="#172744">yes</text>
+</g>
+<!-- H&#45;&gt;I -->
+<g id="edge9" class="edge">
+<title>H&#45;&gt;I</title>
+<path fill="none" stroke="#087f68" stroke-width="1.5" d="M343.52,-62.89C330.83,-55.21 317.02,-46.86 304.9,-39.52"/>
+<polygon fill="#087f68" stroke="#087f68" stroke-width="1.5" points="305.83,-37.42 299.09,-36 303.48,-41.32 305.83,-37.42"/>
+</g>
+</g>
+</svg>

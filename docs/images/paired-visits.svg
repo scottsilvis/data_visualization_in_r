@@ -1,0 +1,121 @@
+<svg role="img" aria-labelledby="diagram-title diagram-description" width="503pt" height="447pt"
+ viewBox="0.00 0.00 502.56 446.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<title id="diagram-title">Tests for paired visits</title>
+<desc id="diagram-description">Visits CSV → Select group and two visits. Select group and two visits → Match by subject ID. Match by subject ID → Exclude incomplete pairs and count them. Match by subject ID → Difference = first - second. Difference = first - second → t.test or wilcox.test, paired. Exclude incomplete pairs and count them → Pairing and excluded tables. t.test or wilcox.test, paired → Comparison table, CSV and report. t.test or wilcox.test, paired → Paired plot and optional caption. Pairing and excluded tables → Comparison table, CSV and report.</desc>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 429.28)">
+<title>flow</title>
+<polygon fill="#ffffff" stroke="transparent" points="-17.28,17.28 -17.28,-429.28 485.28,-429.28 485.28,17.28 -17.28,17.28"/>
+<text text-anchor="middle" x="133" y="-388.8" font-family="Liberation Sans Bold" font-size="24.00" fill="#172744">Tests for paired visits</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.25" d="M279.5,-378C279.5,-378 201.5,-378 201.5,-378 195.5,-378 189.5,-372 189.5,-366 189.5,-366 189.5,-354 189.5,-354 189.5,-348 195.5,-342 201.5,-342 201.5,-342 279.5,-342 279.5,-342 285.5,-342 291.5,-348 291.5,-354 291.5,-354 291.5,-366 291.5,-366 291.5,-372 285.5,-378 279.5,-378"/>
+<text text-anchor="middle" x="240.5" y="-356.2" font-family="Liberation Sans" font-size="16.00" fill="#ffffff">Visits CSV</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M338,-316C338,-316 143,-316 143,-316 137,-316 131,-310 131,-304 131,-304 131,-292 131,-292 131,-286 137,-280 143,-280 143,-280 338,-280 338,-280 344,-280 350,-286 350,-292 350,-292 350,-304 350,-304 350,-310 344,-316 338,-316"/>
+<text text-anchor="middle" x="240.5" y="-294.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Select group and two visits</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M240.5,-341.97C240.5,-336.06 240.5,-329.33 240.5,-322.98"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="242.78,-322.78 240.5,-316.28 238.23,-322.78 242.78,-322.78"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M313,-254C313,-254 168,-254 168,-254 162,-254 156,-248 156,-242 156,-242 156,-230 156,-230 156,-224 162,-218 168,-218 168,-218 313,-218 313,-218 319,-218 325,-224 325,-230 325,-230 325,-242 325,-242 325,-248 319,-254 313,-254"/>
+<text text-anchor="middle" x="240.5" y="-232.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Match by subject ID</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M240.5,-279.97C240.5,-274.06 240.5,-267.33 240.5,-260.98"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="242.78,-260.78 240.5,-254.28 238.23,-260.78 242.78,-260.78"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M227,-192C227,-192 12,-192 12,-192 6,-192 0,-186 0,-180 0,-180 0,-152 0,-152 0,-146 6,-140 12,-140 12,-140 227,-140 227,-140 233,-140 239,-146 239,-152 239,-152 239,-180 239,-180 239,-186 233,-192 227,-192"/>
+<text text-anchor="middle" x="119.5" y="-171.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Exclude incomplete pairs and</text>
+<text text-anchor="middle" x="119.5" y="-153.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">count them</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M209.97,-217.84C197.84,-211.02 183.56,-203 169.97,-195.36"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="170.98,-193.32 164.2,-192.12 168.75,-197.29 170.98,-193.32"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M456,-184C456,-184 269,-184 269,-184 263,-184 257,-178 257,-172 257,-172 257,-160 257,-160 257,-154 263,-148 269,-148 269,-148 456,-148 456,-148 462,-148 468,-154 468,-160 468,-160 468,-172 468,-172 468,-178 462,-184 456,-184"/>
+<text text-anchor="middle" x="362.5" y="-162.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Difference = first &#45; second</text>
+</g>
+<!-- C&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>C&#45;&gt;E</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M271.29,-217.84C287.9,-208.58 308.52,-197.09 325.95,-187.37"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="327.15,-189.31 331.72,-184.15 324.94,-185.33 327.15,-189.31"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M222.5,-114C222.5,-114 20.5,-114 20.5,-114 14.5,-114 8.5,-108 8.5,-102 8.5,-102 8.5,-90 8.5,-90 8.5,-84 14.5,-78 20.5,-78 20.5,-78 222.5,-78 222.5,-78 228.5,-78 234.5,-84 234.5,-90 234.5,-90 234.5,-102 234.5,-102 234.5,-108 228.5,-114 222.5,-114"/>
+<text text-anchor="middle" x="121.5" y="-92.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Pairing and excluded tables</text>
+</g>
+<!-- D&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>D&#45;&gt;G</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M120.24,-139.68C120.42,-133.6 120.61,-127.12 120.79,-121.1"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="123.07,-120.86 120.99,-114.29 118.53,-120.72 123.07,-120.86"/>
+</g>
+<!-- F -->
+<g id="node6" class="node">
+<title>F</title>
+<path fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.25" d="M455.5,-114C455.5,-114 265.5,-114 265.5,-114 259.5,-114 253.5,-108 253.5,-102 253.5,-102 253.5,-90 253.5,-90 253.5,-84 259.5,-78 265.5,-78 265.5,-78 455.5,-78 455.5,-78 461.5,-78 467.5,-84 467.5,-90 467.5,-90 467.5,-102 467.5,-102 467.5,-108 461.5,-114 455.5,-114"/>
+<text text-anchor="middle" x="360.5" y="-92.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">t.test or wilcox.test, paired</text>
+</g>
+<!-- E&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M362,-147.84C361.76,-139.69 361.46,-129.81 361.2,-120.94"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="363.48,-120.82 361.01,-114.39 358.93,-120.95 363.48,-120.82"/>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.25" d="M227.5,-52C227.5,-52 25.5,-52 25.5,-52 19.5,-52 13.5,-46 13.5,-40 13.5,-40 13.5,-12 13.5,-12 13.5,-6 19.5,0 25.5,0 25.5,0 227.5,0 227.5,0 233.5,0 239.5,-6 239.5,-12 239.5,-12 239.5,-40 239.5,-40 239.5,-46 233.5,-52 227.5,-52"/>
+<text text-anchor="middle" x="126.5" y="-31.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Comparison table, CSV and</text>
+<text text-anchor="middle" x="126.5" y="-13.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">report</text>
+</g>
+<!-- F&#45;&gt;H -->
+<g id="edge7" class="edge">
+<title>F&#45;&gt;H</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M301.75,-77.93C276.71,-70.65 246.88,-61.98 218.99,-53.88"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="219.58,-51.68 212.7,-52.05 218.31,-56.05 219.58,-51.68"/>
+</g>
+<!-- I -->
+<g id="node9" class="node">
+<title>I</title>
+<path fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.25" d="M447,-52C447,-52 274,-52 274,-52 268,-52 262,-46 262,-40 262,-40 262,-12 262,-12 262,-6 268,0 274,0 274,0 447,0 447,0 453,0 459,-6 459,-12 459,-12 459,-40 459,-40 459,-46 453,-52 447,-52"/>
+<text text-anchor="middle" x="360.5" y="-31.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">Paired plot and optional</text>
+<text text-anchor="middle" x="360.5" y="-13.2" font-family="Liberation Sans" font-size="16.00" fill="#172744">caption</text>
+</g>
+<!-- F&#45;&gt;I -->
+<g id="edge8" class="edge">
+<title>F&#45;&gt;I</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M360.5,-77.84C360.5,-72 360.5,-65.27 360.5,-58.66"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="362.78,-58.62 360.5,-52.12 358.23,-58.62 362.78,-58.62"/>
+</g>
+<!-- G&#45;&gt;H -->
+<g id="edge9" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#1d4ed8" stroke-width="1.5" d="M122.76,-77.84C123.19,-72 123.69,-65.27 124.17,-58.66"/>
+<polygon fill="#1d4ed8" stroke="#1d4ed8" stroke-width="1.5" points="126.44,-58.77 124.65,-52.12 121.91,-58.44 126.44,-58.77"/>
+</g>
+</g>
+</svg>

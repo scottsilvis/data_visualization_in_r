@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="829" viewBox="0 0 980 829" role="img" aria-labelledby="title desc">
+<title id="title">Choose an analysis</title>
+<desc id="desc">Routes by study question and design. The method table in the analysis guide lists the same options with links and runnable examples.</desc>
+<rect width="980" height="829" fill="#ffffff"/>
+<g font-family="Arial, Liberation Sans, sans-serif">
+<text x="24" y="49" fill="#172744" font-size="33" font-weight="700">Choose an analysis</text>
+<text x="24" y="81" fill="#475569" font-size="18" font-weight="400">Start with your question, then match your study design.</text>
+<text x="24" y="117" fill="#475569" font-size="16" font-weight="700">Study question</text>
+<text x="251" y="117" fill="#475569" font-size="16" font-weight="700">Data and design</text>
+<text x="600" y="117" fill="#475569" font-size="16" font-weight="700">Method to consider</text>
+<rect x="24" y="129" width="188" height="274" rx="10" fill="#EFF6FF" stroke="none"/>
+<text x="37" y="263.0" fill="#1D4ED8" font-size="17" font-weight="700">Compare numeric</text>
+<text x="37" y="284.0" fill="#1D4ED8" font-size="17" font-weight="700">outcomes</text>
+<path d="M218 159.0 H242 m-5 -4 5 4 -5 4" fill="none" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M570 159.0 H594 m-5 -4 5 4 -5 4" fill="none" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="129" width="313" height="60" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="600" y="129" width="356" height="60" rx="10" fill="#EFF6FF" stroke="#E2E8F0"/>
+<text x="263" y="165.0" fill="#172744" font-size="17" font-weight="600">Two independent groups</text>
+<text x="614" y="154.0" fill="#172744" font-size="16.5" font-weight="400">Welch t-test for means</text>
+<text x="614" y="176.0" fill="#172744" font-size="16.5" font-weight="400">Wilcoxon rank-sum for ranks</text>
+<path d="M218 237.0 H242 m-5 -4 5 4 -5 4" fill="none" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M570 237.0 H594 m-5 -4 5 4 -5 4" fill="none" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="196" width="313" height="82" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="600" y="196" width="356" height="82" rx="10" fill="#EFF6FF" stroke="#E2E8F0"/>
+<text x="263" y="243.0" fill="#172744" font-size="17" font-weight="600">Three or more independent groups</text>
+<text x="614" y="221.0" fill="#172744" font-size="16.5" font-weight="400">Welch ANOVA for an overall mean test</text>
+<text x="614" y="243.0" fill="#172744" font-size="16.5" font-weight="400">ANOVA + Tukey for mean contrasts</text>
+<text x="614" y="265.0" fill="#172744" font-size="16.5" font-weight="400">Kruskal–Wallis + Dunn for ranks</text>
+<path d="M218 315.0 H242 m-5 -4 5 4 -5 4" fill="none" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M570 315.0 H594 m-5 -4 5 4 -5 4" fill="none" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="285" width="313" height="60" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="600" y="285" width="356" height="60" rx="10" fill="#EFF6FF" stroke="#E2E8F0"/>
+<text x="263" y="321.0" fill="#172744" font-size="17" font-weight="600">Same subjects at two visits</text>
+<text x="614" y="310.0" fill="#172744" font-size="16.5" font-weight="400">Paired t-test for mean change</text>
+<text x="614" y="332.0" fill="#172744" font-size="16.5" font-weight="400">Signed-rank for a rank-based shift</text>
+<path d="M218 377.5 H242 m-5 -4 5 4 -5 4" fill="none" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M570 377.5 H594 m-5 -4 5 4 -5 4" fill="none" stroke="#1D4ED8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="352" width="313" height="51" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="600" y="352" width="356" height="51" rx="10" fill="#EFF6FF" stroke="#E2E8F0"/>
+<text x="263" y="373.0" fill="#172744" font-size="17" font-weight="600">Repeated visits with group or time</text>
+<text x="263" y="394.0" fill="#172744" font-size="17" font-weight="600">effects</text>
+<text x="614" y="383.5" fill="#172744" font-size="16.5" font-weight="400">Repeated-measures mixed model</text>
+<rect x="24" y="418" width="188" height="118" rx="10" fill="#EDF9F5" stroke="none"/>
+<text x="37" y="474.0" fill="#087F68" font-size="17" font-weight="700">Compare categorical</text>
+<text x="37" y="495.0" fill="#087F68" font-size="17" font-weight="700">outcomes</text>
+<path d="M218 448.0 H242 m-5 -4 5 4 -5 4" fill="none" stroke="#087F68" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M570 448.0 H594 m-5 -4 5 4 -5 4" fill="none" stroke="#087F68" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="418" width="313" height="60" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="600" y="418" width="356" height="60" rx="10" fill="#EDF9F5" stroke="#E2E8F0"/>
+<text x="263" y="454.0" fill="#172744" font-size="17" font-weight="600">Independent subjects</text>
+<text x="614" y="443.0" fill="#172744" font-size="16.5" font-weight="400">Fisher exact for a 2×2 table</text>
+<text x="614" y="465.0" fill="#172744" font-size="16.5" font-weight="400">Chi-square for categorical association</text>
+<path d="M218 510.5 H242 m-5 -4 5 4 -5 4" fill="none" stroke="#087F68" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M570 510.5 H594 m-5 -4 5 4 -5 4" fill="none" stroke="#087F68" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="485" width="313" height="51" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="600" y="485" width="356" height="51" rx="10" fill="#EDF9F5" stroke="#E2E8F0"/>
+<text x="263" y="506.0" fill="#172744" font-size="17" font-weight="600">Same subjects at two visits</text>
+<text x="263" y="527.0" fill="#172744" font-size="17" font-weight="600">Binary outcome</text>
+<text x="614" y="516.5" fill="#172744" font-size="16.5" font-weight="400">Exact McNemar</text>
+<rect x="24" y="551" width="188" height="118" rx="10" fill="#F5F0FC" stroke="none"/>
+<text x="37" y="607.0" fill="#6844A6" font-size="17" font-weight="700">Relate two</text>
+<text x="37" y="628.0" fill="#6844A6" font-size="17" font-weight="700">measurements</text>
+<path d="M218 581.0 H242 m-5 -4 5 4 -5 4" fill="none" stroke="#6844A6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M570 581.0 H594 m-5 -4 5 4 -5 4" fill="none" stroke="#6844A6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="551" width="313" height="60" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="600" y="551" width="356" height="60" rx="10" fill="#F5F0FC" stroke="#E2E8F0"/>
+<text x="263" y="587.0" fill="#172744" font-size="17" font-weight="600">Association</text>
+<text x="614" y="576.0" fill="#172744" font-size="16.5" font-weight="400">Pearson for linear association</text>
+<text x="614" y="598.0" fill="#172744" font-size="16.5" font-weight="400">Spearman for monotonic association</text>
+<path d="M218 643.5 H242 m-5 -4 5 4 -5 4" fill="none" stroke="#6844A6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M570 643.5 H594 m-5 -4 5 4 -5 4" fill="none" stroke="#6844A6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="618" width="313" height="51" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="600" y="618" width="356" height="51" rx="10" fill="#F5F0FC" stroke="#E2E8F0"/>
+<text x="263" y="649.5" fill="#172744" font-size="17" font-weight="600">Agreement in the same units</text>
+<text x="614" y="649.5" fill="#172744" font-size="16.5" font-weight="400">Bland–Altman</text>
+<rect x="24" y="684" width="188" height="118" rx="10" fill="#FFF5E9" stroke="none"/>
+<text x="37" y="749.0" fill="#9A4C10" font-size="17" font-weight="700">Adjust or predict</text>
+<path d="M218 714.0 H242 m-5 -4 5 4 -5 4" fill="none" stroke="#9A4C10" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M570 714.0 H594 m-5 -4 5 4 -5 4" fill="none" stroke="#9A4C10" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="684" width="313" height="60" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="600" y="684" width="356" height="60" rx="10" fill="#FFF5E9" stroke="#E2E8F0"/>
+<text x="263" y="720.0" fill="#172744" font-size="17" font-weight="600">Estimate an adjusted association</text>
+<text x="614" y="709.0" fill="#172744" font-size="16.5" font-weight="400">Linear regression for numeric outcomes</text>
+<text x="614" y="731.0" fill="#172744" font-size="16.5" font-weight="400">Logistic regression for binary outcomes</text>
+<path d="M218 776.5 H242 m-5 -4 5 4 -5 4" fill="none" stroke="#9A4C10" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M570 776.5 H594 m-5 -4 5 4 -5 4" fill="none" stroke="#9A4C10" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="250" y="751" width="313" height="51" rx="10" fill="#F8FAFC" stroke="#E2E8F0"/>
+<rect x="600" y="751" width="356" height="51" rx="10" fill="#FFF5E9" stroke="#E2E8F0"/>
+<text x="263" y="782.5" fill="#172744" font-size="17" font-weight="600">Predict a binary outcome</text>
+<text x="614" y="782.5" fill="#172744" font-size="16.5" font-weight="400">Ridge or nested classifier comparison</text>
+</g>
+</svg>

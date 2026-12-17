@@ -1,0 +1,46 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Repeated-measures analysis">
+    <mxGraphModel grid="1" gridSize="10" page="1" background="#ffffff" pageWidth="396" pageHeight="525">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" parent="1" vertex="1" value="Repeated-measures analysis" style="text;align=left;fontSize=24;fontStyle=1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="22" y="12" width="350.0" height="30" />
+        </mxCell>
+        <mxCell id="A" parent="1" vertex="1" value="One outcome per subject and&#10;visit" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#1d4ed8;strokeColor=#1d4ed8;fontColor=#ffffff;">
+          <mxGeometry as="geometry" x="77.0" y="62.0" width="240.0" height="52.0" />
+        </mxCell>
+        <mxCell id="B" parent="1" vertex="1" value="Validate visit keys and group&#10;membership" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="80.5" y="140.0" width="233.0" height="52.0" />
+        </mxCell>
+        <mxCell id="C" parent="1" vertex="1" value="Fit random-intercept model" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="87.0" y="218.0" width="220.0" height="36.0" />
+        </mxCell>
+        <mxCell id="D" parent="1" vertex="1" value="Estimate means by group and&#10;visit" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="76.0" y="280.0" width="242.0" height="52.0" />
+        </mxCell>
+        <mxCell id="E" parent="1" vertex="1" value="Compare requested groups at&#10;selected visit" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="76.5" y="358.0" width="241.0" height="52.0" />
+        </mxCell>
+        <mxCell id="F" parent="1" vertex="1" value="Table, figure caption and&#10;report" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#eff6ff;strokeColor=#1d4ed8;fontColor=#172744;">
+          <mxGeometry as="geometry" x="95.0" y="436.0" width="204.0" height="52.0" />
+        </mxCell>
+        <mxCell id="edge-0" parent="1" edge="1" source="A" target="B" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-1" parent="1" edge="1" source="B" target="C" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-2" parent="1" edge="1" source="C" target="D" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-3" parent="1" edge="1" source="D" target="E" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-4" parent="1" edge="1" source="E" target="F" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

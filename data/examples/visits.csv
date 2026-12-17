@@ -1,0 +1,145 @@
+subject_id,treatment,visit,value
+Control-01,Control,Baseline,19.539
+Control-01,Control,Week 4,19.901
+Control-01,Control,Week 8,21.014
+Control-02,Control,Baseline,18.247
+Control-02,Control,Week 4,20.377
+Control-02,Control,Week 8,20.077
+Control-03,Control,Baseline,19.682
+Control-03,Control,Week 4,20.098
+Control-03,Control,Week 8,21.33
+Control-04,Control,Baseline,21.424
+Control-04,Control,Week 4,20.875
+Control-04,Control,Week 8,20.899
+Control-05,Control,Baseline,21.804
+Control-05,Control,Week 4,20.834
+Control-05,Control,Week 8,20.986
+Control-06,Control,Baseline,19.61
+Control-06,Control,Week 4,21.051
+Control-06,Control,Week 8,22.154
+Control-07,Control,Baseline,21.506
+Control-07,Control,Week 4,22.423
+Control-07,Control,Week 8,22.595
+Control-08,Control,Baseline,20.451
+Control-08,Control,Week 4,22.433
+Control-08,Control,Week 8,20.65
+Control-09,Control,Baseline,14.153
+Control-09,Control,Week 4,14.144
+Control-09,Control,Week 8,16.236
+Control-10,Control,Baseline,20.109
+Control-10,Control,Week 4,22.476
+Control-10,Control,Week 8,20.926
+Control-11,Control,Baseline,19.534
+Control-11,Control,Week 4,20.242
+Control-11,Control,Week 8,21.246
+Control-12,Control,Baseline,21.627
+Control-12,Control,Week 4,22.227
+Control-12,Control,Week 8,22.355
+Control-13,Control,Baseline,18.029
+Control-13,Control,Week 4,18.576
+Control-13,Control,Week 8,19.845
+Control-14,Control,Baseline,21.836
+Control-14,Control,Week 4,18.98
+Control-14,Control,Week 8,19.001
+Control-15,Control,Baseline,22.959
+Control-15,Control,Week 4,22.343
+Control-15,Control,Week 8,22.973
+Control-16,Control,Baseline,22.759
+Control-16,Control,Week 4,21.73
+Control-16,Control,Week 8,22.921
+Low-01,Low,Baseline,20.462
+Low-01,Low,Week 4,22.989
+Low-01,Low,Week 8,24.259
+Low-02,Low,Baseline,20.092
+Low-02,Low,Week 4,21.0
+Low-02,Low,Week 8,23.79
+Low-03,Low,Baseline,20.631
+Low-03,Low,Week 4,21.728
+Low-03,Low,Week 8,22.508
+Low-04,Low,Baseline,21.338
+Low-04,Low,Week 4,22.884
+Low-04,Low,Week 8,24.754
+Low-05,Low,Baseline,18.259
+Low-05,Low,Week 4,17.762
+Low-05,Low,Week 8,19.571
+Low-06,Low,Baseline,19.28
+Low-06,Low,Week 4,21.108
+Low-06,Low,Week 8,20.946
+Low-07,Low,Baseline,20.691
+Low-07,Low,Week 4,22.657
+Low-07,Low,Week 8,23.516
+Low-08,Low,Baseline,19.536
+Low-08,Low,Week 4,22.501
+Low-08,Low,Week 8,23.028
+Low-09,Low,Baseline,22.424
+Low-09,Low,Week 4,25.457
+Low-09,Low,Week 8,24.195
+Low-10,Low,Baseline,23.301
+Low-10,Low,Week 4,23.72
+Low-10,Low,Week 8,24.158
+Low-11,Low,Baseline,21.121
+Low-11,Low,Week 4,21.564
+Low-11,Low,Week 8,22.487
+Low-12,Low,Baseline,15.959
+Low-12,Low,Week 4,16.854
+Low-12,Low,Week 8,16.798
+Low-13,Low,Baseline,18.743
+Low-13,Low,Week 4,21.52
+Low-13,Low,Week 8,19.79
+Low-14,Low,Baseline,20.506
+Low-14,Low,Week 4,19.748
+Low-14,Low,Week 8,20.88
+Low-15,Low,Baseline,18.954
+Low-15,Low,Week 4,21.465
+Low-15,Low,Week 8,21.086
+Low-16,Low,Baseline,21.774
+Low-16,Low,Week 4,25.104
+Low-16,Low,Week 8,24.151
+High-01,High,Baseline,21.428
+High-01,High,Week 4,24.409
+High-01,High,Week 8,26.655
+High-02,High,Baseline,21.811
+High-02,High,Week 4,26.282
+High-02,High,Week 8,27.683
+High-03,High,Baseline,23.779
+High-03,High,Week 4,24.919
+High-03,High,Week 8,26.145
+High-04,High,Baseline,17.699
+High-04,High,Week 4,19.112
+High-04,High,Week 8,23.124
+High-05,High,Baseline,19.098
+High-05,High,Week 4,19.009
+High-05,High,Week 8,21.982
+High-06,High,Baseline,21.346
+High-06,High,Week 4,23.77
+High-06,High,Week 8,24.078
+High-07,High,Baseline,18.223
+High-07,High,Week 4,20.082
+High-07,High,Week 8,21.857
+High-08,High,Baseline,19.733
+High-08,High,Week 4,20.487
+High-08,High,Week 8,22.899
+High-09,High,Baseline,23.157
+High-09,High,Week 4,24.635
+High-09,High,Week 8,28.301
+High-10,High,Baseline,20.191
+High-10,High,Week 4,22.399
+High-10,High,Week 8,25.57
+High-11,High,Baseline,20.757
+High-11,High,Week 4,23.233
+High-11,High,Week 8,23.325
+High-12,High,Baseline,16.846
+High-12,High,Week 4,18.577
+High-12,High,Week 8,19.539
+High-13,High,Baseline,22.35
+High-13,High,Week 4,22.547
+High-13,High,Week 8,25.86
+High-14,High,Baseline,18.125
+High-14,High,Week 4,21.861
+High-14,High,Week 8,23.163
+High-15,High,Baseline,19.032
+High-15,High,Week 4,20.798
+High-15,High,Week 8,21.532
+High-16,High,Baseline,21.816
+High-16,High,Week 4,21.888
+High-16,High,Week 8,24.782

@@ -1,0 +1,52 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="From study settings to results">
+    <mxGraphModel grid="1" gridSize="10" page="1" background="#ffffff" pageWidth="768" pageHeight="337">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" parent="1" vertex="1" value="From study settings to results" style="text;align=left;fontSize=24;fontStyle=1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="22" y="12" width="722.5" height="30" />
+        </mxCell>
+        <mxCell id="A" parent="1" vertex="1" value="Edit and run 00_run.R" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#1d4ed8;strokeColor=#1d4ed8;fontColor=#ffffff;">
+          <mxGeometry as="geometry" x="474.0" y="62.0" width="184.0" height="36.0" />
+        </mxCell>
+        <mxCell id="B" parent="1" vertex="1" value="Validate study inputs" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="420.0" y="124.0" width="176.0" height="36.0" />
+        </mxCell>
+        <mxCell id="C" parent="1" vertex="1" value="Fit each selected analysis" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="281.5" y="186.0" width="213.0" height="36.0" />
+        </mxCell>
+        <mxCell id="D" parent="1" vertex="1" value="Export tables and figures" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#eff6ff;strokeColor=#1d4ed8;fontColor=#172744;">
+          <mxGeometry as="geometry" x="22.0" y="256.0" width="206.0" height="36.0" />
+        </mxCell>
+        <mxCell id="E" parent="1" vertex="1" value="Generate report and methods&#10;draft" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#eff6ff;strokeColor=#1d4ed8;fontColor=#172744;">
+          <mxGeometry as="geometry" x="246.5" y="248.0" width="239.0" height="52.0" />
+        </mxCell>
+        <mxCell id="F" parent="1" vertex="1" value="Record settings and executed&#10;file" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#eff6ff;strokeColor=#1d4ed8;fontColor=#172744;">
+          <mxGeometry as="geometry" x="503.5" y="248.0" width="241.0" height="52.0" />
+        </mxCell>
+        <mxCell id="edge-0" parent="1" edge="1" source="A" target="B" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-1" parent="1" edge="1" source="A" target="F" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-2" parent="1" edge="1" source="B" target="C" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-3" parent="1" edge="1" source="B" target="F" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-4" parent="1" edge="1" source="C" target="D" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-5" parent="1" edge="1" source="C" target="E" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-6" parent="1" edge="1" source="C" target="F" value="" style="endArrow=block;strokeColor=#1d4ed8;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

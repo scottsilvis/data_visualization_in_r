@@ -1,0 +1,120 @@
+# Analysis guide
+
+## Start with your study question
+
+[![Analysis decision map organized by study question, data and design, and method to consider.](images/analysis-map.svg)](images/analysis-map.svg)
+
+[Open the full-size SVG](images/analysis-map.svg) · [Editable diagram for diagrams.net](images/analysis-map.drawio)
+
+Use the linked methods below to confirm the data roles, assumptions, and
+settings. A method's assumptions depend on its model and study design.
+For example, the paired t-test concerns the distribution of **within-subject
+differences**. The template currently has no dedicated time-to-event or
+count-rate regression workflow.
+
+## Choose a method
+
+Start with the study design and the quantity you want to estimate. For example,
+use a paired workflow when the same subjects contribute both measurements.
+Check the linked guide for assumptions and [data layouts](../data/README.md)
+for CSV examples. To try a row below, run `Rscript 00_run.R <example>` from
+the repository root. Use the method value when configuring your own analysis.
+
+| Study question | Method in `00_run.R` | Example |
+| --- | --- | --- |
+| How much do two independent group means differ? | [`welch_t_test`](welch_tests.md) | `endpoint_welch` |
+| Do three or more independent group means differ, allowing unequal variances? | [`welch_anova`](welch_tests.md) | `endpoint_welch_anova` |
+| Which group means differ under the one-way ANOVA model? | [`one_way_anova`](#one-way-anova-and-tukey) | `endpoint` |
+| How do ranks compare between two independent groups? | [`wilcoxon_rank_sum`](wilcoxon_rank_sum.md) | `endpoint_wilcoxon` |
+| How do ranks compare across independent groups and their pairwise contrasts? | [`kruskal_dunn`](kruskal_dunn.md) | `endpoint_kruskal` |
+| What is the mean within-subject difference between two visits? | [`paired_t_test`](paired_visits.md) | `visits_paired_t` |
+| Do within-subject differences show a rank-based shift? | [`wilcoxon_signed_rank`](paired_visits.md) | `visits_signed_rank` |
+| How do numeric outcomes vary by group and visit across repeated measurements? | [`repeated_measures`](#repeated-measures) | `visits` |
+| How do binary event odds compare between independent groups? | [`fisher_exact`](fisher_exact.md) | `responders_fisher` |
+| Do paired binary outcomes change between visits? | [`mcnemar_exact`](mcnemar_exact.md) | `paired_binary_mcnemar` |
+| Are two categorical variables associated? | [`chi_square_independence`](chi_square_independence.md) | `responders_chisq` |
+| How strongly do two numeric variables vary together linearly? | [`pearson_correlation`](pearson_correlation.md) | `measurements_pearson` |
+| How strongly do two measurements vary together in rank order? | [`spearman_correlation`](spearman_correlation.md) | `measurements_spearman` |
+| How closely do two measurements in the same units agree? | [`bland_altman`](bland_altman.md) | `methods_agreement` |
+| How is a predictor associated with a numeric outcome after adjustment? | [`linear_regression`](regression_models.md) | `regression_linear` |
+| How is a predictor associated with the odds of an event after adjustment? | [`logistic_regression`](regression_models.md) | `classification_logistic` |
+| How well does a tuned ridge model predict a binary outcome? | [`ridge_logistic`](#ridge-logistic-regression) | `ridge` |
+| How do classifiers compare on the same nested assessment folds? | [`classification_compare`](classification_compare.md) | `classification_compare`, `classification_compare_extended` |
+
+## One-way ANOVA and Tukey
+
+### `one_way_anova`
+
+- **Data roles** — Map `id`, numeric `outcome`, and categorical `group` for one row per independent subject.
+- **Assumptions** — Use a common within-group variance and approximately normal residuals for the model-based inference.
+- **Settings to change** — Use `group_levels` to set display and contrast order. Set `confidence` for simultaneous Tukey intervals and `annotate` to a contrast label or `NULL` for the figure.
+- **What runs and what you get** — Fit ANOVA, then compute all Tukey comparisons. Read the omnibus and pairwise tables, group plot, and residual plot.
+- **Try it** — `Rscript 00_run.R endpoint`
+
+Use `one_way_anova` for a numeric endpoint measured once per independent
+subject, with a categorical group. Declare group order and confidence level.
+Use `annotate` to choose a contrast from the results or set it to `NULL`.
+The report includes all Tukey comparisons, including adjusted p-values,
+simultaneous confidence intervals, and contrast direction. Assess residual
+behavior and equal variance in the context of the study design.
+
+[![One-way ANOVA and Tukey comparisons workflow](images/anova-tukey.svg)](images/anova-tukey.svg)
+
+[Edit the diagram in diagrams.net](images/anova-tukey.drawio)
+
+## Repeated measures
+
+### `repeated_measures`
+
+- **Data roles** — Map `id`, numeric `outcome`, `group`, and categorical visit column `time`. Keep one row per subject and visit.
+- **Assumptions** — Subjects are independent. The fitted model uses a subject random intercept, with a group-by-visit interaction and conditional residual assumptions. Review the missing-data mechanism when visits are incomplete.
+- **Settings to change** — Set `group_levels` and `time_levels` to the intended order. Set `contrast` to two groups in subtraction order, `contrast_visit` to the planned visit, and `confidence` to the desired interval level.
+- **What runs and what you get** — Fit the mixed model, estimate group means by visit, and export the planned contrast, trajectory plot, and residual diagnostic.
+- **Try it** — `Rscript 00_run.R visits`
+
+Use `repeated_measures` for a numeric outcome across categorical visits
+within subjects. The model fits group, visit, and their interaction with a
+subject random intercept. Set `contrast` to two groups in subtraction order
+and choose `contrast_visit`. The report shows estimated group means by visit,
+the planned comparison, and residuals. Interval and p-value for this single
+comparison are unadjusted. Review the random-intercept and missing-data
+assumptions for each study.
+
+[![Repeated-measures analysis workflow](images/repeated-measures.svg)](images/repeated-measures.svg)
+
+[Edit the diagram in diagrams.net](images/repeated-measures.drawio)
+
+## Ridge logistic regression
+
+### `ridge_logistic`
+
+- **Data roles** — Map `id`, binary `outcome`, its `positive` label, and complete numeric `predictors`. Use one row per subject.
+- **Assumptions** — Subjects are independent and the training, validation, and holdout data represent the intended prediction setting. Each split needs both classes.
+- **Settings to change** — Use `folds`, `holdout`, and `seed` for the split design. Change `lambda_grid` to explore penalty strength. Choose `metric` and `selection` before tuning. Set `lambda_override` to a grid value and record `override_reason` for a predeclared penalty.
+- **What runs and what you get** — Score candidates on training folds, refit the chosen setting on training data, and export tuning evidence and holdout performance.
+- **Try it** — `Rscript 00_run.R ridge`
+
+Use `ridge_logistic` for a binary outcome and numeric predictors. Set the
+positive label and predictor columns. The runner stratifies the holdout and
+training folds by outcome using the configured seed. Each model learns input
+scaling from the rows used to fit it.
+
+Choose ROC AUC (higher is better) or log loss (lower is better). With
+`best_mean`, select by the mean score across training folds. With
+`most_fold_wins`, select by the number of folds won, then by mean score.
+Tied scores favor the stronger penalty. Set `lambda_override` to a value in
+the grid and record the reason if you want to use a different penalty.
+Use training evidence for the override so the holdout can serve as the
+final evaluation.
+
+The report includes fold assignments (0 identifies the holdout), individual
+fold scores, mean and standard deviation for each candidate, win counts,
+the recommended and final penalties, and holdout AUC and log loss.
+
+[![Ridge logistic regression workflow](images/ridge-logistic.svg)](images/ridge-logistic.svg)
+
+[Edit the diagram in diagrams.net](images/ridge-logistic.drawio)
+
+
+See also the [classification model comparison](classification_compare.md): nested, stratified
+cross-validation of multiple binary classifiers.

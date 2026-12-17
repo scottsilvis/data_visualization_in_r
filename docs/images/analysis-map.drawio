@@ -1,0 +1,157 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Choose an analysis">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="980" background="#ffffff" pageHeight="829">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Choose an analysis" vertex="1" parent="1" style="text;align=left;verticalAlign=middle;fontSize=33;fontStyle=1;fontColor=#172744;">
+          <mxGeometry x="23" y="16" width="900" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="Start with your question, then match your study design." vertex="1" parent="1" style="text;align=left;verticalAlign=middle;fontSize=18;fontColor=#475569;">
+          <mxGeometry x="23" y="60" width="900" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Study question" vertex="1" parent="1" style="text;align=left;fontSize=16;fontStyle=1;fontColor=#475569;">
+          <mxGeometry x="24" y="98" width="200" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="Data and design" vertex="1" parent="1" style="text;align=left;fontSize=16;fontStyle=1;fontColor=#475569;">
+          <mxGeometry x="251" y="98" width="200" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Method to consider" vertex="1" parent="1" style="text;align=left;fontSize=16;fontStyle=1;fontColor=#475569;">
+          <mxGeometry x="600" y="98" width="200" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Compare numeric&#10;outcomes" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#EFF6FF;strokeColor=none;fontColor=#1D4ED8;fontSize=17;fontStyle=1;">
+          <mxGeometry x="24" y="129" width="188" height="274" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Two independent groups" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#E2E8F0;fontColor=#172744;fontSize=17;fontStyle=1;">
+          <mxGeometry x="250" y="129" width="313" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Welch t-test for means&#10;Wilcoxon rank-sum for ranks" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#EFF6FF;strokeColor=#E2E8F0;fontColor=#172744;fontSize=16.5;">
+          <mxGeometry x="600" y="129" width="356" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="10" edge="1" parent="1" source="7" target="8" style="endArrow=open;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.7;exitX=1;exitY=0.10949;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="11" edge="1" parent="1" source="8" target="9" style="endArrow=open;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Three or more independent groups" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#E2E8F0;fontColor=#172744;fontSize=17;fontStyle=1;">
+          <mxGeometry x="250" y="196" width="313" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Welch ANOVA for an overall mean test&#10;ANOVA + Tukey for mean contrasts&#10;Kruskal–Wallis + Dunn for ranks" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#EFF6FF;strokeColor=#E2E8F0;fontColor=#172744;fontSize=16.5;">
+          <mxGeometry x="600" y="196" width="356" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="14" edge="1" parent="1" source="7" target="12" style="endArrow=open;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.7;exitX=1;exitY=0.39416;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="15" edge="1" parent="1" source="12" target="13" style="endArrow=open;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Same subjects at two visits" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#E2E8F0;fontColor=#172744;fontSize=17;fontStyle=1;">
+          <mxGeometry x="250" y="285" width="313" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="Paired t-test for mean change&#10;Signed-rank for a rank-based shift" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#EFF6FF;strokeColor=#E2E8F0;fontColor=#172744;fontSize=16.5;">
+          <mxGeometry x="600" y="285" width="356" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="18" edge="1" parent="1" source="7" target="16" style="endArrow=open;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.7;exitX=1;exitY=0.67883;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="19" edge="1" parent="1" source="16" target="17" style="endArrow=open;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="Repeated visits with group or time&#10;effects" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#E2E8F0;fontColor=#172744;fontSize=17;fontStyle=1;">
+          <mxGeometry x="250" y="352" width="313" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="Repeated-measures mixed model" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#EFF6FF;strokeColor=#E2E8F0;fontColor=#172744;fontSize=16.5;">
+          <mxGeometry x="600" y="352" width="356" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="22" edge="1" parent="1" source="7" target="20" style="endArrow=open;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.7;exitX=1;exitY=0.90693;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="23" edge="1" parent="1" source="20" target="21" style="endArrow=open;endFill=0;strokeColor=#1D4ED8;strokeWidth=1.7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="Compare categorical&#10;outcomes" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#EDF9F5;strokeColor=none;fontColor=#087F68;fontSize=17;fontStyle=1;">
+          <mxGeometry x="24" y="418" width="188" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="Independent subjects" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#E2E8F0;fontColor=#172744;fontSize=17;fontStyle=1;">
+          <mxGeometry x="250" y="418" width="313" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="Fisher exact for a 2×2 table&#10;Chi-square for categorical association" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#EDF9F5;strokeColor=#E2E8F0;fontColor=#172744;fontSize=16.5;">
+          <mxGeometry x="600" y="418" width="356" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="27" edge="1" parent="1" source="24" target="25" style="endArrow=open;endFill=0;strokeColor=#087F68;strokeWidth=1.7;exitX=1;exitY=0.25424;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="28" edge="1" parent="1" source="25" target="26" style="endArrow=open;endFill=0;strokeColor=#087F68;strokeWidth=1.7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="Same subjects at two visits&#10;Binary outcome" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#E2E8F0;fontColor=#172744;fontSize=17;fontStyle=1;">
+          <mxGeometry x="250" y="485" width="313" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="Exact McNemar" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#EDF9F5;strokeColor=#E2E8F0;fontColor=#172744;fontSize=16.5;">
+          <mxGeometry x="600" y="485" width="356" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="31" edge="1" parent="1" source="24" target="29" style="endArrow=open;endFill=0;strokeColor=#087F68;strokeWidth=1.7;exitX=1;exitY=0.78390;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="32" edge="1" parent="1" source="29" target="30" style="endArrow=open;endFill=0;strokeColor=#087F68;strokeWidth=1.7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="Relate two&#10;measurements" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#F5F0FC;strokeColor=none;fontColor=#6844A6;fontSize=17;fontStyle=1;">
+          <mxGeometry x="24" y="551" width="188" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="Association" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#E2E8F0;fontColor=#172744;fontSize=17;fontStyle=1;">
+          <mxGeometry x="250" y="551" width="313" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="35" value="Pearson for linear association&#10;Spearman for monotonic association" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#F5F0FC;strokeColor=#E2E8F0;fontColor=#172744;fontSize=16.5;">
+          <mxGeometry x="600" y="551" width="356" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="36" edge="1" parent="1" source="33" target="34" style="endArrow=open;endFill=0;strokeColor=#6844A6;strokeWidth=1.7;exitX=1;exitY=0.25424;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="37" edge="1" parent="1" source="34" target="35" style="endArrow=open;endFill=0;strokeColor=#6844A6;strokeWidth=1.7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="38" value="Agreement in the same units" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#E2E8F0;fontColor=#172744;fontSize=17;fontStyle=1;">
+          <mxGeometry x="250" y="618" width="313" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="39" value="Bland–Altman" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#F5F0FC;strokeColor=#E2E8F0;fontColor=#172744;fontSize=16.5;">
+          <mxGeometry x="600" y="618" width="356" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="40" edge="1" parent="1" source="33" target="38" style="endArrow=open;endFill=0;strokeColor=#6844A6;strokeWidth=1.7;exitX=1;exitY=0.78390;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="41" edge="1" parent="1" source="38" target="39" style="endArrow=open;endFill=0;strokeColor=#6844A6;strokeWidth=1.7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="42" value="Adjust or predict" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#FFF5E9;strokeColor=none;fontColor=#9A4C10;fontSize=17;fontStyle=1;">
+          <mxGeometry x="24" y="684" width="188" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="43" value="Estimate an adjusted association" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#E2E8F0;fontColor=#172744;fontSize=17;fontStyle=1;">
+          <mxGeometry x="250" y="684" width="313" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="44" value="Linear regression for numeric outcomes&#10;Logistic regression for binary outcomes" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#FFF5E9;strokeColor=#E2E8F0;fontColor=#172744;fontSize=16.5;">
+          <mxGeometry x="600" y="684" width="356" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="45" edge="1" parent="1" source="42" target="43" style="endArrow=open;endFill=0;strokeColor=#9A4C10;strokeWidth=1.7;exitX=1;exitY=0.25424;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="46" edge="1" parent="1" source="43" target="44" style="endArrow=open;endFill=0;strokeColor=#9A4C10;strokeWidth=1.7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="47" value="Predict a binary outcome" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#F8FAFC;strokeColor=#E2E8F0;fontColor=#172744;fontSize=17;fontStyle=1;">
+          <mxGeometry x="250" y="751" width="313" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="48" value="Ridge or nested classifier comparison" vertex="1" parent="1" style="rounded=1;whiteSpace=wrap;html=0;align=left;verticalAlign=middle;spacingLeft=13;fontFamily=Arial;fillColor=#FFF5E9;strokeColor=#E2E8F0;fontColor=#172744;fontSize=16.5;">
+          <mxGeometry x="600" y="751" width="356" height="51" as="geometry" />
+        </mxCell>
+        <mxCell id="49" edge="1" parent="1" source="42" target="47" style="endArrow=open;endFill=0;strokeColor=#9A4C10;strokeWidth=1.7;exitX=1;exitY=0.78390;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="50" edge="1" parent="1" source="47" target="48" style="endArrow=open;endFill=0;strokeColor=#9A4C10;strokeWidth=1.7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

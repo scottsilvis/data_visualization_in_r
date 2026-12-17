@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Chi-square test of independence">
+    <mxGraphModel grid="1" gridSize="10" page="1" background="#ffffff" pageWidth="536" pageHeight="625">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="heading" parent="1" vertex="1" value="Chi-square test of independence" style="text;align=left;fontSize=24;fontStyle=1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="22" y="12" width="489.5" height="30" />
+        </mxCell>
+        <mxCell id="A" parent="1" vertex="1" value="One row per subject" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#087f68;strokeColor=#087f68;fontColor=#ffffff;">
+          <mxGeometry as="geometry" x="57.5" y="62.0" width="171.0" height="36.0" />
+        </mxCell>
+        <mxCell id="B" parent="1" vertex="1" value="Exclude subjects with missing&#10;values" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="22.0" y="125.0" width="242.0" height="52.0" />
+        </mxCell>
+        <mxCell id="C" parent="1" vertex="1" value="Empty margin or fewer than 2&#10;levels?" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#edf9f5;strokeColor=#087f68;fontColor=#172744;">
+          <mxGeometry as="geometry" x="24.0" y="204.0" width="238.0" height="52.0" />
+        </mxCell>
+        <mxCell id="D" parent="1" vertex="1" value="Stop with error" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#edf9f5;strokeColor=#087f68;fontColor=#172744;">
+          <mxGeometry as="geometry" x="54.5" y="296.0" width="131.0" height="36.0" />
+        </mxCell>
+        <mxCell id="E" parent="1" vertex="1" value="chisq.test, correct = FALSE" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="204.0" y="296.0" width="222.0" height="36.0" />
+        </mxCell>
+        <mxCell id="F" parent="1" vertex="1" value="Observed, expected,&#10;standardized residuals" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="183.5" y="408.0" width="189.0" height="52.0" />
+        </mxCell>
+        <mxCell id="G" parent="1" vertex="1" value="Expected count below 5?" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#edf9f5;strokeColor=#087f68;fontColor=#172744;">
+          <mxGeometry as="geometry" x="304.5" y="359.0" width="207.0" height="36.0" />
+        </mxCell>
+        <mxCell id="H" parent="1" vertex="1" value="Warn in report; suggest&#10;fisher_exact for 2x2" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#172744;">
+          <mxGeometry as="geometry" x="310.0" y="473.0" width="194.0" height="52.0" />
+        </mxCell>
+        <mxCell id="I" parent="1" vertex="1" value="CSV and report" style="rounded=1;whiteSpace=wrap;html=0;align=center;fontSize=16;fontFamily=Arial;fillColor=#edf9f5;strokeColor=#087f68;fontColor=#172744;">
+          <mxGeometry as="geometry" x="224.5" y="552.0" width="137.0" height="36.0" />
+        </mxCell>
+        <mxCell id="edge-0" parent="1" edge="1" source="A" target="B" value="" style="endArrow=block;strokeColor=#087f68;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-1" parent="1" edge="1" source="B" target="C" value="" style="endArrow=block;strokeColor=#087f68;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-2" parent="1" edge="1" source="C" target="D" value="yes" style="endArrow=block;strokeColor=#087f68;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-3" parent="1" edge="1" source="C" target="E" value="no" style="endArrow=block;strokeColor=#087f68;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-4" parent="1" edge="1" source="E" target="F" value="" style="endArrow=block;strokeColor=#087f68;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-5" parent="1" edge="1" source="E" target="G" value="" style="endArrow=block;strokeColor=#087f68;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-6" parent="1" edge="1" source="F" target="I" value="" style="endArrow=block;strokeColor=#087f68;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-7" parent="1" edge="1" source="G" target="H" value="yes" style="endArrow=block;strokeColor=#087f68;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-8" parent="1" edge="1" source="H" target="I" value="" style="endArrow=block;strokeColor=#087f68;strokeWidth=1.5;fontSize=13;">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
